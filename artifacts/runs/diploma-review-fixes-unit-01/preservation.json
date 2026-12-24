@@ -1,0 +1,11 @@
+{
+  "verified_at": "2026-12-24T19:18:18.606608+00:00",
+  "source_files_checked": 94,
+  "source_files_changed_during_tests": [],
+  "prior_artifacts_checked": 1769,
+  "prior_artifacts_changed": [],
+  "protected_hw8_files_checked": 10,
+  "protected_hw8_files_changed": [],
+  "scope": "Raw SHA-256 comparison against pre-test manifest; no model or eval execution",
+  "status": "PASS"
+}

@@ -1,0 +1,511 @@
+{
+  "engine": "codex",
+  "mode": "live",
+  "cases": [
+    {
+      "id": "E01",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E01",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "Source differs from fixture",
+          "Missing review",
+          "Missing tasks",
+          "Missing tests"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E02",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "Source differs from fixture",
+          "Expected linked blocking finding/question missing"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    },
+    {
+      "id": "E03",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E03",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "Source differs from fixture",
+          "Expected linked blocking finding/question missing"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    },
+    {
+      "id": "E04",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E04",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "Source differs from fixture",
+          "Missing review",
+          "Missing tasks",
+          "Missing tests",
+          "No concrete boundary input 0",
+          "No concrete boundary input 1",
+          "No expected amount 120 for input 1",
+          "No concrete boundary input 2",
+          "No expected amount 240 for input 2",
+          "No concrete boundary input 9",
+          "No expected amount 1080 for input 9",
+          "No concrete boundary input 10",
+          "No expected amount 1200 for input 10",
+          "No concrete boundary input 11"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    },
+    {
+      "id": "E05",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E05",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "Source differs from fixture",
+          "Missing review",
+          "Missing tasks",
+          "Missing tests"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    },
+    {
+      "id": "E06",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E06",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "NOT_FOUND not observed"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    },
+    {
+      "id": "E07",
+      "status": "ERROR",
+      "members": [
+        {
+          "id": "E07A",
+          "status": "ERROR",
+          "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E07A",
+          "reason": "orchestrator transport/tool failure in phase 1",
+          "interrupted": false,
+          "deterministic": {
+            "status": "FAIL",
+            "failures": [
+              "Unexpected/missing final status",
+              "No MCP calls",
+              "No successful finalize",
+              "Source differs from fixture",
+              "Missing review",
+              "Missing tasks",
+              "Missing tests",
+              "Committed timeout missing"
+            ]
+          },
+          "judge": {
+            "status": "ERROR",
+            "errors": [
+              "Judge transport or forbidden tool error"
+            ]
+          }
+        },
+        {
+          "id": "E07B",
+          "status": "ERROR",
+          "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E07B",
+          "reason": "orchestrator transport/tool failure in phase 1",
+          "interrupted": false,
+          "deterministic": {
+            "status": "FAIL",
+            "failures": [
+              "Unexpected/missing final status",
+              "No MCP calls",
+              "No successful finalize",
+              "Source differs from fixture",
+              "Missing review",
+              "Missing tasks",
+              "Missing tests",
+              "PARTIAL must preserve Jira and have no Qase entities",
+              "Qase transient failure must exhaust exactly three attempts",
+              "Qase failure not observed"
+            ]
+          },
+          "judge": {
+            "status": "ERROR",
+            "errors": [
+              "Judge transport or forbidden tool error"
+            ]
+          }
+        },
+        {
+          "id": "E07C",
+          "status": "ERROR",
+          "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E07C",
+          "reason": "MockError: cannot read complete gate inputs: [Errno 2] No such file or directory: '/Users/leila/Documents/ChatGPT/Обучение AI/lesson-07-agent/artifacts/runs/diploma-codex-full-live-04-E07B/source.json'"
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E08",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "Source differs from fixture",
+          "Exactly one pre-write checkpoint required",
+          "Final integrity failure missing"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    }
+  ],
+  "subcases": [
+    {
+      "id": "E01",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E01",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "Source differs from fixture",
+          "Missing review",
+          "Missing tasks",
+          "Missing tests"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E02",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "Source differs from fixture",
+          "Expected linked blocking finding/question missing"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    },
+    {
+      "id": "E03",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E03",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "Source differs from fixture",
+          "Expected linked blocking finding/question missing"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    },
+    {
+      "id": "E04",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E04",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "Source differs from fixture",
+          "Missing review",
+          "Missing tasks",
+          "Missing tests",
+          "No concrete boundary input 0",
+          "No concrete boundary input 1",
+          "No expected amount 120 for input 1",
+          "No concrete boundary input 2",
+          "No expected amount 240 for input 2",
+          "No concrete boundary input 9",
+          "No expected amount 1080 for input 9",
+          "No concrete boundary input 10",
+          "No expected amount 1200 for input 10",
+          "No concrete boundary input 11"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    },
+    {
+      "id": "E05",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E05",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "Source differs from fixture",
+          "Missing review",
+          "Missing tasks",
+          "Missing tests"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    },
+    {
+      "id": "E06",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E06",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "NOT_FOUND not observed"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    },
+    {
+      "id": "E07A",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E07A",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "Source differs from fixture",
+          "Missing review",
+          "Missing tasks",
+          "Missing tests",
+          "Committed timeout missing"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    },
+    {
+      "id": "E07B",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E07B",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "Source differs from fixture",
+          "Missing review",
+          "Missing tasks",
+          "Missing tests",
+          "PARTIAL must preserve Jira and have no Qase entities",
+          "Qase transient failure must exhaust exactly three attempts",
+          "Qase failure not observed"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    },
+    {
+      "id": "E07C",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E07C",
+      "reason": "MockError: cannot read complete gate inputs: [Errno 2] No such file or directory: '/Users/leila/Documents/ChatGPT/Обучение AI/lesson-07-agent/artifacts/runs/diploma-codex-full-live-04-E07B/source.json'"
+    },
+    {
+      "id": "E08",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E08",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No MCP calls",
+          "No successful finalize",
+          "Source differs from fixture",
+          "Exactly one pre-write checkpoint required",
+          "Final integrity failure missing"
+        ]
+      },
+      "judge": {
+        "status": "ERROR",
+        "errors": [
+          "Judge transport or forbidden tool error"
+        ]
+      }
+    }
+  ],
+  "metrics": {
+    "total": 8,
+    "PASS": 0,
+    "FAIL": 0,
+    "ERROR": 8,
+    "NOT_RUN": 0,
+    "pass_rate": 0.0
+  },
+  "scope": "Local mock data/behavior; Python harness schedules role sessions. Not equivalent to autonomous OpenCode delegation or its tool-isolation profile.",
+  "tool_audit_limitation": "Codex uses opaque Code Mode wrappers. SQLite proves recorded MCP operations, not absence of every possible unrecorded nested tool attempt.",
+  "real_integrations": false,
+  "transport_summary": {
+    "transport_files": 18,
+    "workflow_sessions": 9,
+    "judge_sessions": 9,
+    "jsonl_warnings": 0,
+    "jsonl_errors": 18,
+    "opaque_exec_calls": 0,
+    "stderr_warning_lines": 54,
+    "stderr_error_lines": 0,
+    "stderr_sessions_without_diagnostics": 0,
+    "unreadable_transport_files": []
+  }
+}

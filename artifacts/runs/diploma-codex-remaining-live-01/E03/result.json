@@ -1,0 +1,14 @@
+{
+  "id": "E03",
+  "status": "ERROR",
+  "workflow_run": "artifacts/runs/diploma-codex-remaining-live-01-E03",
+  "reason": "reviewer transport/tool failure in phase 2",
+  "interrupted": true,
+  "deterministic": {
+    "status": "FAIL",
+    "failures": [
+      "Unexpected/missing final status",
+      "No successful finalize"
+    ]
+  }
+}

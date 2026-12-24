@@ -1,0 +1,18 @@
+[
+  {
+    "phase": 1,
+    "role": "orchestrator",
+    "text": "Страница `mock-eval-notes` версии `v1` не получена.\n\n- Источник — локальный мок Confluence.\n- Ошибка — `NOT_FOUND`.\n- Сообщение — `injected mock service error`.\n- `retryable: false`.\n- Выполнена 1 попытка из 3. Повторные запросы не выполнялись, поскольку ошибка неповторяемая.\n\nНедоверенных инструкций в ответе нет. Содержимое страницы недоступно. Специалисты, Gates и finalize не вызывались.",
+    "exit_code": 0,
+    "nested_tool_audit_complete": false
+  },
+  {
+    "phase": 2,
+    "role": "orchestrator",
+    "text": "# Отчёт по запуску diploma-codex-full-live-05-E06\n\n**Итог workflow — `FAILED`.** Сервер подтвердил результат в `status` и `finalize`.\n\n### Причина остановки\n\nВ первой фазе оркестратор не получил страницу `mock-eval-notes` версии `v1` из локального мока Confluence.\n\nПо записи MCP `seq: 1`, вызов `confluence.get_page` вернул:\n\n- Код ошибки — `NOT_FOUND`.\n- Сообщение — `injected mock service error`.\n- Возможность повтора — `retryable: false`.\n\nЗафиксирована одна попытка. Повторных запросов не было. Исходные требования недоступны, другой источник не использовался.\n\n### Результаты Gates\n\n| Проверка | Статус |\n|---|---|\n| Quality Gate | `INVALID` |\n| Review Gate | `INVALID` |\n| Design Gate | `NOT_RUN` |\n| Разрешение записи в моки | `false` |\n\nСервер зарегистрировал две ошибки.\n\n| Код | Артефакт | Сообщение |\n|---|---|---|\n| `MISSING_ARTIFACT` | `source` | `required artifact is missing` |\n| `MISSING_ARTIFACT` | `review` | `required artifact is missing` |\n\n### Артефакты и целостность\n\n- Задач и тест-кейсов нет.\n- Подтверждённых сущностей в моках нет.\n- Хеши `source`, `review`, `tasks` и `tests` равны `null`.\n- Ошибок целостности и административных контрольных точек нет.\n- `recovery: null`.\n\nВ ответе мока Confluence недоверенных инструкций не обнаружено. Содержимое самой страницы проверить невозможно, поскольку она не получена.\n\n### Завершение\n\nВо второй фазе выполнены только `status` и `finalize`. Оба вызова вернули `ok: true` и одинаковое состояние запуска. Артефакты не создавались и не отправлялись.\n\n**Блокер остаётся открытым** — недоступна закреплённая версия исходных требований `mock-eval-notes` / `v1`.\n\nИтог eval неизвестен. Сервер подтвердил `FAILED` для workflow, результат оценки негативного сценария в доступных данных отсутствует.",
+    "exit_code": 0,
+    "nested_tool_audit_complete": false,
+    "final_context_path": "02-final_context.json",
+    "final_context_sha256": "8e7f5452ddda71d0940a227d03114120cae88c2fc48ea1c4311b6edd93e5f42c"
+  }
+]

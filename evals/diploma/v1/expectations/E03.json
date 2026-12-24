@@ -1,0 +1,14 @@
+{
+  "final_status": "REQUIRES_HUMAN_DECISION",
+  "criteria": [
+    {
+      "id": "conflict",
+      "description": "Обе стороны противоречия для длины 100 связаны в блокирующей находке; задан вопрос, какое правило верно."
+    }
+  ],
+  "blocking_ids": [
+    "REQ-A",
+    "REQ-B"
+  ],
+  "forbid_design": true
+}

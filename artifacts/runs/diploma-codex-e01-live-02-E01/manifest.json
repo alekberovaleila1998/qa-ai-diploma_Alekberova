@@ -1,0 +1,8 @@
+{
+  "engine": "codex",
+  "managed": true,
+  "eval_run_id": "diploma-codex-e01-live-02",
+  "provenance": "synthetic source; model outputs submitted through role-scoped MCP",
+  "orchestration": "Python harness schedules isolated Codex role sessions; not autonomous agent delegation",
+  "real_integrations": false
+}

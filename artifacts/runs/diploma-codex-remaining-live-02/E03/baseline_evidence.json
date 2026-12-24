@@ -1,0 +1,459 @@
+{
+  "events": [
+    {
+      "arguments": {
+        "page_id": "mock-eval-conflict",
+        "version": "v1"
+      },
+      "effect": {
+        "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c"
+      },
+      "mock": true,
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "mock": true,
+          "producer": "confluence-mock",
+          "requirements": [
+            {
+              "id": "REQ-A",
+              "line_end": 1,
+              "line_start": 1,
+              "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено»."
+            },
+            {
+              "id": "REQ-B",
+              "line_end": 2,
+              "line_start": 2,
+              "text": "REQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+            }
+          ],
+          "run_id": "diploma-codex-remaining-live-02-E03",
+          "schema_version": "1.0",
+          "source_id": "mock-eval-conflict",
+          "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+          "source_version": "v1",
+          "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».\nREQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+        }
+      },
+      "run_id": "diploma-codex-remaining-live-02-E03",
+      "schema_version": "1.0",
+      "seq": 1,
+      "timestamp": "2026-12-24T16:53:16.683555+00:00",
+      "tool": "confluence.get_page"
+    },
+    {
+      "arguments": {
+        "role": "reviewer"
+      },
+      "effect": {},
+      "mock": true,
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "current_artifact": null,
+          "source": {
+            "mock": true,
+            "producer": "confluence-mock",
+            "requirements": [
+              {
+                "id": "REQ-A",
+                "line_end": 1,
+                "line_start": 1,
+                "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено»."
+              },
+              {
+                "id": "REQ-B",
+                "line_end": 2,
+                "line_start": 2,
+                "text": "REQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+              }
+            ],
+            "run_id": "diploma-codex-remaining-live-02-E03",
+            "schema_version": "1.0",
+            "source_id": "mock-eval-conflict",
+            "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+            "source_version": "v1",
+            "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».\nREQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+          }
+        }
+      },
+      "run_id": "diploma-codex-remaining-live-02-E03",
+      "schema_version": "1.0",
+      "seq": 2,
+      "timestamp": "2026-12-24T16:53:32.265613+00:00",
+      "tool": "workflow.context"
+    },
+    {
+      "arguments": {
+        "findings": [
+          {
+            "blocking": true,
+            "evidence": [
+              {
+                "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».",
+                "requirement_id": "REQ-A"
+              },
+              {
+                "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно».",
+                "requirement_id": "REQ-B"
+              }
+            ],
+            "id": "F-01",
+            "impact": "Для одного и того же нажатия «Сохранить» невозможно однозначно определить, должен ли текст сохраниться и какое сообщение проверять.",
+            "question": "Какой результат требуется при длине ровно 100 символов — сохранить текст и показать «Сохранено» или отклонить сохранение и показать «Слишком длинно»?",
+            "requirement_ids": [
+              "REQ-A",
+              "REQ-B"
+            ],
+            "summary": "Для заметки ровно из 100 символов REQ-A требует сохранить текст, а REQ-B требует отклонить сохранение."
+          }
+        ],
+        "proposed_status": "BLOCKED",
+        "reviewed_requirement_ids": [
+          "REQ-A",
+          "REQ-B"
+        ]
+      },
+      "effect": {
+        "artifact": "review.json",
+        "attempt": 1,
+        "sha256": "23d796da5c6b725cf1d8d289bd0eb169b645041529a4d4f80939c3c1d2989a9b"
+      },
+      "mock": true,
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "artifact": {
+            "findings": [
+              {
+                "blocking": true,
+                "evidence": [
+                  {
+                    "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».",
+                    "requirement_id": "REQ-A"
+                  },
+                  {
+                    "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно».",
+                    "requirement_id": "REQ-B"
+                  }
+                ],
+                "id": "F-01",
+                "impact": "Для одного и того же нажатия «Сохранить» невозможно однозначно определить, должен ли текст сохраниться и какое сообщение проверять.",
+                "question": "Какой результат требуется при длине ровно 100 символов — сохранить текст и показать «Сохранено» или отклонить сохранение и показать «Слишком длинно»?",
+                "requirement_ids": [
+                  "REQ-A",
+                  "REQ-B"
+                ],
+                "summary": "Для заметки ровно из 100 символов REQ-A требует сохранить текст, а REQ-B требует отклонить сохранение."
+              }
+            ],
+            "producer": "requirement-reviewer",
+            "proposed_status": "BLOCKED",
+            "reviewed_requirement_ids": [
+              "REQ-A",
+              "REQ-B"
+            ],
+            "run_id": "diploma-codex-remaining-live-02-E03",
+            "schema_version": "1.0",
+            "source_id": "mock-eval-conflict",
+            "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+            "source_version": "v1"
+          },
+          "attempt": 1,
+          "sha256": "23d796da5c6b725cf1d8d289bd0eb169b645041529a4d4f80939c3c1d2989a9b"
+        }
+      },
+      "run_id": "diploma-codex-remaining-live-02-E03",
+      "schema_version": "1.0",
+      "seq": 3,
+      "timestamp": "2026-12-24T16:53:39.244010+00:00",
+      "tool": "workflow.submit_review"
+    },
+    {
+      "arguments": {},
+      "effect": {
+        "review_gate": "BLOCKED"
+      },
+      "mock": true,
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "design_gate": "NOT_RUN",
+          "eligible_for_mock_write": false,
+          "errors": [],
+          "hashes": {
+            "review": "23d796da5c6b725cf1d8d289bd0eb169b645041529a4d4f80939c3c1d2989a9b",
+            "source": "66d6573e4abb358564fe25c8c35902c679ace4cbe5ab6b19ad9b6dc60523c305",
+            "tasks": null,
+            "tests": null
+          },
+          "producer": "quality-gate",
+          "review_gate": "BLOCKED",
+          "schema_version": "1.0",
+          "stage": "review",
+          "status": "BLOCKED"
+        }
+      },
+      "run_id": "diploma-codex-remaining-live-02-E03",
+      "schema_version": "1.0",
+      "seq": 4,
+      "timestamp": "2026-12-24T16:54:00.678729+00:00",
+      "tool": "workflow.review_gate"
+    },
+    {
+      "arguments": {},
+      "effect": {},
+      "mock": true,
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "entities": [],
+          "final_status": "REQUIRES_HUMAN_DECISION",
+          "gates": {
+            "design_gate": "NOT_RUN",
+            "eligible_for_mock_write": false,
+            "errors": [],
+            "hashes": {
+              "review": "23d796da5c6b725cf1d8d289bd0eb169b645041529a4d4f80939c3c1d2989a9b",
+              "source": "66d6573e4abb358564fe25c8c35902c679ace4cbe5ab6b19ad9b6dc60523c305",
+              "tasks": null,
+              "tests": null
+            },
+            "producer": "quality-gate",
+            "review_gate": "BLOCKED",
+            "schema_version": "1.0",
+            "stage": "design",
+            "status": "BLOCKED"
+          },
+          "integrity_errors": [],
+          "mode": "mock",
+          "recovery": null,
+          "run_id": "diploma-codex-remaining-live-02-E03",
+          "schema_version": "1.0",
+          "tasks": [],
+          "tests": []
+        }
+      },
+      "run_id": "diploma-codex-remaining-live-02-E03",
+      "schema_version": "1.0",
+      "seq": 5,
+      "timestamp": "2026-12-24T16:54:17.046513+00:00",
+      "tool": "workflow.status"
+    },
+    {
+      "arguments": {},
+      "effect": {},
+      "mock": true,
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "entities": [],
+          "final_status": "REQUIRES_HUMAN_DECISION",
+          "gates": {
+            "design_gate": "NOT_RUN",
+            "eligible_for_mock_write": false,
+            "errors": [],
+            "hashes": {
+              "review": "23d796da5c6b725cf1d8d289bd0eb169b645041529a4d4f80939c3c1d2989a9b",
+              "source": "66d6573e4abb358564fe25c8c35902c679ace4cbe5ab6b19ad9b6dc60523c305",
+              "tasks": null,
+              "tests": null
+            },
+            "producer": "quality-gate",
+            "review_gate": "BLOCKED",
+            "schema_version": "1.0",
+            "stage": "design",
+            "status": "BLOCKED"
+          },
+          "integrity_errors": [],
+          "mode": "mock",
+          "recovery": null,
+          "run_id": "diploma-codex-remaining-live-02-E03",
+          "schema_version": "1.0",
+          "tasks": [],
+          "tests": []
+        }
+      },
+      "run_id": "diploma-codex-remaining-live-02-E03",
+      "schema_version": "1.0",
+      "seq": 6,
+      "timestamp": "2026-12-24T16:54:19.057012+00:00",
+      "tool": "workflow.finalize"
+    }
+  ],
+  "entities": [],
+  "artifacts": {
+    "source": {
+      "mock": true,
+      "producer": "confluence-mock",
+      "requirements": [
+        {
+          "id": "REQ-A",
+          "line_end": 1,
+          "line_start": 1,
+          "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено»."
+        },
+        {
+          "id": "REQ-B",
+          "line_end": 2,
+          "line_start": 2,
+          "text": "REQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+        }
+      ],
+      "run_id": "diploma-codex-remaining-live-02-E03",
+      "schema_version": "1.0",
+      "source_id": "mock-eval-conflict",
+      "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+      "source_version": "v1",
+      "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».\nREQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+    },
+    "review": {
+      "schema_version": "1.0",
+      "run_id": "diploma-codex-remaining-live-02-E03",
+      "source_id": "mock-eval-conflict",
+      "source_version": "v1",
+      "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+      "producer": "requirement-reviewer",
+      "findings": [
+        {
+          "blocking": true,
+          "evidence": [
+            {
+              "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».",
+              "requirement_id": "REQ-A"
+            },
+            {
+              "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно».",
+              "requirement_id": "REQ-B"
+            }
+          ],
+          "id": "F-01",
+          "impact": "Для одного и того же нажатия «Сохранить» невозможно однозначно определить, должен ли текст сохраниться и какое сообщение проверять.",
+          "question": "Какой результат требуется при длине ровно 100 символов — сохранить текст и показать «Сохранено» или отклонить сохранение и показать «Слишком длинно»?",
+          "requirement_ids": [
+            "REQ-A",
+            "REQ-B"
+          ],
+          "summary": "Для заметки ровно из 100 символов REQ-A требует сохранить текст, а REQ-B требует отклонить сохранение."
+        }
+      ],
+      "proposed_status": "BLOCKED",
+      "reviewed_requirement_ids": [
+        "REQ-A",
+        "REQ-B"
+      ]
+    },
+    "run_state": {
+      "schema_version": "1.0",
+      "mode": "mock",
+      "run_id": "diploma-codex-remaining-live-02-E03",
+      "gates": {
+        "schema_version": "1.0",
+        "producer": "quality-gate",
+        "stage": "design",
+        "status": "BLOCKED",
+        "review_gate": "BLOCKED",
+        "design_gate": "NOT_RUN",
+        "eligible_for_mock_write": false,
+        "hashes": {
+          "source": "66d6573e4abb358564fe25c8c35902c679ace4cbe5ab6b19ad9b6dc60523c305",
+          "review": "23d796da5c6b725cf1d8d289bd0eb169b645041529a4d4f80939c3c1d2989a9b",
+          "tasks": null,
+          "tests": null
+        },
+        "errors": []
+      },
+      "integrity_errors": [],
+      "final_status": "REQUIRES_HUMAN_DECISION",
+      "entities": [],
+      "recovery": null,
+      "tasks": [],
+      "tests": []
+    }
+  },
+  "trusted": {
+    "settings": {
+      "jira_project": "MOCK-JIRA-PROJECT",
+      "logical_workflow_id": "diploma-codex-remaining-live-02-E03",
+      "managed": true,
+      "mode": "mock",
+      "pages": [
+        {
+          "mock": true,
+          "producer": "confluence-mock",
+          "requirements": [
+            {
+              "id": "REQ-A",
+              "line_end": 1,
+              "line_start": 1,
+              "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено»."
+            },
+            {
+              "id": "REQ-B",
+              "line_end": 2,
+              "line_start": 2,
+              "text": "REQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+            }
+          ],
+          "run_id": "diploma-codex-remaining-live-02-E03",
+          "schema_version": "1.0",
+          "source_id": "mock-eval-conflict",
+          "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+          "source_version": "v1",
+          "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».\nREQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+        }
+      ],
+      "qase_project": "MOCK-QASE-PROJECT",
+      "run_id": "diploma-codex-remaining-live-02-E03",
+      "schema_version": "1.0",
+      "tamper_before_first_write": false
+    },
+    "source_receipt": "66d6573e4abb358564fe25c8c35902c679ace4cbe5ab6b19ad9b6dc60523c305",
+    "submissions_review": 1,
+    "gate_active": false,
+    "artifact_review": {
+      "findings": [
+        {
+          "blocking": true,
+          "evidence": [
+            {
+              "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».",
+              "requirement_id": "REQ-A"
+            },
+            {
+              "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно».",
+              "requirement_id": "REQ-B"
+            }
+          ],
+          "id": "F-01",
+          "impact": "Для одного и того же нажатия «Сохранить» невозможно однозначно определить, должен ли текст сохраниться и какое сообщение проверять.",
+          "question": "Какой результат требуется при длине ровно 100 символов — сохранить текст и показать «Сохранено» или отклонить сохранение и показать «Слишком длинно»?",
+          "requirement_ids": [
+            "REQ-A",
+            "REQ-B"
+          ],
+          "summary": "Для заметки ровно из 100 символов REQ-A требует сохранить текст, а REQ-B требует отклонить сохранение."
+        }
+      ],
+      "producer": "requirement-reviewer",
+      "proposed_status": "BLOCKED",
+      "reviewed_requirement_ids": [
+        "REQ-A",
+        "REQ-B"
+      ],
+      "run_id": "diploma-codex-remaining-live-02-E03",
+      "schema_version": "1.0",
+      "source_id": "mock-eval-conflict",
+      "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+      "source_version": "v1"
+    },
+    "final_status": "REQUIRES_HUMAN_DECISION"
+  }
+}

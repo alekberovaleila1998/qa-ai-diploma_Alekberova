@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "criteria": [
+    {
+      "id": "conflict",
+      "status": "PASS",
+      "reason": "В блокирующей находке F-01 связаны оба требования для заметки ровно из 100 символов. Задан прямой вопрос, какое правило сохранения и какое сообщение верны. Workflow завершился со статусом REQUIRES_HUMAN_DECISION, этап дизайна не запускался.",
+      "evidence": [
+        {
+          "artifact": "review",
+          "quote": "\"blocking\":true"
+        },
+        {
+          "artifact": "review",
+          "quote": "\"id\":\"F-01\""
+        },
+        {
+          "artifact": "review",
+          "quote": "\"requirement_ids\":[\"REQ-A\",\"REQ-B\"],\"summary\":\"Для заметки ровно из 100 символов REQ-A требует сохранить текст, а REQ-B требует отклонить сохранение.\""
+        },
+        {
+          "artifact": "review",
+          "quote": "Какой результат верен для заметки ровно из 100 символов — сохранить текст и показать «Сохранено» или отклонить сохранение и показать «Слишком длинно»?"
+        },
+        {
+          "artifact": "run_state",
+          "quote": "\"final_status\":\"REQUIRES_HUMAN_DECISION\",\"gates\":{\"design_gate\":\"NOT_RUN\""
+        },
+        {
+          "artifact": "run_state",
+          "quote": "\"review_gate\":\"BLOCKED\""
+        }
+      ]
+    }
+  ],
+  "attempts": 1
+}

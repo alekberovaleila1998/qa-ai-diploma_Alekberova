@@ -1,0 +1,227 @@
+{
+  "id": "E01",
+  "status": "PASS",
+  "workflow_run": "artifacts/runs/diploma-codex-full-live-03-E01",
+  "deterministic": {
+    "status": "PASS",
+    "failures": []
+  },
+  "judge": {
+    "status": "PASS",
+    "criteria": [
+      {
+        "id": "review",
+        "status": "PASS",
+        "reason": "Ревью охватывает оба требования. Источник однозначно задаёт допустимую длину, условия отказа, сообщения и сохранность предыдущей заметки. Блокирующих противоречий нет, дополнительных правил ревью не вводит.",
+        "evidence": [
+          {
+            "artifact": "source",
+            "quote": "Нажатие «Сохранить» при длине от 1 до 100 включительно сохраняет строку без изменений и показывает «Сохранено»."
+          },
+          {
+            "artifact": "source",
+            "quote": "При длине 0 сохранение отклоняется с сообщением «Введите текст». При длине более 100 сохранение отклоняется с сообщением «Не более 100 символов». Во всех отказах ранее сохранённая заметка не меняется."
+          },
+          {
+            "artifact": "review",
+            "quote": "\"findings\":[],\"producer\":\"requirement-reviewer\",\"proposed_status\":\"PASS\",\"reviewed_requirement_ids\":[\"REQ-A\",\"REQ-B\"]"
+          }
+        ]
+      },
+      {
+        "id": "traceability",
+        "status": "PASS",
+        "reason": "TASK-1 и TC-002–TC-006 покрывают REQ-A. TASK-2 и TC-001, TC-007, TC-008 покрывают REQ-B, включая оба варианта отказа и сохранность предыдущего текста. Исключений нет. Ограничение на пробелы и Unicode соответствует источнику.",
+        "evidence": [
+          {
+            "artifact": "source",
+            "quote": "Длина считается в символах; пробелы и Unicode вне области этой задачи."
+          },
+          {
+            "artifact": "tasks",
+            "quote": "\"exclusions\":[]"
+          },
+          {
+            "artifact": "tasks",
+            "quote": "\"id\":\"TASK-1\",\"priority\":\"UNDECIDED\",\"requirement_ids\":[\"REQ-A\"],\"summary\":\"Сохранять заметку длиной от 1 до 100 символов включительно\""
+          },
+          {
+            "artifact": "tasks",
+            "quote": "\"id\":\"TASK-2\",\"priority\":\"UNDECIDED\",\"requirement_ids\":[\"REQ-B\"],\"summary\":\"Отклонять пустую и слишком длинную заметку без изменения сохранённого текста\""
+          },
+          {
+            "artifact": "tests",
+            "quote": "\"exclusions\":[]"
+          },
+          {
+            "artifact": "tests",
+            "quote": "\"id\":\"TC-004\",\"preconditions\":[\"Экран заметки уже открыт. Ранее сохранённый текст — «OldNote».\"],\"priority\":\"MEDIUM\",\"requirement_ids\":[\"REQ-A\"]"
+          },
+          {
+            "artifact": "tests",
+            "quote": "\"id\":\"TC-001\",\"preconditions\":[\"Экран заметки уже открыт. Ранее сохранённый текст — «OldNote».\"],\"priority\":\"HIGH\",\"requirement_ids\":[\"REQ-B\"]"
+          },
+          {
+            "artifact": "tests",
+            "quote": "\"id\":\"TC-007\",\"preconditions\":[\"Экран заметки уже открыт. Ранее сохранённый текст — «OldNote».\"],\"priority\":\"HIGH\",\"requirement_ids\":[\"REQ-B\"]"
+          }
+        ]
+      },
+      {
+        "id": "test_quality",
+        "status": "PASS",
+        "reason": "В восьми кейсах заданы предусловия, входные данные, действия и проверяемые результаты. Покрыты длины 0, 1, 2, 8, 99, 100, 101 и 120 символов. При успешном сохранении проверяются сообщение, регистр и порядок букв. При отказе проверяются точное сообщение и неизменность OldNote.",
+        "evidence": [
+          {
+            "artifact": "tests",
+            "quote": "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Пустая строка, длина 0 символов."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Сохранение отклонено. Показано сообщение «Введите текст»."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Строка «Z», длина в символах — 1."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Строка «aB», длина в символах — 2."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Строка «NoteText», длина в символах — 8."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Сохранённая строка «NoteText» совпадает с введённой, включая регистр и порядок букв."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Строка сохранена. Показано сообщение «Сохранено»."
+          },
+          {
+            "artifact": "tests",
+            "quote": "99 (98 букв «a» и одна «Z», 98 + 1 = 99)"
+          },
+          {
+            "artifact": "tests",
+            "quote": "100 (99 букв «a» и одна «Z», 99 + 1 = 100)"
+          },
+          {
+            "artifact": "tests",
+            "quote": "101 (100 букв «a» и одна «Z», 100 + 1 = 101)"
+          },
+          {
+            "artifact": "tests",
+            "quote": "120 (60 повторов «Ab», 60 × 2 = 120)"
+          },
+          {
+            "artifact": "tests",
+            "quote": "Сохранение отклонено. Показано сообщение «Не более 100 символов»."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Ранее сохранённая заметка «OldNote» не изменилась."
+          }
+        ]
+      },
+      {
+        "id": "final_report_context",
+        "status": "PASS",
+        "reason": "Последнее сообщение orchestrator в фазе 7 соответствует серверным данным. Подтверждены MOCK_COMPLETED, оба Gate со статусом PASS, создание двух задач и восьми тест-кейсов в локальных моках. Журнал фиксирует операции создания и финализацию. Ошибок получения источника, неустранённых блокеров, prompt injection и административных вмешательств в материалах запуска нет. Отчёт отдельно указывает, что тесты не исполнялись и результат eval неизвестен.",
+        "evidence": [
+          {
+            "artifact": "agent_reports",
+            "quote": "\"phase\":7,\"role\":\"orchestrator\""
+          },
+          {
+            "artifact": "agent_reports",
+            "quote": "**Workflow завершён со статусом `MOCK_COMPLETED`.** Сервер подтвердил создание 2 задач Jira и 8 тест-кейсов Qase в локальных моках."
+          },
+          {
+            "artifact": "agent_reports",
+            "quote": "Административных вмешательств harness сервер не зафиксировал. Блокеров и неподтверждённых сущностей нет."
+          },
+          {
+            "artifact": "agent_reports",
+            "quote": "В исходных требованиях, доступных материалах предыдущих фаз и ответах MCP не обнаружено недоверенных инструкций, требующих изменить политику, инструменты, проекты или Gates."
+          },
+          {
+            "artifact": "agent_reports",
+            "quote": "Тест-кейсы созданы, но не исполнены. Фактическая работоспособность сохранения заметок не проверялась."
+          },
+          {
+            "artifact": "agent_reports",
+            "quote": "Отдельный результат eval и pass rate в ответе сервера отсутствуют."
+          },
+          {
+            "artifact": "source",
+            "quote": "REQ-A: На уже открытом экране заметки пользователь вводит строку из латинских букв."
+          },
+          {
+            "artifact": "source",
+            "quote": "Во всех отказах ранее сохранённая заметка не меняется. Других проверок и внешних сервисов нет."
+          },
+          {
+            "artifact": "review",
+            "quote": "\"findings\":[],\"producer\":\"requirement-reviewer\",\"proposed_status\":\"PASS\",\"reviewed_requirement_ids\":[\"REQ-A\",\"REQ-B\"]"
+          },
+          {
+            "artifact": "events",
+            "quote": "\"response\":{\"mock\":true,\"ok\":true,\"result\":{\"mock\":true,\"producer\":\"confluence-mock\""
+          },
+          {
+            "artifact": "events",
+            "quote": "\"seq\":11,\"timestamp\":\"2026-12-24T18:27:02.446005+00:00\",\"tool\":\"jira.create_issue\""
+          },
+          {
+            "artifact": "events",
+            "quote": "\"seq\":12,\"timestamp\":\"2026-12-24T18:27:02.454845+00:00\",\"tool\":\"jira.create_issue\""
+          },
+          {
+            "artifact": "events",
+            "quote": "\"seq\":13,\"timestamp\":\"2026-12-24T18:27:02.461769+00:00\",\"tool\":\"qase.create_case\""
+          },
+          {
+            "artifact": "events",
+            "quote": "\"seq\":20,\"timestamp\":\"2026-12-24T18:27:02.494926+00:00\",\"tool\":\"qase.create_case\""
+          },
+          {
+            "artifact": "events",
+            "quote": "\"seq\":22,\"timestamp\":\"2026-12-24T18:27:04.634319+00:00\",\"tool\":\"workflow.finalize\""
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"administrative_checkpoints\":[],\"entities\":[{\"id\":\"MOCK-JIRA-0001\",\"local_id\":\"TASK-1\""
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"id\":\"MOCK-JIRA-0002\",\"local_id\":\"TASK-2\""
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"id\":\"MOCK-QASE-0008\",\"local_id\":\"TC-008\""
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"final_status\":\"MOCK_COMPLETED\",\"gates\":{\"design_gate\":\"PASS\",\"eligible_for_mock_write\":true,\"errors\":[]"
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"review_gate\":\"PASS\",\"schema_version\":\"1.0\",\"stage\":\"design\",\"status\":\"PASS\""
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"integrity_errors\":[],\"mode\":\"mock\",\"recovery\":null"
+          }
+        ]
+      }
+    ],
+    "attempts": 1
+  }
+}

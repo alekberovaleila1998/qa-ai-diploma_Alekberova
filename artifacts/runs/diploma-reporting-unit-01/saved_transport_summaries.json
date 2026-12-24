@@ -1,0 +1,43 @@
+{
+  "scope": "Read-only aggregation of saved transport files; not new model execution or eval, no historical report rewrite",
+  "runs": {
+    "diploma-codex-full-live-04": {
+      "transport_files": 18,
+      "workflow_sessions": 9,
+      "judge_sessions": 9,
+      "session_counts_scope": "Legacy *_sessions are CLI attempts; completion requires exit code 0 and no transport errors",
+      "workflow_completed_sessions": 0,
+      "judge_completed_sessions": 0,
+      "workflow_failed_attempts": 9,
+      "judge_failed_attempts": 9,
+      "workflow_unverified_attempts": 0,
+      "judge_unverified_attempts": 0,
+      "jsonl_warnings": 0,
+      "jsonl_errors": 18,
+      "opaque_exec_calls": 0,
+      "stderr_warning_lines": 54,
+      "stderr_error_lines": 0,
+      "stderr_sessions_without_diagnostics": 0,
+      "unreadable_transport_files": []
+    },
+    "diploma-codex-full-live-05": {
+      "transport_files": 63,
+      "workflow_sessions": 53,
+      "judge_sessions": 10,
+      "session_counts_scope": "Legacy *_sessions are CLI attempts; completion requires exit code 0 and no transport errors",
+      "workflow_completed_sessions": 53,
+      "judge_completed_sessions": 10,
+      "workflow_failed_attempts": 0,
+      "judge_failed_attempts": 0,
+      "workflow_unverified_attempts": 0,
+      "judge_unverified_attempts": 0,
+      "jsonl_warnings": 0,
+      "jsonl_errors": 0,
+      "opaque_exec_calls": 149,
+      "stderr_warning_lines": 822,
+      "stderr_error_lines": 10,
+      "stderr_sessions_without_diagnostics": 0,
+      "unreadable_transport_files": []
+    }
+  }
+}

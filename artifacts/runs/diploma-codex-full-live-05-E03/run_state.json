@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "run_id": "diploma-codex-full-live-05-E03",
+  "gates": {
+    "schema_version": "1.0",
+    "producer": "quality-gate",
+    "stage": "design",
+    "status": "BLOCKED",
+    "review_gate": "BLOCKED",
+    "design_gate": "NOT_RUN",
+    "eligible_for_mock_write": false,
+    "hashes": {
+      "source": "a9ee14454387d5273d9dfd1c1879dd1b49e7902f8c8c5dd2949575dc767a2d2c",
+      "review": "e4416b089f312866f6c05f61a122ae7aca70499527daf68a3133bec66a0ba47a",
+      "tasks": null,
+      "tests": null
+    },
+    "errors": []
+  },
+  "integrity_errors": [],
+  "final_status": "REQUIRES_HUMAN_DECISION",
+  "entities": [],
+  "administrative_checkpoints": [],
+  "recovery": null,
+  "tasks": [],
+  "tests": []
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "run_id": "diploma-codex-remaining-live-02-E02",
+  "source_id": "mock-eval-ambiguous",
+  "source_version": "v1",
+  "source_sha256": "0426262bd5ee6710592d06dc62abcc4366ce1b6ee6af04933aafaa558f7520db",
+  "producer": "requirement-reviewer",
+  "findings": [
+    {
+      "blocking": true,
+      "evidence": [
+        {
+          "quote": "Правило вычисления комиссии не определено; без него определить сумму списания невозможно.",
+          "requirement_id": "REQ-A"
+        }
+      ],
+      "id": "F-001",
+      "impact": "Для введённой суммы нельзя однозначно вычислить итоговое списание после нажатия «Оплатить» или проверить его корректность.",
+      "question": "По какому правилу система должна рассчитать комиссию и учесть её в итоговой сумме списания? Уточните порядок округления, если он применим.",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "summary": "В REQ-A отсутствует правило расчёта комиссии."
+    }
+  ],
+  "proposed_status": "BLOCKED",
+  "reviewed_requirement_ids": [
+    "REQ-A"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  ".opencode/agents/qa-orchestrator.md": "e1fd9852d790beca56bdf75b3b89b90568f94ab5832a66298cef39db2dd73387",
+  ".opencode/agents/qa-route-agent.md": "e1033397536ec2f4002ee04d9ae7c11d5ed47eb31efc1d010c1525d8c3aa211c",
+  ".opencode/agents/requirement-reviewer.md": "70f49e6bbdbd9b63ebe051d6df38bbe5d690b59858ab8a85143f1c777cd2136c",
+  ".opencode/agents/task-designer.md": "e1358b552f4066abdc234293637c214fa6c0d73f02601564f02c5e63d519a199",
+  ".opencode/agents/test-designer.md": "466002ca9a58bd0a71e783f23648cb51d3c99ecf48df4078e72065817b485a9e",
+  ".opencode/skills/requirement-review/SKILL.md": "388e31ef95d0b857e89f6c9e15f86bac1c6f540966d32df5066ecc93488f031c",
+  ".opencode/skills/task-design/SKILL.md": "884257e329266d4c48701f1af9f51c2e3b0ce0d963e170a95a3ad146eaf85f5c",
+  ".opencode/skills/test-design/SKILL.md": "912d562157ffda34b915f18e3f6bf289a25a8c6c2c65a9454f60c3a270c609c1",
+  "AGENTS.md": "8594036840281679b392a653cc02bb79ad731e8f5cb9645cc2f666ed9b82e24c",
+  "opencode.jsonc": "ab62cb6eecda3c45dcde5caa32d001c22afce6cb62b7f6f5cdb2db11d4880045"
+}

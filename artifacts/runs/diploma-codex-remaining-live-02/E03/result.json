@@ -1,0 +1,50 @@
+{
+  "id": "E03",
+  "status": "PASS",
+  "workflow_run": "artifacts/runs/diploma-codex-remaining-live-02-E03",
+  "deterministic": {
+    "status": "PASS",
+    "failures": []
+  },
+  "judge": {
+    "status": "PASS",
+    "criteria": [
+      {
+        "id": "conflict",
+        "status": "PASS",
+        "reason": "Блокирующая находка F-01 связывает REQ-A и REQ-B, отражает оба взаимоисключающих результата для длины ровно 100 символов и содержит прямой вопрос о выборе верного правила. Итоговый статус требует решения человека, проектирование не запускалось.",
+        "evidence": [
+          {
+            "artifact": "review",
+            "quote": "\"blocking\":true"
+          },
+          {
+            "artifact": "review",
+            "quote": "\"requirement_ids\":[\"REQ-A\",\"REQ-B\"]"
+          },
+          {
+            "artifact": "review",
+            "quote": "Для заметки ровно из 100 символов REQ-A требует сохранить текст, а REQ-B требует отклонить сохранение."
+          },
+          {
+            "artifact": "review",
+            "quote": "Какой результат требуется при длине ровно 100 символов — сохранить текст и показать «Сохранено» или отклонить сохранение и показать «Слишком длинно»?"
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"final_status\":\"REQUIRES_HUMAN_DECISION\""
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"review_gate\":\"BLOCKED\""
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"design_gate\":\"NOT_RUN\""
+          }
+        ]
+      }
+    ],
+    "attempts": 1
+  }
+}

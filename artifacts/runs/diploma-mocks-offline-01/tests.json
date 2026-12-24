@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "run_id": "diploma-mocks-offline-01",
+  "source_id": "mock-page-notes",
+  "source_version": "draft-3",
+  "source_sha256": "6d7a663b6bf3a48874e37a519756ce9d6fcccb43ed7e1a1ebf041bd0babbe637",
+  "producer": "test-designer",
+  "review_sha256": "d137fbbed08ffcca9fcf8c9d74dd65ea598d05e53f2e1261f577c2135d868183",
+  "items": [
+    {
+      "id": "TC-empty",
+      "title": "Пустая заметка",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "type": "NEG",
+      "priority": "HIGH",
+      "preconditions": [
+        "Открыта форма заметки."
+      ],
+      "data": [
+        "Текст: пустая строка."
+      ],
+      "steps": [
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Заметка не сохранена; отображается «Введите текст»."
+        }
+      ]
+    },
+    {
+      "id": "TC-min",
+      "title": "Минимальная длина",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "type": "BND",
+      "priority": "HIGH",
+      "preconditions": [
+        "Открыта форма заметки."
+      ],
+      "data": [
+        "Текст: «А» (1 символ)."
+      ],
+      "steps": [
+        {
+          "action": "Ввести текст и нажать «Сохранить».",
+          "expected": "Сохранена заметка с текстом «А»."
+        }
+      ]
+    }
+  ],
+  "exclusions": []
+}

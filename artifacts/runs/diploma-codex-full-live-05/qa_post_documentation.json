@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-24T20:07:11.293165+00:00",
+  "source_files_changed": [],
+  "prior_artifacts_changed": [],
+  "original_run_artifacts_changed": [],
+  "protected_hw8_files_changed": [],
+  "documentation_only_updated_after_qa": true,
+  "note": "Post-QA preservation check; no model, workflow tools, or unit suite rerun",
+  "status": "PASS"
+}

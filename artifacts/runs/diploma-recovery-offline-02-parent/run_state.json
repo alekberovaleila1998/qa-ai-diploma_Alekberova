@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "run_id": "diploma-recovery-offline-02-parent",
+  "gates": {
+    "schema_version": "1.0",
+    "producer": "quality-gate",
+    "stage": "design",
+    "status": "PASS",
+    "review_gate": "PASS",
+    "design_gate": "PASS",
+    "eligible_for_mock_write": true,
+    "hashes": {
+      "source": "01289e34dd066dff627c4dbc525eab5a1b2deaf5f0790b2fec339d344909b19a",
+      "review": "e224f515c465c84f84af757a8a1c3da66da1a15a9dab468a21ce62f50972e85c",
+      "tasks": "9c84a29c5da9394b57bd4c79e40b6c3c59032bc831cb6a3ff17597f8232eaae0",
+      "tests": "d4d3a8c7c61b891e5f2ce24c53b6bde2827ac0813590dc76f60a4d0924a0f067"
+    },
+    "errors": []
+  },
+  "integrity_errors": [],
+  "final_status": "PARTIAL",
+  "entities": [
+    {
+      "service": "jira",
+      "id": "MOCK-JIRA-0001",
+      "local_id": "TASK-save",
+      "project_id": "MOCK-JIRA-PROJECT",
+      "payload": {
+        "acceptance_criteria": [
+          "Заметка длиной 1–100 символов сохраняется.",
+          "Пустая заметка отклоняется с сообщением «Введите текст»."
+        ],
+        "dependencies": [],
+        "description": "Добавить сохранение заметки и проверку пустого текста.",
+        "id": "TASK-save",
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-A",
+          "REQ-B"
+        ],
+        "summary": "Сохранение заметки"
+      }
+    }
+  ],
+  "recovery": null,
+  "tasks": [
+    {
+      "acceptance_criteria": [
+        "Заметка длиной 1–100 символов сохраняется.",
+        "Пустая заметка отклоняется с сообщением «Введите текст»."
+      ],
+      "dependencies": [],
+      "description": "Добавить сохранение заметки и проверку пустого текста.",
+      "id": "TASK-save",
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A",
+        "REQ-B"
+      ],
+      "summary": "Сохранение заметки"
+    }
+  ],
+  "tests": [
+    {
+      "data": [
+        "Текст: пустая строка."
+      ],
+      "id": "TC-empty",
+      "preconditions": [
+        "Открыта форма заметки."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Заметка не сохранена; отображается «Введите текст»."
+        }
+      ],
+      "title": "Пустая заметка",
+      "type": "NEG"
+    },
+    {
+      "data": [
+        "Текст: «А» (1 символ)."
+      ],
+      "id": "TC-min",
+      "preconditions": [
+        "Открыта форма заметки."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Ввести текст и нажать «Сохранить».",
+          "expected": "Сохранена заметка с текстом «А»."
+        }
+      ],
+      "title": "Минимальная длина",
+      "type": "BND"
+    }
+  ]
+}

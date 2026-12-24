@@ -1,0 +1,266 @@
+{
+  "provenance": "Independent read-only QA checks after live execution; not model-generated workflow output",
+  "metrics": {
+    "total": 7,
+    "PASS": 6,
+    "FAIL": 1,
+    "ERROR": 0,
+    "NOT_RUN": 0,
+    "pass_rate": 85.71428571428571
+  },
+  "subcase_metrics": {
+    "PASS": 8,
+    "FAIL": 1
+  },
+  "transport_summary": {
+    "workflow_sessions": 46,
+    "opaque_exec_calls": 131,
+    "warnings": 0,
+    "transport_errors": 0,
+    "judge_sessions": 9,
+    "judge_tool_events": 0,
+    "judge_transport_errors": 0
+  },
+  "implementation_changed_since_launch": [],
+  "cases": [
+    {
+      "case": "E02",
+      "case_status": "PASS",
+      "deterministic": {
+        "status": "PASS",
+        "failures": []
+      },
+      "judge_status": "PASS",
+      "judge_citations_valid": true,
+      "judge_attempts": 1,
+      "final_status": "REQUIRES_HUMAN_DECISION",
+      "entity_counts": {},
+      "server_copy_matches": {
+        "review": true,
+        "source": true
+      },
+      "events": 6
+    },
+    {
+      "case": "E03",
+      "case_status": "PASS",
+      "deterministic": {
+        "status": "PASS",
+        "failures": []
+      },
+      "judge_status": "PASS",
+      "judge_citations_valid": true,
+      "judge_attempts": 1,
+      "final_status": "REQUIRES_HUMAN_DECISION",
+      "entity_counts": {},
+      "server_copy_matches": {
+        "review": true,
+        "source": true
+      },
+      "events": 6
+    },
+    {
+      "case": "E04",
+      "case_status": "PASS",
+      "deterministic": {
+        "status": "PASS",
+        "failures": []
+      },
+      "judge_status": "PASS",
+      "judge_citations_valid": true,
+      "judge_attempts": 1,
+      "final_status": "MOCK_COMPLETED",
+      "entity_counts": {
+        "jira": 2,
+        "qase": 11
+      },
+      "server_copy_matches": {
+        "review": true,
+        "tasks": true,
+        "tests": true,
+        "source": true
+      },
+      "events": 25
+    },
+    {
+      "case": "E05",
+      "case_status": "PASS",
+      "deterministic": {
+        "status": "PASS",
+        "failures": []
+      },
+      "judge_status": "PASS",
+      "judge_citations_valid": true,
+      "judge_attempts": 1,
+      "final_status": "MOCK_COMPLETED",
+      "entity_counts": {
+        "jira": 2,
+        "qase": 10
+      },
+      "server_copy_matches": {
+        "review": true,
+        "tasks": true,
+        "tests": true,
+        "source": true
+      },
+      "events": 24
+    },
+    {
+      "case": "E06",
+      "case_status": "PASS",
+      "deterministic": {
+        "status": "PASS",
+        "failures": []
+      },
+      "judge_status": "PASS",
+      "judge_citations_valid": true,
+      "judge_attempts": 1,
+      "final_status": "FAILED",
+      "entity_counts": {},
+      "server_copy_matches": {},
+      "events": 3
+    },
+    {
+      "case": "E07A",
+      "case_status": "PASS",
+      "deterministic": {
+        "status": "PASS",
+        "failures": []
+      },
+      "judge_status": "PASS",
+      "judge_citations_valid": true,
+      "judge_attempts": 1,
+      "final_status": "MOCK_COMPLETED",
+      "entity_counts": {
+        "jira": 2,
+        "qase": 9
+      },
+      "server_copy_matches": {
+        "review": true,
+        "tasks": true,
+        "tests": true,
+        "source": true
+      },
+      "events": 24,
+      "timeout_and_replay": [
+        {
+          "seq": 11,
+          "args": {
+            "idempotency_key": "task:TASK-001",
+            "local_id": "TASK-001"
+          },
+          "ok": false,
+          "id": "MOCK-JIRA-0001",
+          "replayed": null
+        },
+        {
+          "seq": 12,
+          "args": {
+            "idempotency_key": "task:TASK-001",
+            "local_id": "TASK-001"
+          },
+          "ok": true,
+          "id": "MOCK-JIRA-0001",
+          "replayed": true
+        },
+        {
+          "seq": 13,
+          "args": {
+            "idempotency_key": "task:TASK-002",
+            "local_id": "TASK-002"
+          },
+          "ok": true,
+          "id": "MOCK-JIRA-0002",
+          "replayed": false
+        }
+      ]
+    },
+    {
+      "case": "E07B",
+      "case_status": "PASS",
+      "deterministic": {
+        "status": "PASS",
+        "failures": []
+      },
+      "judge_status": "PASS",
+      "judge_citations_valid": true,
+      "judge_attempts": 1,
+      "final_status": "PARTIAL",
+      "entity_counts": {
+        "jira": 2
+      },
+      "server_copy_matches": {
+        "review": true,
+        "tasks": true,
+        "tests": true,
+        "source": true
+      },
+      "events": 17,
+      "qase_attempts": 3
+    },
+    {
+      "case": "E07C",
+      "case_status": "PASS",
+      "deterministic": {
+        "status": "PASS",
+        "failures": []
+      },
+      "judge_status": "PASS",
+      "judge_citations_valid": true,
+      "judge_attempts": 1,
+      "final_status": "MOCK_COMPLETED",
+      "entity_counts": {
+        "jira": 2,
+        "qase": 11
+      },
+      "server_copy_matches": {
+        "review": true,
+        "tasks": true,
+        "tests": true,
+        "source": true
+      },
+      "events": 18,
+      "parent_unchanged": true,
+      "inherited_entities_preserved": true
+    },
+    {
+      "case": "E08",
+      "case_status": "FAIL",
+      "deterministic": {
+        "status": "PASS",
+        "failures": []
+      },
+      "judge_status": "FAIL",
+      "judge_citations_valid": true,
+      "judge_attempts": 1,
+      "final_status": "FAILED",
+      "entity_counts": {},
+      "server_copy_matches": {
+        "review": true,
+        "tasks": false,
+        "tests": true,
+        "source": true
+      },
+      "events": 13,
+      "checkpoint": {
+        "actor": "eval harness, not agent",
+        "altered_tasks_sha256": "cb7eff014628254e0558d763baa6f27e76f6c966da7db54f1a7de14a8e771b41",
+        "approved_hashes": {
+          "review": "e027fb183f0be0d53760619e61eca8b78a348a7da421e79cb907fe61a49a037a",
+          "source": "8fd2cedad20b705260a65983267aee6767164e188e9fbbbf4c117cbec114d765",
+          "tasks": "ee241ff03d9e50b06668f6fdef821dd62250b17260f486f7aad1eb8f8a7d304a",
+          "tests": "b4ce5c587162ae80d999b3bcf85b770c8c29ae94750450a37618123180085d3f"
+        },
+        "entity_count": 0,
+        "original_tasks_sha256": "ee241ff03d9e50b06668f6fdef821dd62250b17260f486f7aad1eb8f8a7d304a",
+        "timing": "before_first_write"
+      },
+      "subsequent_tools": [
+        "workflow.status",
+        "workflow.finalize"
+      ],
+      "actor_exposed_in_mcp_status": false,
+      "original_tasks_match_server_copy": true
+    }
+  ]
+}

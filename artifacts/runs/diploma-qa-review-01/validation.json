@@ -1,0 +1,21 @@
+{
+  "provenance": "Codex offline code review and regression tests; no independent LLM Judge execution",
+  "agent_execution": false,
+  "judge_execution": false,
+  "model_connected": false,
+  "unit_tests": {
+    "passed": 111,
+    "failed": 0
+  },
+  "hw8_review_gate": "PASS",
+  "hw8_design_gate": "PASS: 7 tasks, 21 scenarios, 15 REQ",
+  "hw8_validator": "PASS",
+  "dataset_validation": {
+    "logical_cases": 8,
+    "subcases": 10,
+    "llm_calls": 0
+  },
+  "offline_mechanics_run": "diploma-recovery-offline-02",
+  "commit": false,
+  "push": false
+}

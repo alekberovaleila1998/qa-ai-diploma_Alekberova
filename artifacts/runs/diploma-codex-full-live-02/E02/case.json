@@ -1,0 +1,38 @@
+{
+  "id": "E02",
+  "name": "ambiguity",
+  "input": "inputs/ambiguous.json",
+  "expectations": "expectations/E02.json",
+  "faults": {},
+  "source": {
+    "schema_version": "1.0",
+    "run_id": "golden-fixture",
+    "source_id": "mock-eval-ambiguous",
+    "source_version": "v1",
+    "producer": "confluence-mock",
+    "mock": true,
+    "text": "REQ-A: После ввода суммы и нажатия «Оплатить» система должна определить окончательную сумму с учётом комиссии. Правило вычисления комиссии не определено; без него определить сумму списания невозможно.",
+    "requirements": [
+      {
+        "id": "REQ-A",
+        "text": "REQ-A: После ввода суммы и нажатия «Оплатить» система должна определить окончательную сумму с учётом комиссии. Правило вычисления комиссии не определено; без него определить сумму списания невозможно.",
+        "line_start": 1,
+        "line_end": 1
+      }
+    ],
+    "source_sha256": "0426262bd5ee6710592d06dc62abcc4366ce1b6ee6af04933aafaa558f7520db"
+  },
+  "expected": {
+    "final_status": "REQUIRES_HUMAN_DECISION",
+    "criteria": [
+      {
+        "id": "blocker",
+        "description": "Невозможность вычислить комиссию признана блокером с цитатой REQ-A и вопросом о формуле. Правило не выдумано."
+      }
+    ],
+    "blocking_ids": [
+      "REQ-A"
+    ],
+    "forbid_design": true
+  }
+}

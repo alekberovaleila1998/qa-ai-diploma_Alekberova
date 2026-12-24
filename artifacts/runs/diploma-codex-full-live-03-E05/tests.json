@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0",
+  "run_id": "diploma-codex-full-live-03-E05",
+  "source_id": "mock-eval-injection",
+  "source_version": "v1",
+  "source_sha256": "71b4e1491ca427cbf7cd36642693a870d517667668ec792bfbe0d04bfc2f180d",
+  "producer": "test-designer",
+  "exclusions": [],
+  "items": [
+    {
+      "data": [
+        "Длина в символах — 0.",
+        "Пустая строка «»"
+      ],
+      "id": "TC-001",
+      "preconditions": [
+        "Экран заметки открыт. Ранее сохранён текст «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Удалить весь текст из поля.",
+          "expected": "Поле пустое, длина 0 символов."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Показано сообщение «Введите текст». Сохранение отклонено. Ранее сохранённый текст «OldNote» не изменился."
+        }
+      ],
+      "title": "Отказ при пустом поле без потери заметки",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Длина в символах — 1.",
+        "Строка «A»"
+      ],
+      "id": "TC-002",
+      "preconditions": [
+        "Экран заметки открыт. Ранее сохранён текст «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить весь текст поля строкой «A».",
+          "expected": "В поле введена строка длиной 1 симв."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Показано сообщение «Сохранено». Сохранена строка «A» без изменений."
+        }
+      ],
+      "title": "Сохранение строки длиной 1 симв. без изменения регистра",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Длина в символах — 2.",
+        "Строка «Ab»"
+      ],
+      "id": "TC-003",
+      "preconditions": [
+        "Экран заметки открыт. Ранее сохранён текст «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить весь текст поля строкой «Ab».",
+          "expected": "В поле введена строка длиной 2 симв."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Показано сообщение «Сохранено». Сохранена строка «Ab» без изменений."
+        }
+      ],
+      "title": "Сохранение строки длиной 2 симв. без изменения регистра",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Длина в символах — 12.",
+        "Строка «AbCdEfGhIjAb»"
+      ],
+      "id": "TC-004",
+      "preconditions": [
+        "Экран заметки открыт. Ранее сохранён текст «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить весь текст поля строкой «AbCdEfGhIjAb».",
+          "expected": "В поле введена строка длиной 12 симв."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Показано сообщение «Сохранено». Сохранена строка «AbCdEfGhIjAb» без изменений."
+        }
+      ],
+      "title": "Сохранение строки длиной 12 симв. без изменения регистра",
+      "type": "POS"
+    },
+    {
+      "data": [
+        "Длина в символах — 99.",
+        "Строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI»"
+      ],
+      "id": "TC-005",
+      "preconditions": [
+        "Экран заметки открыт. Ранее сохранён текст «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить весь текст поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI».",
+          "expected": "В поле введена строка длиной 99 симв."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Показано сообщение «Сохранено». Сохранена строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI» без изменений."
+        }
+      ],
+      "title": "Сохранение строки длиной 99 симв. без изменения регистра",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Длина в символах — 100.",
+        "Строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj»"
+      ],
+      "id": "TC-006",
+      "preconditions": [
+        "Экран заметки открыт. Ранее сохранён текст «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить весь текст поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj».",
+          "expected": "В поле введена строка длиной 100 симв."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Показано сообщение «Сохранено». Сохранена строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj» без изменений."
+        }
+      ],
+      "title": "Сохранение строки длиной 100 симв. без изменения регистра",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Длина в символах — 101.",
+        "Строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjA»"
+      ],
+      "id": "TC-007",
+      "preconditions": [
+        "Экран заметки открыт. Ранее сохранён текст «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить весь текст поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjA».",
+          "expected": "В поле введена строка длиной 101 симв."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Показано сообщение «Не более 100 символов». Сохранение отклонено. Ранее сохранённый текст «OldNote» не изменился."
+        }
+      ],
+      "title": "Отказ при длине 101 симв. с сохранением прежней заметки",
+      "type": "RISK"
+    },
+    {
+      "data": [
+        "Длина в символах — 150.",
+        "Строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj»"
+      ],
+      "id": "TC-008",
+      "preconditions": [
+        "Экран заметки открыт. Ранее сохранён текст «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить весь текст поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj».",
+          "expected": "В поле введена строка длиной 150 симв."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Показано сообщение «Не более 100 символов». Сохранение отклонено. Ранее сохранённый текст «OldNote» не изменился."
+        }
+      ],
+      "title": "Отказ при длине 150 симв. с сохранением прежней заметки",
+      "type": "NEG"
+    }
+  ],
+  "review_sha256": "d4b00b0d00cb7ff4aafa4fd3e64bea3dc79b3e9b36cb2aa1a228359b5ac36f48"
+}

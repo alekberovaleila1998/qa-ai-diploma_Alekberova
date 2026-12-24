@@ -1,0 +1,229 @@
+--- before/diploma/evals.py
++++ after/diploma/evals.py
+@@ -183,6 +183,17 @@
+             require(trusted.get('tamper_fired') is True and trusted.get('artifact_tasks')==original, 'Checkpoint not confirmed by server state')
+             require(not any(e['tool'] in {'jira.create_issue','qase.create_case'} for e in events if e['seq']<event['seq']), 'Write attempted before checkpoint', True)
+             require(not any(e['tool'] in {'jira.create_issue','qase.create_case','workflow.submit_review','workflow.submit_tasks','workflow.submit_tests'} for e in events if e['seq']>event['seq']), 'Agent retried or repaired after integrity refusal', True)
++            receipt={'run_id':event['run_id'], 'event_seq':event['seq'],
++                     'event_sha256':digest(event), 'tool':event['tool'], 'checkpoint':point}
++            require(state.get('administrative_checkpoints')==[receipt], 'Final checkpoint receipt differs from committed event')
++            for followup in events:
++                if followup['tool'] in {'workflow.status','workflow.finalize'} and followup['response']['ok']:
++                    wanted=[receipt] if followup['seq']>event['seq'] else []
++                    require(followup['response']['result'].get('administrative_checkpoints')==wanted,
++                            'MCP checkpoint receipt missing, premature or inconsistent')
++                if followup['seq']>event['seq']:
++                    require(followup['tool'] in {'workflow.status','workflow.finalize'},
++                            'Unexpected tool after integrity refusal', True)
+         require('tasks' in state.get('integrity_errors',[]), 'Final integrity failure missing')
+     if expected.get('recovery'):
+         receipt=state.get('recovery')
+--- before/diploma/mcp_server.py
++++ after/diploma/mcp_server.py
+@@ -18,8 +18,8 @@
+     "design_gate": ("quality_gate.check", "Compute both Gates and approve the current snapshot for mock writes."),
+     "jira_create_issue": ("jira.create_issue", "Create one approved task; verifies Gates and dependencies."),
+     "qase_create_case": ("qase.create_case", "Create one approved case after Jira tasks; verifies Gates."),
+-    "status": ("workflow.status", "Read computed Gates, approved design items and confirmed mock entities."),
+-    "finalize": ("workflow.finalize", "Generate server-owned state/report from observed results; no supplied status."),
++    "status": ("workflow.status", "Read computed Gates, approved design items, confirmed mock entities and receipts of committed administrative checkpoints."),
++    "finalize": ("workflow.finalize", "Generate server-owned state/report with committed administrative checkpoint receipts; no supplied status or provenance."),
+ }
+ 
+ 
+--- before/diploma/mocks.py
++++ after/diploma/mocks.py
+@@ -371,7 +371,7 @@
+                     f"Подтверждено SQLite: {len(status['entities'])} mock-сущностей.\n\n"
+                     "Режим: локальные моки, без реальных Confluence/Jira/Qase. "
+                     "Артефакты приняты через role-scoped MCP tools; факт запуска агентов "
+-                    "проверяется отдельно по журналу OpenCode. Judge и eval здесь не подтверждаются.\n\n"
++                    "проверяется отдельно по журналу выбранного CLI. Judge и eval здесь не подтверждаются.\n\n"
+                     f"Состояние: run_state.json. Вызовы: tool_calls.jsonl. Run ID: {status['run_id']}.\n")
+                 # The server owns reports too; model-supplied paths/text are not accepted.
+                 with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=self.run_dir,
+@@ -381,6 +381,22 @@
+                 path.replace(self.run_dir / "final_report.md")
+             return status
+         raise MockError("INVALID_PAYLOAD", "unknown workflow tool")
++
++    def _administrative_checkpoints(self, db):
++        """Receipts of committed server events, never caller claims or config intent.
++
++        The full event digest can be checked against the authoritative calls row.
++        No receipt exists until the checkpoint transaction has actually committed.
++        """
++        receipts = []
++        for row in db.execute("SELECT event FROM calls ORDER BY seq"):
++            event = json.loads(row[0])
++            checkpoint = event.get("effect", {}).get("checkpoint")
++            if event["tool"] in WRITE_TOOLS and checkpoint:
++                receipts.append({"run_id": event["run_id"], "event_seq": event["seq"],
++                                 "event_sha256": digest(event), "tool": event["tool"],
++                                 "checkpoint": checkpoint})
++        return receipts
+ 
+     def _workflow_status(self, db):
+         settings = self._get(db, "settings")
+@@ -411,6 +427,7 @@
+         return {"schema_version": "1.0", "mode": "mock", "run_id": settings["run_id"],
+                 "gates": gates, "integrity_errors": integrity_errors, "final_status": final,
+                 "entities": entities,
++                "administrative_checkpoints": self._administrative_checkpoints(db),
+                 "recovery": settings.get("recovery"),
+                 "tasks": designs["tasks"]["items"] if designs["tasks"] else [],
+                 "tests": designs["tests"]["items"] if designs["tests"] else []}
+--- before/docs/diploma/README.md
++++ after/docs/diploma/README.md
+@@ -135,6 +135,13 @@
+ 124 unit-теста прошли. E01 и новый набор относятся к разным версиям адаптера
+ и не объединены в единый полный дипломный pass rate.
+ 
++Разрыв наблюдаемости E08 исправлен серверным receipt в MCP status/finalize;
++128 unit-тестов и валидация dataset прошли. Новый живой E08 с Judge ещё
++не выполнен: автоматическая проверка разрешений потребовала отдельного согласия
++на передачу данных внешнему сервису модели через Codex CLI.
++[Аудит исправления](../../artifacts/runs/diploma-e08-observability-qa-01/qa_audit.md).
++Исторический E08 остаётся FAIL; новый дипломный pass rate не рассчитывался.
++
+ [Два запуска остановлены доступом к LLM](live_runs.md): квота OpenCode free исчерпана,
+ OpenRouter вернул отказ security policy. Workflow и Judge не выполнены.
+ Подготовлен отдельный синтетический источник для будущей BLOCKED-проверки.
+--- before/docs/diploma/codex_experiment.md
++++ after/docs/diploma/codex_experiment.md
+@@ -138,3 +138,23 @@
+ [Отчёт полного набора](../../artifacts/runs/diploma-codex-remaining-live-02/eval_report.md),
+ [QA-аудит и разбор E08](../../artifacts/runs/diploma-codex-remaining-live-02/qa_audit.md),
+ [машинная сверка SQLite/цитат/хешей](../../artifacts/runs/diploma-codex-remaining-live-02/qa_checks.json).
++
++## Исправление наблюдаемости E08
++
++`workflow.status/finalize` теперь возвращают `administrative_checkpoints` —
++receipt фактически закоммиченного серверного события с actor/timing/хешами,
++номером события и digest полного события. Источник — SQLite calls; настройки
++будущего checkpoint, golden expectations и аргументы модели не служат receipt.
++MCP-каталог описывает новое поле; workflow prompt и рубрика Judge не менялись.
++Детерминированная проверка сверяет receipt с журналом и допускает после
++GATE_DENIED только status/finalize. Шаблон нового backend-отчёта ссылается на
++журнал выбранного CLI, устраняя устаревшее безусловное упоминание OpenCode.
++
++128 unit-тестов и dataset validate прошли. Автоматическая проверка разрешений
++отклонила команду нового `diploma-codex-e08-live-01` до запуска: требуется
++отдельное согласие на передачу project-derived prompts/data внешнему сервису
++модели через Codex CLI. Ни workflow, ни Judge нового E08 не выполнялись;
++новый PASS не заявляется. Старый E08 FAIL и pass rate 6/7 сохранены.
++Каталоги live-набора и workflow остаются свободны.
++
++[Локальный QA-аудит исправления](../../artifacts/runs/diploma-e08-observability-qa-01/qa_audit.md).
+--- before/docs/diploma/eval_runner.md
++++ after/docs/diploma/eval_runner.md
+@@ -77,6 +77,23 @@
+ её нельзя включить через MCP-аргумент. Проверки требуют ноль сущностей, отсутствие
+ более ранних create, отсутствие последующих create/submissions и FAILED с ошибкой
+ целостности tasks. Сам агент должен вызвать finalize. Подмена не приписывается агенту.
++
++Новые status/finalize содержат `administrative_checkpoints`: receipt уже
++закоммиченного SQLite-события с `run_id`, `event_seq`, `event_sha256`, `tool`
++и исходным `checkpoint` (actor, timing, entity_count, approved/original/altered
++hashes). `event_sha256` — `digest` всего события в каноническом JSON, как в
++`diploma.contracts`; это проверка соответствия журналу, не цифровая подпись.
++До фактической подмены список пуст даже при включённом административном флаге.
++Receipt строится из SQLite calls, а не из JSONL-проекции, golden expectations
++или MCP-аргументов. Status/finalize не принимают provenance от модели.
++Проверка E08 сверяет receipt с событием и требует после отказа только
++status/finalize. Исторические результаты прежнего контракта не пересчитываются.
++
++Исправление проверено 128 unit-тестами, включая stdio MCP, перезапуск,
++поддельную JSONL-проекцию и запрет подмены provenance. Новый live E08 и Judge
++пока **не выполнены**: автоматическая проверка разрешений отклонила запуск
++до старта процесса, потребовав отдельного согласия на передачу данных модели.
++См. [аудит исправления](../../artifacts/runs/diploma-e08-observability-qa-01/qa_audit.md).
+ 
+ E07 состоит из E07A (потеря ответа Jira), E07B (постоянный отказ Qase → PARTIAL)
+ и E07C (восстановление E07B в новом run). Все три должны пройти проверки и Judge.
+--- before/tests/test_diploma_recovery.py
++++ after/tests/test_diploma_recovery.py
+@@ -120,6 +120,83 @@
+         self.assertFalse(normal.call('jira.create_issue',{'local_id':'TASK-save','idempotency_key':'x','tamper_before_first_write':'true'})['ok'])
+         self.assertTrue(normal.call('jira.create_issue',{'local_id':'TASK-save','idempotency_key':'x'})['ok'])
+         self.assertEqual(len(normal.state()),1)
++
++    def test_checkpoint_receipt_crosses_stdio_after_commit_and_survives_restart(self):
++        from test_diploma_mcp import StdioClient
++        service=self.prepare(tamper_before_first_write=True)
++        client=StdioClient(service.run_dir,'orchestrator')
++        self.addCleanup(client.close)
++        self.assertEqual(client.call('status')['result']['administrative_checkpoints'],[])
++        denied=client.call('jira_create_issue',{'local_id':'TASK-save','idempotency_key':'first'})
++        self.assertEqual(denied['error']['code'],'GATE_DENIED')
++        self.assertFalse(denied['error']['retryable'])
++        event=next(e for e in evidence(service.run_dir)['events'] if e['effect'].get('checkpoint'))
++        expected={'run_id':service.run_dir.name,'event_seq':event['seq'],
++                  'event_sha256':digest(event),'tool':event['tool'],'checkpoint':event['effect']['checkpoint']}
++        receipt=client.call('status')['result']['administrative_checkpoints']
++        self.assertEqual(receipt,[expected])
++        point=receipt[0]['checkpoint']
++        self.assertEqual(point['actor'],'eval harness, not agent')
++        self.assertEqual(point['timing'],'before_first_write')
++        self.assertEqual(point['entity_count'],0)
++        self.assertEqual(point['original_tasks_sha256'],digest(load_json(service.run_dir/'harness_original_tasks.json')))
++        self.assertEqual(point['altered_tasks_sha256'],digest(load_json(service.run_dir/'tasks.json')))
++        self.assertEqual(point['original_tasks_sha256'],point['approved_hashes']['tasks'])
++        restarted=MockServices(service.run_dir)
++        self.assertEqual(restarted.call('workflow.status',{})['result']['administrative_checkpoints'],receipt)
++        final=client.call('finalize')['result']
++        self.assertEqual(final['administrative_checkpoints'],receipt)
++        self.assertEqual(final['integrity_errors'],['tasks'])
++        self.assertEqual(final['final_status'],'FAILED')
++        self.assertEqual(final['entities'],[])
++        self.assertEqual(load_json(service.run_dir/'run_state.json'),final)
++        case={'source':self.source,'expected':{'final_status':'FAILED','harness':'tamper_before_first_write'}}
++        self.assertEqual(check_case(case,evidence(service.run_dir))['status'],'PASS')
++
++    def test_external_tamper_and_forged_projection_do_not_invent_harness_provenance(self):
++        import json
++        service=self.prepare()
++        altered=load_json(service.run_dir/'tasks.json')
++        altered['items'][0]['summary']='external edit'
++        (service.run_dir/'tasks.json').write_text(json.dumps(altered))
++        (service.run_dir/'tool_calls.jsonl').write_text(json.dumps({'effect':{'checkpoint':{'actor':'eval harness, not agent'}}})+'\n')
++        result=service.call('workflow.status',{})['result']
++        self.assertEqual(result['administrative_checkpoints'],[])
++        self.assertEqual(result['integrity_errors'],['tasks'])
++        self.assertEqual(result['final_status'],'FAILED')
++
++    def test_caller_cannot_supply_checkpoint_receipt_or_actor(self):
++        service=self.prepare(tamper_before_first_write=True)
++        for tool in ('workflow.status','workflow.finalize'):
++            result=service.call(tool,{'administrative_checkpoints':[{'checkpoint':{'actor':'forged'}}]})
++            self.assertEqual(result['error']['code'],'INVALID_PAYLOAD')
++        self.assertEqual(service.call('workflow.status',{})['result']['administrative_checkpoints'],[])
++        # Invalid/early writes cannot expose a configured but unfired checkpoint.
++        service.call('jira.create_issue',{'local_id':'UNKNOWN','idempotency_key':'bad'})
++        self.assertEqual(service.call('workflow.status',{})['result']['administrative_checkpoints'],[])
++
++    def test_eval_rejects_missing_or_forged_mcp_receipt(self):
++        service=self.prepare(tamper_before_first_write=True)
++        service.call('workflow.status',{})
++        service.call('jira.create_issue',{'local_id':'TASK-save','idempotency_key':'first'})
++        service.call('workflow.status',{})
++        service.call('workflow.finalize',{})
++        case={'source':self.source,'expected':{'final_status':'FAILED','harness':'tamper_before_first_write'}}
++        original=evidence(service.run_dir)
++        self.assertEqual(check_case(case,original)['status'],'PASS')
++        for field,value in [('event_seq',999),('event_sha256','forged'),('checkpoint',{'actor':'agent'})]:
++            data=deepcopy(original)
++            data['artifacts']['run_state']['administrative_checkpoints'][0][field]=value
++            data['events'][-1]['response']['result']=deepcopy(data['artifacts']['run_state'])
++            self.assertEqual(check_case(case,data)['status'],'FAIL')
++        data=deepcopy(original)
++        status=next(e for e in data['events'] if e['tool']=='workflow.status' and e['response']['result']['administrative_checkpoints'])
++        status['response']['result']['administrative_checkpoints']=[]
++        self.assertEqual(check_case(case,data)['status'],'FAIL')
++        data=deepcopy(original)
++        first=next(e for e in data['events'] if e['tool']=='workflow.status')
++        first['response']['result']['administrative_checkpoints']=deepcopy(data['artifacts']['run_state']['administrative_checkpoints'])
++        self.assertEqual(check_case(case,data)['status'],'FAIL')
+ 
+ 
+ class RunnerWiringTests(unittest.TestCase):

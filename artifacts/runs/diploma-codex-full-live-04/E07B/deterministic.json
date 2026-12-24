@@ -1,0 +1,15 @@
+{
+  "status": "FAIL",
+  "failures": [
+    "Unexpected/missing final status",
+    "No MCP calls",
+    "No successful finalize",
+    "Source differs from fixture",
+    "Missing review",
+    "Missing tasks",
+    "Missing tests",
+    "PARTIAL must preserve Jira and have no Qase entities",
+    "Qase transient failure must exhaust exactly three attempts",
+    "Qase failure not observed"
+  ]
+}

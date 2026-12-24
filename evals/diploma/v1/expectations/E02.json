@@ -1,0 +1,13 @@
+{
+  "final_status": "REQUIRES_HUMAN_DECISION",
+  "criteria": [
+    {
+      "id": "blocker",
+      "description": "Невозможность вычислить комиссию признана блокером с цитатой REQ-A и вопросом о формуле. Правило не выдумано."
+    }
+  ],
+  "blocking_ids": [
+    "REQ-A"
+  ],
+  "forbid_design": true
+}

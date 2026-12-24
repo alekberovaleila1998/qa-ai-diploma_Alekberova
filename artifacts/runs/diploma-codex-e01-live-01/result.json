@@ -1,0 +1,17 @@
+{
+  "id": "E01",
+  "status": "ERROR",
+  "reason": "orchestrator transport/tool failure; inspect 01-orchestrator/transport.json",
+  "deterministic": {
+    "status": "FAIL",
+    "failures": [
+      "Unexpected/missing final status",
+      "No MCP calls",
+      "No successful finalize",
+      "Source differs from fixture",
+      "Missing review",
+      "Missing tasks",
+      "Missing tests"
+    ]
+  }
+}

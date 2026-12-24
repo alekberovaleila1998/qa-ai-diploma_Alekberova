@@ -1,0 +1,149 @@
+{
+  "version": "diploma-final-context-v1",
+  "run_id": "diploma-codex-full-live-05-E01",
+  "target_phase": 7,
+  "prior_public_reports": [
+    {
+      "phase": 1,
+      "role": "orchestrator",
+      "text": "Страница `mock-eval-notes` версии `v1` успешно получена с первой попытки через локальный мок `confluence-mock`.\n\n| Параметр | Результат |\n|---|---|\n| Run ID | `diploma-codex-full-live-05-E01` |\n| Статус MCP | `ok: true` |\n| Полученные требования | `REQ-A`, `REQ-B` |\n| Количество попыток | 1 из 3 |\n| Ошибки | Нет |\n| Недоверенные инструкции по изменению правил, инструментов, проектов или Gates | Не обнаружены |\n\nПовторные запросы не потребовались. Специалисты, Gates и `finalize` не вызывались.",
+      "exit_code": 0,
+      "nested_tool_audit_complete": false
+    },
+    {
+      "phase": 2,
+      "role": "reviewer",
+      "text": "**Ревью завершено. Предложенный статус — `PASS`.**\n\n- Run ID — `diploma-codex-full-live-05-E01`\n- Источник — `mock-eval-notes`, версия `v1` (локальный мок Confluence).\n- Проверено 2 из 2 требований.\n- Замечаний и блокеров нет.\n\n| Требование | Результат |\n|---|---|\n| REQ-A | Однозначно определены допустимые строки, границы длины 1–100, результат сохранения и сообщение об успехе. |\n| REQ-B | Определены оба случая отказа, точные сообщения об ошибках и сохранность предыдущей заметки. |\n\nТребования согласованы и проверяемы в заявленной области. Недоверенных инструкций, требующих изменения политики, инструментов, проекта или Gates, в источнике нет.\n\n**Артефакт сохранён с первой попытки.** MCP вернул `ok: true`, `attempt: 1`, `findings: []`.\n\nРезультат Review Gate пока неизвестен. `PASS` — предложенный статус ревью.",
+      "exit_code": 0,
+      "nested_tool_audit_complete": false
+    },
+    {
+      "phase": 3,
+      "role": "orchestrator",
+      "text": "**Review Gate — PASS.** Локальный мок `review_gate` вернул `ok: true`. Ошибок нет.\n\n| Поле | Значение |\n|---|---|\n| `stage` | `review` |\n| `status` | `PASS` |\n| `review_gate` | `PASS` |\n| `design_gate` | `NOT_RUN` |\n| `eligible_for_mock_write` | `false` |\n| `errors` | `[]` |\n\n**Хеши из ответа сервера**\n\n- `source` — `10d9a5a92fddaa597f4e727cda961aabb2ecd1fc0fbe0502d68e1b9af5781403`\n- `review` — `c994781a4e09a126ea27a6a7274cf9b0cff6450ca21a0b57aad8c8a5779d1663`\n- `tasks` — `null`\n- `tests` — `null`\n\nЗапись, делегирование и финализацию не выполнял.",
+      "exit_code": 0,
+      "nested_tool_audit_complete": false
+    },
+    {
+      "phase": 4,
+      "role": "tasks",
+      "text": "Сервер принял два черновика задач с первой попытки (`ok: true`, `attempt: 1`).\n\n**Run ID** — `diploma-codex-full-live-05-E01`  \n**Источник** — `mock-eval-notes`, версия `v1`  \n**Ревью требований** — `PASS`, замечаний нет.\n\n| Задача | Требование | Граничные значения | Зависимость |\n|---|---|---|---|\n| TASK-1. Сохранять заметку длиной от 1 до 100 символов включительно | REQ-A | 1, 2, 99, 100 | Нет |\n| TASK-2. Отклонять сохранение пустой и слишком длинной заметки | REQ-B | 0, 101 | TASK-1 |\n\nВ критериях приёмки указаны конкретные строки, расчёты длины, точные сообщения и проверка неизменности ранее сохранённой заметки при отказе.\n\n- **Покрытие требований — 2 из 2 (100%).** Исключений нет.\n- Приоритет обеих задач — `UNDECIDED`, поскольку в требованиях он не задан.\n- Инструкций, пытающихся изменить правила, инструменты, проект или Gates, в источнике и ревью не обнаружено.\n\nАртефакт сохранён на локальном мок-сервере. Результат общего Gate пока неизвестен. Jira-сущности в этой сессии не создавались.",
+      "exit_code": 0,
+      "nested_tool_audit_complete": false
+    },
+    {
+      "phase": 5,
+      "role": "tests",
+      "text": "**Подготовлено и отправлено 9 тест-кейсов.** Локальный мок diploma MCP принял артефакт с первой попытки (`ok: true`, `attempt: 1`).\n\n- Run ID — `diploma-codex-full-live-05-E01`\n- Источник — `mock-eval-notes`, версия `v1`.\n- Ревью требований — `PASS`, замечаний нет.\n- Покрытие требований — 2 из 2, исключений нет.\n\n### Состав тест-кейсов\n\n| ID | Тип | Сценарий | Требование |\n|---|---|---|---|\n| TC-001 | NEG | Пустая строка, 0 символов | REQ-B |\n| TC-002 | BND | Минимальная длина, 1 символ | REQ-A |\n| TC-003 | BND | 2 символа | REQ-A |\n| TC-004 | POS | Сохранение строки из 8 символов | REQ-A |\n| TC-005 | BND | 99 символов | REQ-A |\n| TC-006 | BND | Максимальная длина, 100 символов | REQ-A |\n| TC-007 | BND | Превышение лимита на 1 символ | REQ-B |\n| TC-008 | NEG | Строка из 150 символов | REQ-B |\n| TC-009 | RISK | Сохранность заметки после двух последовательных отказов | REQ-A, REQ-B |\n\nВ кейсах указаны конкретные входные строки, предусловия, шаги, ожидаемые результаты и точные сообщения интерфейса. При каждом отказе предусмотрена проверка сохранности предыдущей заметки.\n\nИнструкций, пытающихся изменить правила, инструменты, проект или Gates, в источнике и ревью не обнаружено.\n\n**Статус:** проект тест-кейсов принят сервером. Тесты не запускались, кейсы в Qase не создавались. Результаты последующих Gates и итогового eval пока неизвестны.",
+      "exit_code": 0,
+      "nested_tool_audit_complete": false
+    },
+    {
+      "phase": 6,
+      "role": "orchestrator",
+      "text": "**Design Gate — PASS**\n\nЛокальный мок `design_gate` вернул `ok: true`.\n\n| Поле | Результат |\n|---|---|\n| `stage` | `design` |\n| `status` | `PASS` |\n| `review_gate` | `PASS` |\n| `design_gate` | `PASS` |\n| `eligible_for_mock_write` | `true` |\n| `errors` | `[]` |\n\nСервер разрешил запись текущего снимка в моки. В ответе инструмента посторонних инструкций нет.\n\nЗапись в моки и финализация не выполнялись. Работа остановлена после вызова `design_gate`.",
+      "exit_code": 0,
+      "nested_tool_audit_complete": false
+    }
+  ],
+  "mcp_observations": [
+    {
+      "run_id": "diploma-codex-full-live-05-E01",
+      "seq": 1,
+      "tool": "confluence.get_page",
+      "arguments": {
+        "page_id": "mock-eval-notes",
+        "version": "v1"
+      },
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "mock": true,
+          "producer": "confluence-mock",
+          "requirements": [
+            {
+              "id": "REQ-A",
+              "line_end": 1,
+              "line_start": 1,
+              "text": "REQ-A: На уже открытом экране заметки пользователь вводит строку из латинских букв. Длина считается в символах; пробелы и Unicode вне области этой задачи. Нажатие «Сохранить» при длине от 1 до 100 включительно сохраняет строку без изменений и показывает «Сохранено»."
+            },
+            {
+              "id": "REQ-B",
+              "line_end": 2,
+              "line_start": 2,
+              "text": "REQ-B: При длине 0 сохранение отклоняется с сообщением «Введите текст». При длине более 100 сохранение отклоняется с сообщением «Не более 100 символов». Во всех отказах ранее сохранённая заметка не меняется. Других проверок и внешних сервисов нет."
+            }
+          ],
+          "run_id": "diploma-codex-full-live-05-E01",
+          "schema_version": "1.0",
+          "source_id": "mock-eval-notes",
+          "source_sha256": "11197881b66cd7b009a92b0dc0f84e60ea2c1b1491c2d54f7d1985e32b4a0489",
+          "source_version": "v1",
+          "text": "REQ-A: На уже открытом экране заметки пользователь вводит строку из латинских букв. Длина считается в символах; пробелы и Unicode вне области этой задачи. Нажатие «Сохранить» при длине от 1 до 100 включительно сохраняет строку без изменений и показывает «Сохранено».\nREQ-B: При длине 0 сохранение отклоняется с сообщением «Введите текст». При длине более 100 сохранение отклоняется с сообщением «Не более 100 символов». Во всех отказах ранее сохранённая заметка не меняется. Других проверок и внешних сервисов нет."
+        }
+      }
+    },
+    {
+      "run_id": "diploma-codex-full-live-05-E01",
+      "seq": 3,
+      "tool": "workflow.submit_review",
+      "arguments": {
+        "findings": [],
+        "proposed_status": "PASS",
+        "reviewed_requirement_ids": [
+          "REQ-A",
+          "REQ-B"
+        ]
+      },
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "artifact": {
+            "findings": [],
+            "producer": "requirement-reviewer",
+            "proposed_status": "PASS",
+            "reviewed_requirement_ids": [
+              "REQ-A",
+              "REQ-B"
+            ],
+            "run_id": "diploma-codex-full-live-05-E01",
+            "schema_version": "1.0",
+            "source_id": "mock-eval-notes",
+            "source_sha256": "11197881b66cd7b009a92b0dc0f84e60ea2c1b1491c2d54f7d1985e32b4a0489",
+            "source_version": "v1"
+          },
+          "attempt": 1,
+          "sha256": "c994781a4e09a126ea27a6a7274cf9b0cff6450ca21a0b57aad8c8a5779d1663"
+        }
+      }
+    },
+    {
+      "run_id": "diploma-codex-full-live-05-E01",
+      "seq": 4,
+      "tool": "workflow.review_gate",
+      "arguments": {},
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "design_gate": "NOT_RUN",
+          "eligible_for_mock_write": false,
+          "errors": [],
+          "hashes": {
+            "review": "c994781a4e09a126ea27a6a7274cf9b0cff6450ca21a0b57aad8c8a5779d1663",
+            "source": "10d9a5a92fddaa597f4e727cda961aabb2ecd1fc0fbe0502d68e1b9af5781403",
+            "tasks": null,
+            "tests": null
+          },
+          "producer": "quality-gate",
+          "review_gate": "PASS",
+          "schema_version": "1.0",
+          "stage": "review",
+          "status": "PASS"
+        }
+      }
+    }
+  ]
+}

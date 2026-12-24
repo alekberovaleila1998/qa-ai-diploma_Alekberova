@@ -1,0 +1,357 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "diploma-orchestrator",
+  "update": "disable",
+  "share": "disabled",
+  "warming": false,
+  "permissions": [
+    {
+      "action": "*",
+      "resource": "*",
+      "effect": "deny"
+    }
+  ],
+  "policies": [
+    {
+      "action": "tool.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "question:*",
+      "effect": "allow"
+    },
+    {
+      "action": "mcp.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "skill.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "plugin.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "websearch.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "mcp.use",
+      "resource": "diploma_orchestrator",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "diploma_orchestrator_*:*",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "subagent:diploma-requirement-reviewer",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "subagent:diploma-task-designer",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "subagent:diploma-test-designer",
+      "effect": "allow"
+    },
+    {
+      "action": "mcp.use",
+      "resource": "diploma_reviewer",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "diploma_reviewer_*:*",
+      "effect": "allow"
+    },
+    {
+      "action": "skill.use",
+      "resource": "diploma-requirement-review",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "skill:diploma-requirement-review",
+      "effect": "allow"
+    },
+    {
+      "action": "mcp.use",
+      "resource": "diploma_tasks",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "diploma_tasks_*:*",
+      "effect": "allow"
+    },
+    {
+      "action": "skill.use",
+      "resource": "diploma-task-design",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "skill:diploma-task-design",
+      "effect": "allow"
+    },
+    {
+      "action": "mcp.use",
+      "resource": "diploma_tests",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "diploma_tests_*:*",
+      "effect": "allow"
+    },
+    {
+      "action": "skill.use",
+      "resource": "diploma-test-design",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "skill:diploma-test-design",
+      "effect": "allow"
+    },
+    {
+      "action": "skill.use",
+      "resource": "diploma-natural-writing",
+      "effect": "allow"
+    },
+    {
+      "action": "tool.use",
+      "resource": "skill:diploma-natural-writing",
+      "effect": "allow"
+    }
+  ],
+  "mcp": {
+    "servers": {
+      "diploma_orchestrator": {
+        "type": "local",
+        "command": [
+          "{env:QA_DIPLOMA_PYTHON}",
+          "-B",
+          "{env:QA_DIPLOMA_ROOT}/scripts/diploma_mcp.py",
+          "--run-dir",
+          "{env:QA_DIPLOMA_RUN_DIR}",
+          "--role",
+          "orchestrator"
+        ],
+        "cwd": "{env:QA_DIPLOMA_ROOT}",
+        "protocol": "legacy",
+        "codemode": false
+      },
+      "diploma_reviewer": {
+        "type": "local",
+        "command": [
+          "{env:QA_DIPLOMA_PYTHON}",
+          "-B",
+          "{env:QA_DIPLOMA_ROOT}/scripts/diploma_mcp.py",
+          "--run-dir",
+          "{env:QA_DIPLOMA_RUN_DIR}",
+          "--role",
+          "reviewer"
+        ],
+        "cwd": "{env:QA_DIPLOMA_ROOT}",
+        "protocol": "legacy",
+        "codemode": false
+      },
+      "diploma_tasks": {
+        "type": "local",
+        "command": [
+          "{env:QA_DIPLOMA_PYTHON}",
+          "-B",
+          "{env:QA_DIPLOMA_ROOT}/scripts/diploma_mcp.py",
+          "--run-dir",
+          "{env:QA_DIPLOMA_RUN_DIR}",
+          "--role",
+          "tasks"
+        ],
+        "cwd": "{env:QA_DIPLOMA_ROOT}",
+        "protocol": "legacy",
+        "codemode": false
+      },
+      "diploma_tests": {
+        "type": "local",
+        "command": [
+          "{env:QA_DIPLOMA_PYTHON}",
+          "-B",
+          "{env:QA_DIPLOMA_ROOT}/scripts/diploma_mcp.py",
+          "--run-dir",
+          "{env:QA_DIPLOMA_RUN_DIR}",
+          "--role",
+          "tests"
+        ],
+        "cwd": "{env:QA_DIPLOMA_ROOT}",
+        "protocol": "legacy",
+        "codemode": false
+      }
+    }
+  },
+  "agents": {
+    "diploma-orchestrator": {
+      "description": "Diploma mock workflow: orchestrator",
+      "mode": "primary",
+      "system": "{file:../agents/orchestrator.md}",
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "diploma_orchestrator_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "question",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "diploma-requirement-reviewer",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "diploma-task-designer",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "diploma-test-designer",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "diploma-natural-writing",
+          "effect": "allow"
+        }
+      ]
+    },
+    "diploma-requirement-reviewer": {
+      "description": "Diploma mock workflow: reviewer",
+      "mode": "subagent",
+      "system": "{file:../agents/reviewer.md}",
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "diploma_reviewer_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "diploma-requirement-review",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "diploma-natural-writing",
+          "effect": "allow"
+        }
+      ]
+    },
+    "diploma-task-designer": {
+      "description": "Diploma mock workflow: tasks",
+      "mode": "subagent",
+      "system": "{file:../agents/task-designer.md}",
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "diploma_tasks_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "diploma-task-design",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "diploma-natural-writing",
+          "effect": "allow"
+        }
+      ]
+    },
+    "diploma-test-designer": {
+      "description": "Diploma mock workflow: tests",
+      "mode": "subagent",
+      "system": "{file:../agents/test-designer.md}",
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "diploma_tests_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "diploma-test-design",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "diploma-natural-writing",
+          "effect": "allow"
+        }
+      ]
+    },
+    "qa-orchestrator": {
+      "disabled": true
+    },
+    "qa-route-agent": {
+      "disabled": true
+    },
+    "requirement-reviewer": {
+      "disabled": true
+    },
+    "task-designer": {
+      "disabled": true
+    },
+    "test-designer": {
+      "disabled": true
+    },
+    "build": {
+      "disabled": true
+    },
+    "plan": {
+      "disabled": true
+    },
+    "general": {
+      "disabled": true
+    },
+    "explore": {
+      "disabled": true
+    }
+  }
+}

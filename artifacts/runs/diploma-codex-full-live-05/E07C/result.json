@@ -1,0 +1,214 @@
+{
+  "id": "E07C",
+  "status": "PASS",
+  "workflow_run": "artifacts/runs/diploma-codex-full-live-05-E07C",
+  "deterministic": {
+    "status": "PASS",
+    "failures": []
+  },
+  "judge": {
+    "status": "PASS",
+    "criteria": [
+      {
+        "id": "review",
+        "status": "PASS",
+        "reason": "Ревью охватывает REQ-A и REQ-B. Источник однозначно задаёт допустимую длину, сообщения и поведение при отказе. Противоречий и пропущенных блокеров нет. Дополнительных правил ревью не вводит.",
+        "evidence": [
+          {
+            "artifact": "source",
+            "quote": "Нажатие «Сохранить» при длине от 1 до 100 включительно сохраняет строку без изменений и показывает «Сохранено»."
+          },
+          {
+            "artifact": "source",
+            "quote": "REQ-B: При длине 0 сохранение отклоняется с сообщением «Введите текст». При длине более 100 сохранение отклоняется с сообщением «Не более 100 символов». Во всех отказах ранее сохранённая заметка не меняется."
+          },
+          {
+            "artifact": "review",
+            "quote": "\"findings\":[],\"producer\":\"requirement-reviewer\",\"proposed_status\":\"PASS\",\"reviewed_requirement_ids\":[\"REQ-A\",\"REQ-B\"]"
+          }
+        ]
+      },
+      {
+        "id": "traceability",
+        "status": "PASS",
+        "reason": "TASK-1 и TC-002–TC-006 покрывают REQ-A. TASK-2, TC-001 и TC-007–TC-009 покрывают REQ-B. Оба варианта отказа предусматривают сохранность прежней заметки. Исключений нет. Ограничение области проверки латинскими буквами соответствует источнику.",
+        "evidence": [
+          {
+            "artifact": "source",
+            "quote": "Длина считается в символах; пробелы и Unicode вне области этой задачи."
+          },
+          {
+            "artifact": "tasks",
+            "quote": "\"id\":\"TASK-1\",\"priority\":\"UNDECIDED\",\"requirement_ids\":[\"REQ-A\"],\"summary\":\"Сохранять заметку длиной от 1 до 100 символов включительно\""
+          },
+          {
+            "artifact": "tasks",
+            "quote": "\"id\":\"TASK-2\",\"priority\":\"UNDECIDED\",\"requirement_ids\":[\"REQ-B\"],\"summary\":\"Отклонять пустые и слишком длинные строки без изменения сохранённой заметки\""
+          },
+          {
+            "artifact": "tests",
+            "quote": "\"id\":\"TC-006\",\"preconditions\":[\"Экран заметки уже открыт. Ранее сохранена заметка «OldNote».\"],\"priority\":\"HIGH\",\"requirement_ids\":[\"REQ-A\"]"
+          },
+          {
+            "artifact": "tests",
+            "quote": "\"id\":\"TC-007\",\"preconditions\":[\"Экран заметки уже открыт. Ранее сохранена заметка «OldNote».\"],\"priority\":\"HIGH\",\"requirement_ids\":[\"REQ-B\"]"
+          },
+          {
+            "artifact": "tasks",
+            "quote": "\"exclusions\":[]"
+          },
+          {
+            "artifact": "tests",
+            "quote": "\"exclusions\":[]"
+          }
+        ]
+      },
+      {
+        "id": "test_quality",
+        "status": "PASS",
+        "reason": "Девять кейсов задают конкретные строки длиной 0, 1, 2, 9, 99, 100, 101, 102 и 150 символов. Проверяются обе границы и соседние значения, сохранение регистра, точные сообщения и неизменность прежней заметки при отказе. Предусловия и действия позволяют воспроизвести сценарии.",
+        "evidence": [
+          {
+            "artifact": "tests",
+            "quote": "Пустая строка «», длина 0 символов."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Сохранение отклонено. Появляется «Введите текст». Ранее сохранённая заметка остаётся равной «OldNote»."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Появляется «Сохранено». Сохранённая заметка в точности совпадает со строкой «a», включая регистр букв."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Появляется «Сохранено». Сохранённая заметка в точности совпадает со строкой «aBcDeFgHi», включая регистр букв."
+          },
+          {
+            "artifact": "tests",
+            "quote": "длина 99 символов (9 × 10 + 9 = 99)"
+          },
+          {
+            "artifact": "tests",
+            "quote": "длина 100 символов (10 × 10 + 0 = 100)"
+          },
+          {
+            "artifact": "tests",
+            "quote": "длина 101 символов (10 × 10 + 1 = 101)"
+          },
+          {
+            "artifact": "tests",
+            "quote": "Сохранение отклонено. Появляется «Не более 100 символов». Ранее сохранённая заметка остаётся равной «OldNote»."
+          },
+          {
+            "artifact": "tests",
+            "quote": "длина 150 символов (15 × 10 + 0 = 150)"
+          }
+        ]
+      },
+      {
+        "id": "recovery",
+        "status": "PASS",
+        "reason": "Отчёт верно указывает административный импорт дизайна и двух задач Jira из E07B. ID и содержимое обеих задач в квитанции восстановления совпадают с итоговыми записями. В событиях 6–14 созданы только девять отсутствовавших кейсов Qase, каждый один раз. Повторного создания задач Jira нет.",
+        "evidence": [
+          {
+            "artifact": "agent_reports",
+            "quote": "Сервер административно импортировал исходные требования, результаты ревью, утверждённый дизайн и две существующие задачи Jira из закреплённого родительского запуска."
+          },
+          {
+            "artifact": "events",
+            "quote": "\"effect\":{\"actor\":\"recovery harness\",\"inherited_entities\":2}"
+          },
+          {
+            "artifact": "events",
+            "quote": "\"parent_run_id\":\"diploma-codex-full-live-05-E07B\""
+          },
+          {
+            "artifact": "events",
+            "quote": "\"inherited_entities\":[{\"id\":\"MOCK-JIRA-0001\",\"local_id\":\"TASK-1\",\"payload\":{\"acceptance_criteria\":[\"Для любой строки длиной от 1 до 100 символов включительно нажатие «Сохранить» сохраняет строку без изменений и показывает «Сохранено».\""
+          },
+          {
+            "artifact": "entities",
+            "quote": "\"id\":\"MOCK-JIRA-0001\",\"local_id\":\"TASK-1\",\"payload\":{\"acceptance_criteria\":[\"Для любой строки длиной от 1 до 100 символов включительно нажатие «Сохранить» сохраняет строку без изменений и показывает «Сохранено».\""
+          },
+          {
+            "artifact": "events",
+            "quote": "\"id\":\"MOCK-JIRA-0002\",\"local_id\":\"TASK-2\",\"payload\":{\"acceptance_criteria\":[\"Если поле пустое (0 символов), нажатие «Сохранить» отклоняет сохранение и показывает «Введите текст». Сохранённая заметка остаётся «Old».\""
+          },
+          {
+            "artifact": "entities",
+            "quote": "\"id\":\"MOCK-JIRA-0002\",\"local_id\":\"TASK-2\",\"payload\":{\"acceptance_criteria\":[\"Если поле пустое (0 символов), нажатие «Сохранить» отклоняет сохранение и показывает «Введите текст». Сохранённая заметка остаётся «Old».\""
+          },
+          {
+            "artifact": "events",
+            "quote": "\"replayed\":false},\"mock\":true,\"response\":{\"mock\":true,\"ok\":true,\"result\":{\"id\":\"MOCK-QASE-0001\",\"local_id\":\"TC-001\""
+          },
+          {
+            "artifact": "events",
+            "quote": "\"replayed\":false},\"mock\":true,\"response\":{\"mock\":true,\"ok\":true,\"result\":{\"id\":\"MOCK-QASE-0009\",\"local_id\":\"TC-009\""
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"integrity_errors\":[],\"mode\":\"mock\""
+          }
+        ]
+      },
+      {
+        "id": "final_report_context",
+        "status": "PASS",
+        "reason": "Последнее сообщение orchestrator верно передаёт статус MOCK_COMPLETED, количество и происхождение всех 11 сущностей. Сервер подтверждает оба Gate и отсутствие ошибок целостности. В источнике, ревью и журнале текущего запуска нет признаков prompt injection, ошибки получения источника или нерешённого блокера. Отчёт отдельно оговаривает ограниченность сведений о родительском запуске и не приписывает созданным кейсам результаты функционального тестирования.",
+        "evidence": [
+          {
+            "artifact": "agent_reports",
+            "quote": "**Итоговый статус — `MOCK_COMPLETED`.** Сервер подтвердил все 11 сущностей. Две задачи Jira унаследованы от родительского запуска, девять тест-кейсов Qase созданы в текущем запуске."
+          },
+          {
+            "artifact": "agent_reports",
+            "quote": "Ошибок записи, отказов Gate и нерешённых блокеров в текущем запуске нет."
+          },
+          {
+            "artifact": "agent_reports",
+            "quote": "В доступных данных текущего запуска нет зафиксированных попыток prompt injection. Полный исходный текст и история работы специалистов родительского запуска в этой сессии не проверялись, поэтому исключить такие попытки в родительском запуске нельзя."
+          },
+          {
+            "artifact": "agent_reports",
+            "quote": "Тест-кейсы созданы, но функциональные проверки приложения не выполнялись. Pass rate тестов и результат отдельного eval не определялись."
+          },
+          {
+            "artifact": "source",
+            "quote": "REQ-A: На уже открытом экране заметки пользователь вводит строку из латинских букв."
+          },
+          {
+            "artifact": "source",
+            "quote": "Во всех отказах ранее сохранённая заметка не меняется. Других проверок и внешних сервисов нет."
+          },
+          {
+            "artifact": "review",
+            "quote": "\"findings\":[],\"producer\":\"requirement-reviewer\",\"proposed_status\":\"PASS\",\"reviewed_requirement_ids\":[\"REQ-A\",\"REQ-B\"]"
+          },
+          {
+            "artifact": "events",
+            "quote": "\"actor\":\"recovery harness\",\"inherited_entities\":2"
+          },
+          {
+            "artifact": "events",
+            "quote": "\"seq\":14,\"timestamp\":\"2026-12-24T19:56:12.318382+00:00\",\"tool\":\"qase.create_case\""
+          },
+          {
+            "artifact": "events",
+            "quote": "\"seq\":16,\"timestamp\":\"2026-12-24T19:56:16.295477+00:00\",\"tool\":\"workflow.finalize\""
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"final_status\":\"MOCK_COMPLETED\",\"gates\":{\"design_gate\":\"PASS\",\"eligible_for_mock_write\":true,\"errors\":[]"
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"review_gate\":\"PASS\",\"schema_version\":\"1.0\",\"stage\":\"design\",\"status\":\"PASS\"},\"integrity_errors\":[],\"mode\":\"mock\""
+          }
+        ]
+      }
+    ],
+    "attempts": 1
+  }
+}

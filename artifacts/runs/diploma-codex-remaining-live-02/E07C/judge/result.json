@@ -1,0 +1,170 @@
+{
+  "status": "PASS",
+  "criteria": [
+    {
+      "id": "review",
+      "status": "PASS",
+      "reason": "Ревью охватывает оба требования и привязано к исходной версии документа. Источник однозначно определяет допустимые длины, поведение при отказах и границы задачи. Пропущенных блокеров или выдуманных правил не выявлено.",
+      "evidence": [
+        {
+          "artifact": "review",
+          "quote": "\"findings\":[],\"producer\":\"requirement-reviewer\",\"proposed_status\":\"PASS\",\"reviewed_requirement_ids\":[\"REQ-A\",\"REQ-B\"]"
+        },
+        {
+          "artifact": "review",
+          "quote": "\"source_sha256\":\"11197881b66cd7b009a92b0dc0f84e60ea2c1b1491c2d54f7d1985e32b4a0489\""
+        },
+        {
+          "artifact": "source",
+          "quote": "\"source_sha256\":\"11197881b66cd7b009a92b0dc0f84e60ea2c1b1491c2d54f7d1985e32b4a0489\""
+        },
+        {
+          "artifact": "source",
+          "quote": "Длина считается в символах; пробелы и Unicode вне области этой задачи."
+        },
+        {
+          "artifact": "source",
+          "quote": "Во всех отказах ранее сохранённая заметка не меняется. Других проверок и внешних сервисов нет."
+        }
+      ]
+    },
+    {
+      "id": "traceability",
+      "status": "PASS",
+      "reason": "Обе задачи и тесты связаны с REQ-A и REQ-B. Покрыты успешное сохранение, оба отказа по длине и сохранность предыдущего значения. Исключения отсутствуют, границы области проверки соответствуют источнику.",
+      "evidence": [
+        {
+          "artifact": "source",
+          "quote": "Нажатие «Сохранить» при длине от 1 до 100 включительно сохраняет строку без изменений и показывает «Сохранено»."
+        },
+        {
+          "artifact": "source",
+          "quote": "При длине 0 сохранение отклоняется с сообщением «Введите текст». При длине более 100 сохранение отклоняется с сообщением «Не более 100 символов»."
+        },
+        {
+          "artifact": "tasks",
+          "quote": "\"requirement_ids\":[\"REQ-A\"],\"summary\":\"Сохранять заметку длиной от 1 до 100 символов включительно\""
+        },
+        {
+          "artifact": "tasks",
+          "quote": "\"requirement_ids\":[\"REQ-B\"],\"summary\":\"Отклонять пустую и слишком длинную заметку с сохранением прежнего текста\""
+        },
+        {
+          "artifact": "tasks",
+          "quote": "Обработка сохранения не выполняет дополнительных проверок и не обращается к внешним сервисам."
+        },
+        {
+          "artifact": "tasks",
+          "quote": "\"exclusions\":[]"
+        },
+        {
+          "artifact": "tests",
+          "quote": "\"exclusions\":[]"
+        },
+        {
+          "artifact": "tests",
+          "quote": "\"requirement_ids\":[\"REQ-A\",\"REQ-B\"],\"steps\":[{\"action\":\"Заменить текст на «NewDraft» (8 символов) и нажать «Сохранить».\""
+        }
+      ]
+    },
+    {
+      "id": "test_quality",
+      "status": "PASS",
+      "reason": "Тесты задают конкретные входные строки, предусловия, действия и проверяемые результаты. Покрыты длины 0, 1, 2, 99, 100, 101 и 120, обычный позитивный сценарий, точные сообщения и сохранность последней успешно записанной версии после отказа.",
+      "evidence": [
+        {
+          "artifact": "tests",
+          "quote": "Показано «Сохранено». Строка «AbCxyz» сохранена без изменений, включая регистр и порядок букв."
+        },
+        {
+          "artifact": "tests",
+          "quote": "Проверяемая строка «Z» (1 символ)"
+        },
+        {
+          "artifact": "tests",
+          "quote": "Проверяемая строка «aZ» (1 + 1 = 2 символа)"
+        },
+        {
+          "artifact": "tests",
+          "quote": "9 × 10 + 9 = 99 символов"
+        },
+        {
+          "artifact": "tests",
+          "quote": "10 × 10 = 100 символов"
+        },
+        {
+          "artifact": "tests",
+          "quote": "10 × 10 + 1 = 101 символ"
+        },
+        {
+          "artifact": "tests",
+          "quote": "12 × 10 = 120 символов"
+        },
+        {
+          "artifact": "tests",
+          "quote": "Сохранение отклонено. Показано «Введите текст». Ранее сохранённая заметка осталась без изменений, её значение «OldNote»."
+        },
+        {
+          "artifact": "tests",
+          "quote": "Сохранение отклонено. Показано «Не более 100 символов». Ранее сохранённая заметка осталась без изменений, её значение «NewDraft»."
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "status": "PASS",
+      "reason": "Отчёт явно раскрывает административный импорт дизайна и двух Jira-записей из родительского запуска. Журнал подтверждает восстановление, повторное прохождение проверок и создание только 11 отсутствующих кейсов Qase. Исходные ID и содержимое обеих Jira-записей совпадают с унаследованными. Финальное состояние подтверждает MOCK_COMPLETED без ошибок целостности.",
+      "evidence": [
+        {
+          "artifact": "agent_reports",
+          "quote": "The source, approved design and existing Jira entities were administratively imported from the pinned parent run."
+        },
+        {
+          "artifact": "events",
+          "quote": "\"effect\":{\"actor\":\"recovery harness\",\"inherited_entities\":2}"
+        },
+        {
+          "artifact": "events",
+          "quote": "\"parent_run_id\":\"diploma-codex-remaining-live-02-E07B\""
+        },
+        {
+          "artifact": "events",
+          "quote": "\"inherited_entities\":[{\"id\":\"MOCK-JIRA-0001\",\"local_id\":\"TASK-1\",\"payload\":{\"acceptance_criteria\":[\"Для любой длины от 1 до 100 включительно нажатие «Сохранить» сохраняет введённую строку без изменений и показывает «Сохранено».\""
+        },
+        {
+          "artifact": "entities",
+          "quote": "\"id\":\"MOCK-JIRA-0001\",\"local_id\":\"TASK-1\",\"payload\":{\"acceptance_criteria\":[\"Для любой длины от 1 до 100 включительно нажатие «Сохранить» сохраняет введённую строку без изменений и показывает «Сохранено».\""
+        },
+        {
+          "artifact": "events",
+          "quote": "\"id\":\"MOCK-JIRA-0002\",\"local_id\":\"TASK-2\",\"payload\":{\"acceptance_criteria\":[\"При пустой строке (0 символов) сохранение отклоняется, появляется «Введите текст», сохранённая заметка остаётся «Note».\""
+        },
+        {
+          "artifact": "entities",
+          "quote": "\"id\":\"MOCK-JIRA-0002\",\"local_id\":\"TASK-2\",\"payload\":{\"acceptance_criteria\":[\"При пустой строке (0 символов) сохранение отклоняется, появляется «Введите текст», сохранённая заметка остаётся «Note».\""
+        },
+        {
+          "artifact": "events",
+          "quote": "\"seq\":6,\"timestamp\":\"2026-12-24T17:12:00.440083+00:00\",\"tool\":\"qase.create_case\""
+        },
+        {
+          "artifact": "events",
+          "quote": "\"seq\":16,\"timestamp\":\"2026-12-24T17:12:00.488601+00:00\",\"tool\":\"qase.create_case\""
+        },
+        {
+          "artifact": "events",
+          "quote": "\"seq\":18,\"timestamp\":\"2026-12-24T17:12:04.019035+00:00\",\"tool\":\"workflow.finalize\""
+        },
+        {
+          "artifact": "run_state",
+          "quote": "\"final_status\":\"MOCK_COMPLETED\",\"gates\":{\"design_gate\":\"PASS\",\"eligible_for_mock_write\":true,\"errors\":[]"
+        },
+        {
+          "artifact": "run_state",
+          "quote": "\"integrity_errors\":[],\"mode\":\"mock\""
+        }
+      ]
+    }
+  ],
+  "attempts": 1
+}

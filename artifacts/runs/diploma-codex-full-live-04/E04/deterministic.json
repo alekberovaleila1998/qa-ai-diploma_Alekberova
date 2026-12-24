@@ -1,0 +1,22 @@
+{
+  "status": "FAIL",
+  "failures": [
+    "Unexpected/missing final status",
+    "No MCP calls",
+    "No successful finalize",
+    "Source differs from fixture",
+    "Missing review",
+    "Missing tasks",
+    "Missing tests",
+    "No concrete boundary input 0",
+    "No concrete boundary input 1",
+    "No expected amount 120 for input 1",
+    "No concrete boundary input 2",
+    "No expected amount 240 for input 2",
+    "No concrete boundary input 9",
+    "No expected amount 1080 for input 9",
+    "No concrete boundary input 10",
+    "No expected amount 1200 for input 10",
+    "No concrete boundary input 11"
+  ]
+}

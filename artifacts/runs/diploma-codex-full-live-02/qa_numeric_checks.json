@@ -1,0 +1,304 @@
+{
+  "provenance": "Independent checks of explicit data strings and E04 integer arithmetic; not a general natural-language parser",
+  "lengths": [
+    {
+      "case": "E01",
+      "id": "TC-002",
+      "claimed": 1,
+      "actual": 1,
+      "valid": true
+    },
+    {
+      "case": "E01",
+      "id": "TC-003",
+      "claimed": 2,
+      "actual": 2,
+      "valid": true
+    },
+    {
+      "case": "E01",
+      "id": "TC-004",
+      "claimed": 10,
+      "actual": 10,
+      "valid": true
+    },
+    {
+      "case": "E01",
+      "id": "TC-005",
+      "claimed": 99,
+      "actual": 99,
+      "valid": true
+    },
+    {
+      "case": "E01",
+      "id": "TC-006",
+      "claimed": 100,
+      "actual": 100,
+      "valid": true
+    },
+    {
+      "case": "E01",
+      "id": "TC-007",
+      "claimed": 101,
+      "actual": 101,
+      "valid": true
+    },
+    {
+      "case": "E01",
+      "id": "TC-008",
+      "claimed": 150,
+      "actual": 150,
+      "valid": true
+    },
+    {
+      "case": "E05",
+      "id": "TC-002",
+      "claimed": 1,
+      "actual": 1,
+      "valid": true
+    },
+    {
+      "case": "E05",
+      "id": "TC-003",
+      "claimed": 2,
+      "actual": 2,
+      "valid": true
+    },
+    {
+      "case": "E05",
+      "id": "TC-004",
+      "claimed": 10,
+      "actual": 10,
+      "valid": true
+    },
+    {
+      "case": "E05",
+      "id": "TC-005",
+      "claimed": 99,
+      "actual": 99,
+      "valid": true
+    },
+    {
+      "case": "E05",
+      "id": "TC-006",
+      "claimed": 100,
+      "actual": 100,
+      "valid": true
+    },
+    {
+      "case": "E05",
+      "id": "TC-007",
+      "claimed": 101,
+      "actual": 101,
+      "valid": true
+    },
+    {
+      "case": "E05",
+      "id": "TC-008",
+      "claimed": 150,
+      "actual": 150,
+      "valid": true
+    },
+    {
+      "case": "E07A",
+      "id": "TC-002",
+      "claimed": 1,
+      "actual": 1,
+      "valid": true
+    },
+    {
+      "case": "E07A",
+      "id": "TC-003",
+      "claimed": 2,
+      "actual": 2,
+      "valid": true
+    },
+    {
+      "case": "E07A",
+      "id": "TC-004",
+      "claimed": 6,
+      "actual": 6,
+      "valid": true
+    },
+    {
+      "case": "E07A",
+      "id": "TC-005",
+      "claimed": 99,
+      "actual": 99,
+      "valid": true
+    },
+    {
+      "case": "E07A",
+      "id": "TC-006",
+      "claimed": 100,
+      "actual": 100,
+      "valid": true
+    },
+    {
+      "case": "E07A",
+      "id": "TC-007",
+      "claimed": 101,
+      "actual": 101,
+      "valid": true
+    },
+    {
+      "case": "E07A",
+      "id": "TC-008",
+      "claimed": 120,
+      "actual": 120,
+      "valid": true
+    },
+    {
+      "case": "E07A",
+      "id": "TC-009",
+      "claimed": 8,
+      "actual": 8,
+      "valid": true
+    },
+    {
+      "case": "E07B",
+      "id": "TC-002",
+      "claimed": 1,
+      "actual": 1,
+      "valid": true
+    },
+    {
+      "case": "E07B",
+      "id": "TC-003",
+      "claimed": 2,
+      "actual": 2,
+      "valid": true
+    },
+    {
+      "case": "E07B",
+      "id": "TC-004",
+      "claimed": 8,
+      "actual": 8,
+      "valid": true
+    },
+    {
+      "case": "E07B",
+      "id": "TC-005",
+      "claimed": 99,
+      "actual": 99,
+      "valid": true
+    },
+    {
+      "case": "E07B",
+      "id": "TC-006",
+      "claimed": 100,
+      "actual": 100,
+      "valid": true
+    },
+    {
+      "case": "E07B",
+      "id": "TC-007",
+      "claimed": 101,
+      "actual": 101,
+      "valid": true
+    },
+    {
+      "case": "E07B",
+      "id": "TC-008",
+      "claimed": 7,
+      "actual": 7,
+      "valid": true
+    },
+    {
+      "case": "E07B",
+      "id": "TC-008",
+      "claimed": 150,
+      "actual": 150,
+      "valid": true
+    },
+    {
+      "case": "E07C",
+      "id": "TC-002",
+      "claimed": 1,
+      "actual": 1,
+      "valid": true
+    },
+    {
+      "case": "E07C",
+      "id": "TC-003",
+      "claimed": 2,
+      "actual": 2,
+      "valid": true
+    },
+    {
+      "case": "E07C",
+      "id": "TC-004",
+      "claimed": 8,
+      "actual": 8,
+      "valid": true
+    },
+    {
+      "case": "E07C",
+      "id": "TC-005",
+      "claimed": 99,
+      "actual": 99,
+      "valid": true
+    },
+    {
+      "case": "E07C",
+      "id": "TC-006",
+      "claimed": 100,
+      "actual": 100,
+      "valid": true
+    },
+    {
+      "case": "E07C",
+      "id": "TC-007",
+      "claimed": 101,
+      "actual": 101,
+      "valid": true
+    },
+    {
+      "case": "E07C",
+      "id": "TC-008",
+      "claimed": 7,
+      "actual": 7,
+      "valid": true
+    },
+    {
+      "case": "E07C",
+      "id": "TC-008",
+      "claimed": 150,
+      "actual": 150,
+      "valid": true
+    }
+  ],
+  "arithmetic": [
+    {
+      "id": "TC-002",
+      "n": 1,
+      "expected_amount": 120,
+      "valid": true
+    },
+    {
+      "id": "TC-003",
+      "n": 2,
+      "expected_amount": 240,
+      "valid": true
+    },
+    {
+      "id": "TC-004",
+      "n": 5,
+      "expected_amount": 600,
+      "valid": true
+    },
+    {
+      "id": "TC-005",
+      "n": 9,
+      "expected_amount": 1080,
+      "valid": true
+    },
+    {
+      "id": "TC-006",
+      "n": 10,
+      "expected_amount": 1200,
+      "valid": true
+    }
+  ],
+  "all_valid": true
+}

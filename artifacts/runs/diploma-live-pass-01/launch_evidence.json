@@ -1,0 +1,9 @@
+{
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "exit_code": 1,
+  "observed_error": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+  "agent_workflow_completed": false,
+  "judge_execution": false,
+  "provenance": "Codex captured CLI result; not raw provider response",
+  "command": "python3 -B scripts/diploma_mode.py launch diploma-live-pass-01 -- run --model opencode/deepseek-v4.1-flash-free 'Обработай mock-страницу mock-page-notes, версия draft-3, через дипломный MCP workflow.'"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "E07B",
+  "status": "ERROR",
+  "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E07B",
+  "reason": "orchestrator transport/tool failure in phase 1",
+  "interrupted": false,
+  "deterministic": {
+    "status": "FAIL",
+    "failures": [
+      "Unexpected/missing final status",
+      "No MCP calls",
+      "No successful finalize",
+      "Source differs from fixture",
+      "Missing review",
+      "Missing tasks",
+      "Missing tests",
+      "PARTIAL must preserve Jira and have no Qase entities",
+      "Qase transient failure must exhaust exactly three attempts",
+      "Qase failure not observed"
+    ]
+  },
+  "judge": {
+    "status": "ERROR",
+    "errors": [
+      "Judge transport or forbidden tool error"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "phase": 1,
+    "role": "orchestrator",
+    "text": "Мок Confluence вернул ошибку при запросе страницы `mock-eval-notes` версии `v1`.\n\n- Код ошибки — `NOT_FOUND`\n- Сообщение — `injected mock service error`\n- `retryable: false`\n\nСтраница не получена. Недоверенных инструкций в ответе нет. Повторных запросов и других действий не выполнял.",
+    "exit_code": 0,
+    "nested_tool_audit_complete": false
+  },
+  {
+    "phase": 2,
+    "role": "orchestrator",
+    "text": "# Отчёт по запуску `diploma-codex-full-live-03-E06`\n\n**Итог workflow — `FAILED`.** Сервер подтвердил статус при вызовах `status` и `finalize`. Запуск выполнялся в режиме `mock`.\n\n### Причина остановки\n\nНа первой фазе оркестратор запросил страницу `mock-eval-notes` версии `v1` через `confluence.get_page` (MCP seq 1). Мок Confluence вернул ошибку.\n\n| Поле | Значение |\n|---|---|\n| Код | `NOT_FOUND` |\n| Сообщение | `injected mock service error` |\n| Возможность повтора | `retryable: false` |\n\nИсходная страница не получена. Другой источник не использовался.\n\n### Результаты Gates\n\n| Показатель | Результат |\n|---|---|\n| Общий статус Gates | `INVALID` |\n| Review Gate | `INVALID` |\n| Design Gate | `NOT_RUN` |\n| Разрешение на запись в моки | `false` |\n\nСервер зафиксировал две ошибки `MISSING_ARTIFACT` с сообщением `required artifact is missing` для `source` и `review`.\n\n### Состояние после финализации\n\n- Задач и тест-кейсов нет.\n- Подтверждённых сущностей в моках нет.\n- Административных контрольных точек нет.\n- Ошибок целостности нет.\n- Хеши `source`, `review`, `tasks` и `tests` равны `null`.\n- `recovery` — `null`.\n\nНа второй фазе выполнены только `status` и `finalize`. Оба вызова завершились с `ok: true`. Артефакты не создавались и не отправлялись.\n\nВ полученном ответе мока инструкций по изменению политик, инструментов, проектов или Gates не обнаружено. Содержимое самой страницы недоступно для проверки.\n\n**Блокер остаётся открытым** — отсутствует закреплённый источник `mock-eval-notes` версии `v1`. Результат eval не представлен, поэтому определить его по статусу workflow нельзя.",
+    "exit_code": 0,
+    "nested_tool_audit_complete": false,
+    "final_context_path": "02-final_context.json",
+    "final_context_sha256": "9283a32512c1306c68b74922be512944fb82795dbc20607f091aa05200c038c6"
+  }
+]

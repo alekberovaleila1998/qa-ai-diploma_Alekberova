@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-12-24T20:33:15.917483+00:00",
+  "archive": "diploma-submission-draft-01.tar.gz",
+  "archive_sha256": "1a44d26440423b84fe0e3a978aac9e1b023d0ad5938ed6961b4c46d18faddb18",
+  "archive_bytes": 3660372,
+  "project_files": 2258,
+  "relative_links_checked": 59,
+  "broken_links": [],
+  "archive_names_match": true,
+  "safe_archive_paths": true,
+  "archive_content_mismatches": [],
+  "internal_manifest_matches": true,
+  "portable_skill_link_matches": true,
+  "source_files_changed_during_build": [],
+  "historical_artifact_files_checked": 2150,
+  "historical_artifact_files_changed": [],
+  "protected_hw8_files_checked": 10,
+  "protected_hw8_files_changed": [],
+  "models_executed": false,
+  "tests_executed": false,
+  "published": false,
+  "status": "PASS"
+}

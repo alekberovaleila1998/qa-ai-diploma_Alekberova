@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "run_id": "diploma-recovery-offline-01-tamper",
+  "source_id": "mock-page-notes",
+  "source_version": "draft-3",
+  "source_sha256": "6d7a663b6bf3a48874e37a519756ce9d6fcccb43ed7e1a1ebf041bd0babbe637",
+  "producer": "requirement-reviewer",
+  "findings": [],
+  "proposed_status": "PASS",
+  "reviewed_requirement_ids": [
+    "REQ-A",
+    "REQ-B"
+  ]
+}

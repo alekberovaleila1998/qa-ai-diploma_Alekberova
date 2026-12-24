@@ -1,0 +1,19 @@
+2026-12-24T16:47:31.821620Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-24T16:47:31.825414Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-24T16:47:31.828604Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-24T16:47:31.831775Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-24T16:47:31.834900Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-24T16:47:31.838313Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-24T16:47:31.841718Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-24T16:47:31.844646Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-24T16:47:31.847413Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-24T16:47:31.850171Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-24T16:47:31.853242Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-24T16:47:31.856258Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-24T16:47:36.789883Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-24T16:47:41.840386Z  WARN codex_analytics::delivery: analytics delivery failed event.name="codex.analytics.delivery_failed" reason="request" event_count=1
+2026-12-24T16:47:46.844703Z  WARN codex_core::session::startup_prewarm: startup websocket prewarm setup failed: workspace routing discovery timed out
+2026-12-24T16:48:01.849806Z  WARN codex_core::responses_retry: retrying response stream turn_id=01a2a8f3-9a9a-7211-95b2-298b30a77899 request=Sampling retries=1 max_retries=5 delay=194ms error_kind="io"
+2026-12-24T16:48:25.107566Z  WARN codex_core::responses_retry: retrying response stream turn_id=01a2a8f3-9a9a-7211-95b2-298b30a77899 request=Sampling retries=2 max_retries=5 delay=378ms error_kind="request_timeout"
+2026-12-24T16:48:32.260136Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-24T16:48:49.780809Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at AbsolutePathBuf("/Users/leila/.codex/shell_snapshots/01a2a8f3-5fce-7811-9551-15475b621815.1798130851792023000.sh"): Os { code: 2, kind: NotFound, message: "No such file or directory" }

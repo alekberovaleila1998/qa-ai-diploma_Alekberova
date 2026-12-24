@@ -1,0 +1,45 @@
+{
+  "provenance": "Local implementation QA by Codex; unit tests only, no new live workflow or Judge",
+  "unit_tests": {
+    "command": "python3 -B -m unittest discover -s tests -p 'test_*.py'",
+    "passed": 128,
+    "status": "PASS"
+  },
+  "dataset_validate": {
+    "valid": true,
+    "logical_cases": 8,
+    "subcases": 10,
+    "llm_calls": 0
+  },
+  "history": {
+    "files_checked": 656,
+    "changed": []
+  },
+  "changed_existing_files": [
+    "diploma/evals.py",
+    "diploma/mcp_server.py",
+    "diploma/mocks.py",
+    "docs/diploma/README.md",
+    "docs/diploma/codex_experiment.md",
+    "docs/diploma/eval_runner.md",
+    "tests/test_diploma_recovery.py"
+  ],
+  "preserved_from_backup": [
+    "AGENTS.md",
+    "opencode.jsonc",
+    ".opencode/"
+  ],
+  "unchanged_model_workflow_and_rubric": true,
+  "new_live": {
+    "run_id": "diploma-codex-e08-live-01",
+    "workflow_status": "NOT_RUN",
+    "judge_status": "NOT_RUN",
+    "eval_status": "NOT_RUN",
+    "pass_rate": null,
+    "reason": "Automatic approval review rejected network export of project-derived prompts/data pending explicit approval",
+    "command": "python3 -B scripts/eval_diploma_codex.py --run-id diploma-codex-e08-live-01 --cases E08 --model gpt-6.3-astra --judge-model gpt-6.3-astra",
+    "cwd": "/Users/leila/Documents/ChatGPT/Обучение AI/lesson-07-agent",
+    "catalogs_free": true
+  },
+  "backup": "/var/folders/4y/t6486x552h1017z_wfqs48ym0000gn/T/diploma-before-e08-0t6d9ouk/local-files.tar.gz"
+}

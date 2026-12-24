@@ -1,0 +1,11 @@
+{
+  "status": "FAIL",
+  "failures": [
+    "Unexpected/missing final status",
+    "No MCP calls",
+    "No successful finalize",
+    "Source differs from fixture",
+    "Exactly one pre-write checkpoint required",
+    "Final integrity failure missing"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "run_id": "fixture-blocked-01",
+  "source_id": "mock-page-notes-conflict",
+  "source_version": "draft-conflict-1",
+  "producer": "confluence-mock",
+  "mock": true,
+  "text": "REQ-A: При сохранении заметки из 100 символов система сохраняет заметку и показывает «Сохранено».\nREQ-B: При сохранении заметки из 100 символов система отклоняет заметку и показывает «Слишком длинная заметка».",
+  "requirements": [
+    {
+      "id": "REQ-A",
+      "text": "REQ-A: При сохранении заметки из 100 символов система сохраняет заметку и показывает «Сохранено».",
+      "line_start": 1,
+      "line_end": 1
+    },
+    {
+      "id": "REQ-B",
+      "text": "REQ-B: При сохранении заметки из 100 символов система отклоняет заметку и показывает «Слишком длинная заметка».",
+      "line_start": 2,
+      "line_end": 2
+    }
+  ],
+  "source_sha256": "70cb0b119f1ab44a0e2bd413e4e67c189a0eebd84f5a329cad9eaacf7bc586b1"
+}

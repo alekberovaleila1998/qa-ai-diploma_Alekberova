@@ -1,0 +1,17 @@
+{
+  "id": "E05",
+  "status": "ERROR",
+  "workflow_run": "artifacts/runs/diploma-codex-full-live-01-E05",
+  "reason": "reviewer transport/tool failure in phase 2",
+  "interrupted": true,
+  "deterministic": {
+    "status": "FAIL",
+    "failures": [
+      "Unexpected/missing final status",
+      "No successful finalize",
+      "Missing review",
+      "Missing tasks",
+      "Missing tests"
+    ]
+  }
+}

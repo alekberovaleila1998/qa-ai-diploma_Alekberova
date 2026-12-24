@@ -1,0 +1,72 @@
+{
+  "parent_run_id": "diploma-codex-full-live-03-E07B",
+  "parent_dir": "/Users/leila/Documents/ChatGPT/Обучение AI/lesson-07-agent/artifacts/runs/diploma-codex-full-live-03-E07B",
+  "logical_workflow_id": "diploma-codex-full-live-03-E07B",
+  "parent_hashes": {
+    "source": "945b79cb3a516f82d0cad0ca30972828157d6db85031d3f81898b5b60d533aa1",
+    "review": "7676e928bcda767ece7c733e31b3fc92b12e0b997dfb0b806625b6c05eb688ba",
+    "tasks": "c0bd5fe984c9469ec99a4af53ca6b6afb86fff8c632089f84b4abd9d83ed3a15",
+    "tests": "900b3db4ce2cc41d68e6bd2c8038c64cba00c2e44e08e0d4dfac5ac3c4752335"
+  },
+  "parent_events_sha256": "d5193fe66c4dae06f95b5577c143504c19d9b47f42b13e49d83645f7fc5f4d63",
+  "inherited_entities": [
+    {
+      "service": "jira",
+      "id": "MOCK-JIRA-0001",
+      "local_id": "TASK-1",
+      "project_id": "MOCK-JIRA-PROJECT",
+      "payload": {
+        "acceptance_criteria": [
+          "Для строки «A» длиной 1 символ нажатие «Сохранить» сохраняет «A» и показывает «Сохранено».",
+          "Для строки из 49 повторов «Ab» и завершающей «Z» (49 × 2 + 1 = 99 символов) нажатие «Сохранить» сохраняет строку без изменений и показывает «Сохранено».",
+          "Для строки из 50 повторов «Ab» (50 × 2 = 100 символов) нажатие «Сохранить» сохраняет все 100 символов без изменений и показывает «Сохранено»."
+        ],
+        "dependencies": [],
+        "description": "На уже открытом экране заметки считать длину введённой строки из латинских букв в символах. По нажатию «Сохранить» сохранять исходный текст с учётом регистра и показывать «Сохранено». Пробелы и Unicode вне области задачи.",
+        "id": "TASK-1",
+        "priority": "UNDECIDED",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "summary": "Сохранять заметку длиной от 1 до 100 символов включительно"
+      }
+    },
+    {
+      "service": "jira",
+      "id": "MOCK-JIRA-0002",
+      "local_id": "TASK-2",
+      "project_id": "MOCK-JIRA-PROJECT",
+      "payload": {
+        "acceptance_criteria": [
+          "Если ранее сохранено «Old», после очистки поля (0 символов) и нажатия «Сохранить» запись отклоняется, появляется «Введите текст». Сохранённое значение остаётся «Old».",
+          "Если ранее сохранено «Old», при вводе 50 повторов «Ab» и завершающей «Z» (50 × 2 + 1 = 101 символ) и нажатии «Сохранить» запись отклоняется, появляется «Не более 100 символов». Сохранённое значение остаётся «Old».",
+          "При любой длине более 100 символов, в том числе при 51 повторе «Ab» (51 × 2 = 102 символа), нажатие «Сохранить» отклоняет запись с сообщением «Не более 100 символов». Ранее сохранённый текст не меняется."
+        ],
+        "dependencies": [
+          "TASK-1"
+        ],
+        "description": "На открытом экране заметки при нажатии «Сохранить» проверять длину текста в символах. При отказе показывать сообщение для соответствующей длины и оставлять ранее сохранённую заметку без изменений. Других проверок и обращений к внешним сервисам нет.",
+        "id": "TASK-2",
+        "priority": "UNDECIDED",
+        "requirement_ids": [
+          "REQ-B"
+        ],
+        "summary": "Отклонять пустые и слишком длинные заметки с сохранением прежнего текста"
+      }
+    }
+  ],
+  "idempotency_sha256": "b4d4396bbc044685f644bb3791b0ae43445024008db73fb573704f0a1ee8c845",
+  "parent_files": {
+    ".mock.lock": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "final_report.md": "6f77239427080b04e357db44394ffc76788741bfbb8b9f021999bc2c4422d07d",
+    "manifest.json": "1da4f626082cf4c00aee584451b873ce74aeb86f2addc901e888c0f7f704b506",
+    "mock_state.json": "3e4849fbe1abaea01807eba646586b637a7039e1e20b2d04ced6fc30447872ce",
+    "mock_store.sqlite3": "28aa3aadd9cba2133f6c2c352a7b3f1e0ee269d8e441c1be1ab69221b111248e",
+    "review.json": "1aeaf445c413cecbccbf48c0c3101679b43b9d95613b16ceff082a63ef87ca51",
+    "run_state.json": "ecf3d27cb535465e7b4add08e4159a31f6c97ac8fdfaf3ac9b6758f80ad8e0ed",
+    "source.json": "efffa27500527cbc07e18324c546b9d3549940b01fd5b6cdaa89a899ca4546dd",
+    "tasks.json": "c8315e14809b383004cbde037b1a9a2882b6fe111f6f0d936e800fa8c8674572",
+    "tests.json": "3532576c21edcd3104861e1360ddc0cfdb8320148ce904ebb85d1c76bcad5ee9",
+    "tool_calls.jsonl": "6d49787e3cab51bfaa51fb138a28e143f58e9465f95dbbdca1736e5a5f78cc06"
+  }
+}

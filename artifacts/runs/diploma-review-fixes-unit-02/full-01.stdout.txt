@@ -1,0 +1,19 @@
+blocked: phase 1 orchestrator
+blocked: phase 2 reviewer
+blocked: phase 3 orchestrator
+blocked: phase 4 orchestrator
+empty: phase 1 orchestrator
+parent: phase 1 orchestrator
+parent: phase 2 tasks
+parent: phase 3 orchestrator
+current: phase 1 orchestrator
+missing: phase 1 orchestrator
+missing: phase 2 orchestrator
+E06: independent Judge
+E06: FAIL
+child: phase 1 orchestrator
+Running E07A
+Running E07B
+Running E07C
+Running E08
+{"total": 2, "PASS": 2, "FAIL": 0, "ERROR": 0, "NOT_RUN": 0, "pass_rate": 100.0}

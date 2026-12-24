@@ -1,0 +1,62 @@
+{
+  "mode": "prepare",
+  "cases": [
+    {
+      "id": "E01",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E02",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E03",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E04",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E05",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E06",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E07",
+      "status": "NOT_RUN",
+      "members": [
+        {
+          "id": "E07A",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "E07B",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "E07C",
+          "status": "NOT_RUN"
+        }
+      ],
+      "pending": []
+    },
+    {
+      "id": "E08",
+      "status": "NOT_RUN"
+    }
+  ],
+  "metrics": {
+    "total": 8,
+    "PASS": 0,
+    "FAIL": 0,
+    "ERROR": 0,
+    "NOT_RUN": 8,
+    "pass_rate": 0.0
+  },
+  "judge_execution_requested": false,
+  "real_integrations": false
+}

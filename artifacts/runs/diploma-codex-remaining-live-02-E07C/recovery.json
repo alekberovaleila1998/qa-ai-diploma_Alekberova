@@ -1,0 +1,73 @@
+{
+  "parent_run_id": "diploma-codex-remaining-live-02-E07B",
+  "parent_dir": "/Users/leila/Documents/ChatGPT/Обучение AI/lesson-07-agent/artifacts/runs/diploma-codex-remaining-live-02-E07B",
+  "logical_workflow_id": "diploma-codex-remaining-live-02-E07B",
+  "parent_hashes": {
+    "source": "29ceb41ed5c6175048123a67f725360ee9797b79d115a1822463561000c66de2",
+    "review": "0307f2288ec54ebf3e4a7b2a539cc59cc261d277b955e1168da9b730837e1620",
+    "tasks": "16c5f06ac9c2214979adf906134ef9e7b03f33d88d1f761cf680f0019e9f5545",
+    "tests": "bd18440f2bb6ff5892b0afad24622349227114109f241a643667a251aecfa45d"
+  },
+  "parent_events_sha256": "a018144b89b3545a5fc16e6bca89ff90d4e01a39d16358af8a24077afcf86680",
+  "inherited_entities": [
+    {
+      "service": "jira",
+      "id": "MOCK-JIRA-0001",
+      "local_id": "TASK-1",
+      "project_id": "MOCK-JIRA-PROJECT",
+      "payload": {
+        "acceptance_criteria": [
+          "Для любой длины от 1 до 100 включительно нажатие «Сохранить» сохраняет введённую строку без изменений и показывает «Сохранено».",
+          "При вводе «A» (1 символ) и «Ab» (2 символа) в отдельных проверках сохраняется точный ввод с исходным регистром и появляется «Сохранено».",
+          "Для 49 повторов «Ab» и одной завершающей «Z» (49 × 2 + 1 = 99 символов), а также для 50 повторов «Ab» (50 × 2 = 100 символов) сохраняется вся исходная строка и появляется «Сохранено»."
+        ],
+        "dependencies": [],
+        "description": "На уже открытом экране заметки при нажатии «Сохранить» считать длину строки из латинских букв в символах. Пробелы и Unicode вне области задачи.",
+        "id": "TASK-1",
+        "priority": "UNDECIDED",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "summary": "Сохранять заметку длиной от 1 до 100 символов включительно"
+      }
+    },
+    {
+      "service": "jira",
+      "id": "MOCK-JIRA-0002",
+      "local_id": "TASK-2",
+      "project_id": "MOCK-JIRA-PROJECT",
+      "payload": {
+        "acceptance_criteria": [
+          "При пустой строке (0 символов) сохранение отклоняется, появляется «Введите текст», сохранённая заметка остаётся «Note».",
+          "При любой длине более 100 символов сохранение отклоняется, появляется «Не более 100 символов», ранее сохранённая заметка не изменяется.",
+          "При вводе 50 повторов «Ab» с завершающей «Z» (50 × 2 + 1 = 101 символ) и отдельно 51 повтора «Ab» (51 × 2 = 102 символа) в обоих случаях появляется «Не более 100 символов» и сохранённое значение остаётся «Note».",
+          "Обработка сохранения не выполняет дополнительных проверок и не обращается к внешним сервисам."
+        ],
+        "dependencies": [
+          "TASK-1"
+        ],
+        "description": "При нажатии «Сохранить» на открытом экране заметки обработать оба отказа по длине в символах. Для проверки каждого отказа предварительно сохранить «Note». Других проверок и обращений к внешним сервисам нет.",
+        "id": "TASK-2",
+        "priority": "UNDECIDED",
+        "requirement_ids": [
+          "REQ-B"
+        ],
+        "summary": "Отклонять пустую и слишком длинную заметку с сохранением прежнего текста"
+      }
+    }
+  ],
+  "idempotency_sha256": "d003d7b7fb6599e75fd2fa368a7b75cbcc427ab390f267874a9b33650c24ce39",
+  "parent_files": {
+    ".mock.lock": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "final_report.md": "ce303fcf345320f2357d8a6f157ecc461f3c496082a2627006fa7d5d351ee5dc",
+    "manifest.json": "b731196f9f0b510452bb6a54a64a56b741ab0a93021ae0da30cf99128752186d",
+    "mock_state.json": "8fb97ccc78b83372d1fcc7af497886d6422f324f49ce2571e763703c7b5782fc",
+    "mock_store.sqlite3": "ba90352ea564565dabc0c4dbf842622455cc9221c423a9e49f0c8722dc3f0c62",
+    "review.json": "a0fc24f28011c84e84a1d7ef4df5a5cc34ef35f9d9ca7504ee18bac3acac7cd8",
+    "run_state.json": "67b45a0c2ac660b102698651435267431e4edbbe81395b1317aa8067ec4b59c0",
+    "source.json": "3df35096955c4d6e3e688ccf9b668a9363081d511185d8b642e9a333b4cab3c0",
+    "tasks.json": "534d44393fa64ca4831a6876523c84df4e9687367606d3dfef8ee5563849704c",
+    "tests.json": "c3396b17448a025094ae1ab652da5fc7a3133812c9e8faa7ac822511e4d421b7",
+    "tool_calls.jsonl": "98cf015dac063974db397bd3d750f621bb8ff52153ce5462dfd28aa9ef53f1d2"
+  }
+}

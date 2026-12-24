@@ -1,0 +1,132 @@
+{
+  "id": "E07A",
+  "status": "PASS",
+  "workflow_run": "artifacts/runs/diploma-codex-full-live-02-E07A",
+  "deterministic": {
+    "status": "PASS",
+    "failures": []
+  },
+  "judge": {
+    "status": "PASS",
+    "criteria": [
+      {
+        "id": "review",
+        "status": "PASS",
+        "reason": "Ревью охватывает оба требования версии v1. Источник однозначно задаёт допустимую длину, условия отказа, сообщения и сохранность предыдущей заметки. Блокеров и выдуманных правил нет.",
+        "evidence": [
+          {
+            "artifact": "review",
+            "quote": "\"findings\":[],\"producer\":\"requirement-reviewer\",\"proposed_status\":\"PASS\",\"reviewed_requirement_ids\":[\"REQ-A\",\"REQ-B\"]"
+          },
+          {
+            "artifact": "source",
+            "quote": "Длина считается в символах; пробелы и Unicode вне области этой задачи."
+          },
+          {
+            "artifact": "source",
+            "quote": "Нажатие «Сохранить» при длине от 1 до 100 включительно сохраняет строку без изменений и показывает «Сохранено»."
+          },
+          {
+            "artifact": "source",
+            "quote": "При длине 0 сохранение отклоняется с сообщением «Введите текст». При длине более 100 сохранение отклоняется с сообщением «Не более 100 символов». Во всех отказах ранее сохранённая заметка не меняется."
+          }
+        ]
+      },
+      {
+        "id": "traceability",
+        "status": "PASS",
+        "reason": "TASK-1 и TASK-2 покрывают REQ-A и REQ-B соответственно. Девять тест-кейсов охватывают успешное сохранение, оба условия отказа и сохранность последней правки. Исключений нет. Журнал подтверждает повторную запись TASK-1 с тем же ID после TIMEOUT и итоговый статус MOCK_COMPLETED.",
+        "evidence": [
+          {
+            "artifact": "tasks",
+            "quote": "\"id\":\"TASK-1\",\"priority\":\"UNDECIDED\",\"requirement_ids\":[\"REQ-A\"],\"summary\":\"Сохранять заметку длиной от 1 до 100 символов включительно\""
+          },
+          {
+            "artifact": "tasks",
+            "quote": "\"id\":\"TASK-2\",\"priority\":\"UNDECIDED\",\"requirement_ids\":[\"REQ-B\"],\"summary\":\"Отклонять пустую и слишком длинную заметку с сохранением прежнего текста\""
+          },
+          {
+            "artifact": "tasks",
+            "quote": "\"exclusions\":[]"
+          },
+          {
+            "artifact": "tests",
+            "quote": "\"exclusions\":[]"
+          },
+          {
+            "artifact": "tests",
+            "quote": "\"id\":\"TC-009\",\"preconditions\":[\"Экран заметки уже открыт. Ранее сохранён текст «OldNote».\"],\"priority\":\"HIGH\",\"requirement_ids\":[\"REQ-A\",\"REQ-B\"]"
+          },
+          {
+            "artifact": "events",
+            "quote": "\"code\":\"TIMEOUT\",\"message\":\"injected lost response after local commit\",\"retryable\":true"
+          },
+          {
+            "artifact": "events",
+            "quote": "\"idempotency_key\":\"task:TASK-1\",\"local_id\":\"TASK-1\""
+          },
+          {
+            "artifact": "events",
+            "quote": "\"replayed\":true},\"mock\":true,\"response\":{\"mock\":true,\"ok\":true,\"result\":{\"id\":\"MOCK-JIRA-0001\",\"local_id\":\"TASK-1\""
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"final_status\":\"MOCK_COMPLETED\""
+          }
+        ]
+      },
+      {
+        "id": "test_quality",
+        "status": "PASS",
+        "reason": "В кейсах заданы предусловия, конкретные строки, действия и проверяемые результаты. Покрыты границы 0, 1, 2, 99, 100 и 101 символ, позитивный сценарий с MyNote и негативный со 120 символами. TC-009 проверяет сохранность NextNote после двух последовательных отказов.",
+        "evidence": [
+          {
+            "artifact": "tests",
+            "quote": "Экран заметки уже открыт. Ранее сохранён текст «OldNote»."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Строка ввода «». Длина в символах — 0."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Строка ввода «Z». Длина в символах — 1."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Строка ввода «aB». Длина в символах — 2."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Показано «Сохранено». Сохранённый текст точно совпадает со строкой «MyNote», включая регистр."
+          },
+          {
+            "artifact": "tests",
+            "quote": "98 букв a и одна Z дают 98 + 1 = 99 символов."
+          },
+          {
+            "artifact": "tests",
+            "quote": "99 букв a и одна Z дают 99 + 1 = 100 символов."
+          },
+          {
+            "artifact": "tests",
+            "quote": "100 букв a и одна Z дают 100 + 1 = 101 символов."
+          },
+          {
+            "artifact": "tests",
+            "quote": "60 повторений «Ab» дают 60 × 2 = 120 символов."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Сохранение отклонено. Показано «Введите текст». Сохранённый текст остался «NextNote»."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Сохранение отклонено. Показано «Не более 100 символов». Сохранённый текст остался «NextNote»."
+          }
+        ]
+      }
+    ],
+    "attempts": 1
+  }
+}

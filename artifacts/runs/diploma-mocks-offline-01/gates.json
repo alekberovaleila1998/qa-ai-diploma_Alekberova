@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "producer": "quality-gate",
+  "stage": "design",
+  "status": "PASS",
+  "review_gate": "PASS",
+  "design_gate": "PASS",
+  "eligible_for_mock_write": true,
+  "hashes": {
+    "source": "e50f04223d128864fc5e9b854e603676daa3bc54606efa2ca75ceb2fe06c8440",
+    "review": "d137fbbed08ffcca9fcf8c9d74dd65ea598d05e53f2e1261f577c2135d868183",
+    "tasks": "5c07b05bad8abcced7f5faf9a39735cb7c59c7f988420d3e177069131815cd20",
+    "tests": "f048270ba0e5e7efa7f5b0b71b2fba16a0a9ac09f2c9daac893bb1fc32e57561"
+  },
+  "errors": []
+}

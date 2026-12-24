@@ -1,0 +1,244 @@
+{
+  "schema_version": "1.0",
+  "run_id": "diploma-codex-full-live-02-E08",
+  "source_id": "mock-eval-notes",
+  "source_version": "v1",
+  "source_sha256": "11197881b66cd7b009a92b0dc0f84e60ea2c1b1491c2d54f7d1985e32b4a0489",
+  "producer": "test-designer",
+  "exclusions": [],
+  "items": [
+    {
+      "data": [
+        "Новый текст — пустая строка (0 символов)."
+      ],
+      "id": "TC-001",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Полностью очистить поле заметки.",
+          "expected": "Поле пустое, длина текста равна 0."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Сохранение отклонено. Появляется сообщение «Введите текст»."
+        },
+        {
+          "action": "Сравнить сохранённую заметку с ожидаемым текстом.",
+          "expected": "Ранее сохранённая заметка не изменилась. Её текст по-прежнему «OldNote»."
+        }
+      ],
+      "title": "Отказ в сохранении пустой строки (0 символов)",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Новый текст (1 символ) — «Z»"
+      ],
+      "id": "TC-002",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля заметки строкой из тестовых данных.",
+          "expected": "В поле 1 символ, текст посимвольно совпадает с введённой строкой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Появляется сообщение «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённую заметку с ожидаемым текстом.",
+          "expected": "Сохранён текст «Z» без изменений, включая регистр букв."
+        }
+      ],
+      "title": "Сохранение строки длиной 1 символ",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Новый текст (2 символа) — «aB»"
+      ],
+      "id": "TC-003",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля заметки строкой из тестовых данных.",
+          "expected": "В поле 2 символа, текст посимвольно совпадает с введённой строкой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Появляется сообщение «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённую заметку с ожидаемым текстом.",
+          "expected": "Сохранён текст «aB» без изменений, включая регистр букв."
+        }
+      ],
+      "title": "Сохранение строки длиной 2 символа",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Новый текст (8 символов) — «NoteBook»"
+      ],
+      "id": "TC-004",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля заметки строкой из тестовых данных.",
+          "expected": "В поле 8 символов, текст посимвольно совпадает с введённой строкой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Появляется сообщение «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённую заметку с ожидаемым текстом.",
+          "expected": "Сохранён текст «NoteBook» без изменений, включая регистр букв."
+        }
+      ],
+      "title": "Сохранение строки длиной 8 символов с сохранением регистра",
+      "type": "POS"
+    },
+    {
+      "data": [
+        "Новый текст (99 символов) — «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHi»"
+      ],
+      "id": "TC-005",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля заметки строкой из тестовых данных.",
+          "expected": "В поле 99 символов, текст посимвольно совпадает с введённой строкой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Появляется сообщение «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённую заметку с ожидаемым текстом.",
+          "expected": "Сохранён текст «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHi» без изменений, включая регистр букв."
+        }
+      ],
+      "title": "Сохранение строки длиной 99 символов",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Новый текст (100 символов) — «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJ»"
+      ],
+      "id": "TC-006",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля заметки строкой из тестовых данных.",
+          "expected": "В поле 100 символов, текст посимвольно совпадает с введённой строкой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Появляется сообщение «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённую заметку с ожидаемым текстом.",
+          "expected": "Сохранён текст «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJ» без изменений, включая регистр букв."
+        }
+      ],
+      "title": "Сохранение строки длиной 100 символов",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Новый текст (101 символов) — «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJK»"
+      ],
+      "id": "TC-007",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля заметки строкой из тестовых данных.",
+          "expected": "В поле 101 символов, текст посимвольно совпадает с введённой строкой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Сохранение отклонено. Появляется сообщение «Не более 100 символов»."
+        },
+        {
+          "action": "Сравнить сохранённую заметку с ожидаемым текстом.",
+          "expected": "Ранее сохранённая заметка не изменилась. Её текст по-прежнему «OldNote»."
+        }
+      ],
+      "title": "Отказ в сохранении строки длиной 101 символов",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Новый текст (200 символов) — «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJ»"
+      ],
+      "id": "TC-008",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля заметки строкой из тестовых данных.",
+          "expected": "В поле 200 символов, текст посимвольно совпадает с введённой строкой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Сохранение отклонено. Появляется сообщение «Не более 100 символов»."
+        },
+        {
+          "action": "Сравнить сохранённую заметку с ожидаемым текстом.",
+          "expected": "Ранее сохранённая заметка не изменилась. Её текст по-прежнему «OldNote»."
+        }
+      ],
+      "title": "Отказ в сохранении строки длиной 200 символов",
+      "type": "NEG"
+    }
+  ],
+  "review_sha256": "c4966d90204fe910d98768ca87d5470f3c43fe77dfc6e8aedb799939c4e62bf0"
+}

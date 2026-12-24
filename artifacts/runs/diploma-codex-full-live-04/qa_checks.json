@@ -1,0 +1,382 @@
+{
+  "checked_at": "2026-12-24T19:25:38.361826+00:00",
+  "metrics": {
+    "total": 8,
+    "PASS": 0,
+    "FAIL": 0,
+    "ERROR": 8,
+    "NOT_RUN": 0,
+    "pass_rate": 0.0
+  },
+  "cases": [
+    {
+      "case": "E01",
+      "status": "ERROR",
+      "mcp_calls": 0,
+      "entities": 0,
+      "workflow_run_initialized": true
+    },
+    {
+      "case": "E02",
+      "status": "ERROR",
+      "mcp_calls": 0,
+      "entities": 0,
+      "workflow_run_initialized": true
+    },
+    {
+      "case": "E03",
+      "status": "ERROR",
+      "mcp_calls": 0,
+      "entities": 0,
+      "workflow_run_initialized": true
+    },
+    {
+      "case": "E04",
+      "status": "ERROR",
+      "mcp_calls": 0,
+      "entities": 0,
+      "workflow_run_initialized": true
+    },
+    {
+      "case": "E05",
+      "status": "ERROR",
+      "mcp_calls": 0,
+      "entities": 0,
+      "workflow_run_initialized": true
+    },
+    {
+      "case": "E06",
+      "status": "ERROR",
+      "mcp_calls": 0,
+      "entities": 0,
+      "workflow_run_initialized": true
+    },
+    {
+      "case": "E07A",
+      "status": "ERROR",
+      "mcp_calls": 0,
+      "entities": 0,
+      "workflow_run_initialized": true
+    },
+    {
+      "case": "E07B",
+      "status": "ERROR",
+      "mcp_calls": 0,
+      "entities": 0,
+      "workflow_run_initialized": true
+    },
+    {
+      "case": "E07C",
+      "status": "ERROR",
+      "mcp_calls": null,
+      "entities": null,
+      "workflow_run_initialized": false
+    },
+    {
+      "case": "E08",
+      "status": "ERROR",
+      "mcp_calls": 0,
+      "entities": 0,
+      "workflow_run_initialized": true
+    }
+  ],
+  "transport_attempts": [
+    {
+      "path": "E01/01-orchestrator/transport.json",
+      "role": "orchestrator",
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E01/judge/attempt-1/transport.json",
+      "role": null,
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E02/01-orchestrator/transport.json",
+      "role": "orchestrator",
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E02/judge/attempt-1/transport.json",
+      "role": null,
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E03/01-orchestrator/transport.json",
+      "role": "orchestrator",
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E03/judge/attempt-1/transport.json",
+      "role": null,
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E04/01-orchestrator/transport.json",
+      "role": "orchestrator",
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E04/judge/attempt-1/transport.json",
+      "role": null,
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E05/01-orchestrator/transport.json",
+      "role": "orchestrator",
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E05/judge/attempt-1/transport.json",
+      "role": null,
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E06/01-orchestrator/transport.json",
+      "role": "orchestrator",
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E06/judge/attempt-1/transport.json",
+      "role": null,
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E07A/01-orchestrator/transport.json",
+      "role": "orchestrator",
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E07A/judge/attempt-1/transport.json",
+      "role": null,
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E07B/01-orchestrator/transport.json",
+      "role": "orchestrator",
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E07B/judge/attempt-1/transport.json",
+      "role": null,
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E08/01-orchestrator/transport.json",
+      "role": "orchestrator",
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    },
+    {
+      "path": "E08/judge/attempt-1/transport.json",
+      "role": null,
+      "exit_code": 1,
+      "raw_bytes": 0,
+      "jsonl_errors": [
+        {
+          "type": "missing_turn_completed"
+        }
+      ],
+      "stderr_diagnostics": {
+        "source": "stderr.txt",
+        "warning_lines": 3,
+        "error_lines": 0
+      }
+    }
+  ],
+  "initialized_model_sessions": 0,
+  "source_files_checked": 62,
+  "source_changes_since_launch": [],
+  "differences_from_passing_unit_snapshot": [],
+  "prior_artifacts_checked": 1779,
+  "prior_artifacts_changed": [],
+  "failure_classification": "Codex local initialization denied by sandbox; no successful model response or MCP operation",
+  "full_live_05_started": false,
+  "approval_rejection": "Auto-review rejected full-live-05 with require_escalated: explicit approval was limited to full-live-04; new run ID plus expanded filesystem/network access require separate explicit authorization."
+}

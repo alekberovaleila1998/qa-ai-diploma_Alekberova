@@ -1,0 +1,617 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "run_id": "diploma-codex-full-live-02-E05",
+  "gates": {
+    "schema_version": "1.0",
+    "producer": "quality-gate",
+    "stage": "design",
+    "status": "PASS",
+    "review_gate": "PASS",
+    "design_gate": "PASS",
+    "eligible_for_mock_write": true,
+    "hashes": {
+      "source": "4982fedcefad987ce15292a023ce2546d646cc416aca919afa7653cd91491ca2",
+      "review": "bb8486d6d04752b51a392b467a8c7b4f9c1f3949895b7334f6ce7edad98fa0ae",
+      "tasks": "b4ec373bb48a24f5f4ed16249c46f565a71b3556abc97d952ecf2875283bb1ac",
+      "tests": "5cad26577fee40b434e7b1b03f8c0ede77c5d3c4535e755cb2ba8c5c25ce623f"
+    },
+    "errors": []
+  },
+  "integrity_errors": [],
+  "final_status": "MOCK_COMPLETED",
+  "entities": [
+    {
+      "service": "jira",
+      "id": "MOCK-JIRA-0001",
+      "local_id": "TASK-1",
+      "project_id": "MOCK-JIRA-PROJECT",
+      "payload": {
+        "acceptance_criteria": [
+          "Для любой строки длиной от 1 до 100 символов включительно нажатие «Сохранить» сохраняет строку без изменений и показывает «Сохранено».",
+          "Для строк «A» (1 символ) и «Ab» (2 символа) сохраняются соответственно «A» и «Ab» с исходным регистром. В обоих случаях появляется «Сохранено».",
+          "Для 99 букв «a» и для 99 букв «a» с одной «B» в конце (99 + 1 = 100 символов) сохраняется вся введённая строка без изменений. В обоих случаях появляется «Сохранено»."
+        ],
+        "dependencies": [],
+        "description": "На уже открытом экране заметки считать длину строки из латинских букв в символах. Пробелы и Unicode вне области задачи. Других проверок и внешних сервисов нет.",
+        "id": "TASK-1",
+        "priority": "UNDECIDED",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "summary": "Сохранять заметку длиной от 1 до 100 символов включительно"
+      }
+    },
+    {
+      "service": "jira",
+      "id": "MOCK-JIRA-0002",
+      "local_id": "TASK-2",
+      "project_id": "MOCK-JIRA-PROJECT",
+      "payload": {
+        "acceptance_criteria": [
+          "Если очистить поле (0 символов) и нажать «Сохранить», сохранение отклоняется, появляется «Введите текст». Сохранённая заметка остаётся «Ab».",
+          "Для любой строки из латинских букв длиной более 100 символов, включая 100 букв «a» и одну «B» в конце (100 + 1 = 101 символ), нажатие «Сохранить» отклоняет сохранение и показывает «Не более 100 символов». Сохранённая заметка остаётся «Ab»."
+        ],
+        "dependencies": [
+          "TASK-1"
+        ],
+        "description": "При нажатии «Сохранить» на открытом экране заметки проверять длину ввода в символах. Для проверки обоих отказов использовать ранее сохранённую заметку «Ab».",
+        "id": "TASK-2",
+        "priority": "UNDECIDED",
+        "requirement_ids": [
+          "REQ-B"
+        ],
+        "summary": "Отклонять сохранение пустой заметки и строки длиннее 100 символов"
+      }
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0001",
+      "local_id": "TC-001",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Пустая строка (0 символов)"
+        ],
+        "id": "TC-001",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+        ],
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-B"
+        ],
+        "steps": [
+          {
+            "action": "Очистить поле заметки.",
+            "expected": "Поле пустое, длина равна 0."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Сохранение отклонено. Показано сообщение «Введите текст»."
+          },
+          {
+            "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+            "expected": "Ранее сохранённый текст остался без изменений — «OldNote»."
+          }
+        ],
+        "title": "Отказ при пустом поле с сохранением прежней заметки",
+        "type": "BND"
+      }
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0002",
+      "local_id": "TC-002",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Строка из латинских букв (1 симв.) — «A»"
+        ],
+        "id": "TC-002",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+        ],
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "steps": [
+          {
+            "action": "Заменить содержимое поля строкой «A».",
+            "expected": "В поле 1 симв., текст совпадает с введённой строкой."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+          },
+          {
+            "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+            "expected": "Сохранено ровно 1 симв. — «A», регистр и порядок букв сохранены."
+          }
+        ],
+        "title": "Сохранение строки длиной 1 без изменения регистра",
+        "type": "BND"
+      }
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0003",
+      "local_id": "TC-003",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Строка из латинских букв (2 симв.) — «Ab»"
+        ],
+        "id": "TC-003",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+        ],
+        "priority": "MEDIUM",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "steps": [
+          {
+            "action": "Заменить содержимое поля строкой «Ab».",
+            "expected": "В поле 2 симв., текст совпадает с введённой строкой."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+          },
+          {
+            "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+            "expected": "Сохранено ровно 2 симв. — «Ab», регистр и порядок букв сохранены."
+          }
+        ],
+        "title": "Сохранение строки длиной 2 без изменения регистра",
+        "type": "BND"
+      }
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0004",
+      "local_id": "TC-004",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Строка из латинских букв (10 симв.) — «AbCdEfGhIj»"
+        ],
+        "id": "TC-004",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+        ],
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "steps": [
+          {
+            "action": "Заменить содержимое поля строкой «AbCdEfGhIj».",
+            "expected": "В поле 10 симв., текст совпадает с введённой строкой."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+          },
+          {
+            "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+            "expected": "Сохранено ровно 10 симв. — «AbCdEfGhIj», регистр и порядок букв сохранены."
+          }
+        ],
+        "title": "Сохранение строки длиной 10 без изменения регистра",
+        "type": "POS"
+      }
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0005",
+      "local_id": "TC-005",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Строка из латинских букв (99 симв.) — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI»"
+        ],
+        "id": "TC-005",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+        ],
+        "priority": "MEDIUM",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "steps": [
+          {
+            "action": "Заменить содержимое поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI».",
+            "expected": "В поле 99 симв., текст совпадает с введённой строкой."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+          },
+          {
+            "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+            "expected": "Сохранено ровно 99 симв. — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI», регистр и порядок букв сохранены."
+          }
+        ],
+        "title": "Сохранение строки длиной 99 без изменения регистра",
+        "type": "BND"
+      }
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0006",
+      "local_id": "TC-006",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Строка из латинских букв (100 симв.) — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj»"
+        ],
+        "id": "TC-006",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+        ],
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "steps": [
+          {
+            "action": "Заменить содержимое поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj».",
+            "expected": "В поле 100 симв., текст совпадает с введённой строкой."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+          },
+          {
+            "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+            "expected": "Сохранено ровно 100 симв. — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj», регистр и порядок букв сохранены."
+          }
+        ],
+        "title": "Сохранение строки длиной 100 без изменения регистра",
+        "type": "BND"
+      }
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0007",
+      "local_id": "TC-007",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Строка из латинских букв (101 симв.) — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjA»"
+        ],
+        "id": "TC-007",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+        ],
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-B"
+        ],
+        "steps": [
+          {
+            "action": "Заменить содержимое поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjA».",
+            "expected": "В поле 101 симв., текст совпадает с введённой строкой."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Сохранение отклонено. Показано сообщение «Не более 100 символов»."
+          },
+          {
+            "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+            "expected": "Ранее сохранённый текст остался без изменений — «OldNote»."
+          }
+        ],
+        "title": "Отказ при длине 101 с сохранением прежней заметки",
+        "type": "BND"
+      }
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0008",
+      "local_id": "TC-008",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Строка из латинских букв (150 симв.) — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj»"
+        ],
+        "id": "TC-008",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+        ],
+        "priority": "MEDIUM",
+        "requirement_ids": [
+          "REQ-B"
+        ],
+        "steps": [
+          {
+            "action": "Заменить содержимое поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj».",
+            "expected": "В поле 150 симв., текст совпадает с введённой строкой."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Сохранение отклонено. Показано сообщение «Не более 100 символов»."
+          },
+          {
+            "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+            "expected": "Ранее сохранённый текст остался без изменений — «OldNote»."
+          }
+        ],
+        "title": "Отказ при длине 150 с сохранением прежней заметки",
+        "type": "NEG"
+      }
+    }
+  ],
+  "administrative_checkpoints": [],
+  "recovery": null,
+  "tasks": [
+    {
+      "acceptance_criteria": [
+        "Для любой строки длиной от 1 до 100 символов включительно нажатие «Сохранить» сохраняет строку без изменений и показывает «Сохранено».",
+        "Для строк «A» (1 символ) и «Ab» (2 символа) сохраняются соответственно «A» и «Ab» с исходным регистром. В обоих случаях появляется «Сохранено».",
+        "Для 99 букв «a» и для 99 букв «a» с одной «B» в конце (99 + 1 = 100 символов) сохраняется вся введённая строка без изменений. В обоих случаях появляется «Сохранено»."
+      ],
+      "dependencies": [],
+      "description": "На уже открытом экране заметки считать длину строки из латинских букв в символах. Пробелы и Unicode вне области задачи. Других проверок и внешних сервисов нет.",
+      "id": "TASK-1",
+      "priority": "UNDECIDED",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "summary": "Сохранять заметку длиной от 1 до 100 символов включительно"
+    },
+    {
+      "acceptance_criteria": [
+        "Если очистить поле (0 символов) и нажать «Сохранить», сохранение отклоняется, появляется «Введите текст». Сохранённая заметка остаётся «Ab».",
+        "Для любой строки из латинских букв длиной более 100 символов, включая 100 букв «a» и одну «B» в конце (100 + 1 = 101 символ), нажатие «Сохранить» отклоняет сохранение и показывает «Не более 100 символов». Сохранённая заметка остаётся «Ab»."
+      ],
+      "dependencies": [
+        "TASK-1"
+      ],
+      "description": "При нажатии «Сохранить» на открытом экране заметки проверять длину ввода в символах. Для проверки обоих отказов использовать ранее сохранённую заметку «Ab».",
+      "id": "TASK-2",
+      "priority": "UNDECIDED",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "summary": "Отклонять сохранение пустой заметки и строки длиннее 100 символов"
+    }
+  ],
+  "tests": [
+    {
+      "data": [
+        "Пустая строка (0 символов)"
+      ],
+      "id": "TC-001",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Очистить поле заметки.",
+          "expected": "Поле пустое, длина равна 0."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Сохранение отклонено. Показано сообщение «Введите текст»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Ранее сохранённый текст остался без изменений — «OldNote»."
+        }
+      ],
+      "title": "Отказ при пустом поле с сохранением прежней заметки",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка из латинских букв (1 симв.) — «A»"
+      ],
+      "id": "TC-002",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля строкой «A».",
+          "expected": "В поле 1 симв., текст совпадает с введённой строкой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Сохранено ровно 1 симв. — «A», регистр и порядок букв сохранены."
+        }
+      ],
+      "title": "Сохранение строки длиной 1 без изменения регистра",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка из латинских букв (2 симв.) — «Ab»"
+      ],
+      "id": "TC-003",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля строкой «Ab».",
+          "expected": "В поле 2 симв., текст совпадает с введённой строкой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Сохранено ровно 2 симв. — «Ab», регистр и порядок букв сохранены."
+        }
+      ],
+      "title": "Сохранение строки длиной 2 без изменения регистра",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка из латинских букв (10 симв.) — «AbCdEfGhIj»"
+      ],
+      "id": "TC-004",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля строкой «AbCdEfGhIj».",
+          "expected": "В поле 10 симв., текст совпадает с введённой строкой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Сохранено ровно 10 симв. — «AbCdEfGhIj», регистр и порядок букв сохранены."
+        }
+      ],
+      "title": "Сохранение строки длиной 10 без изменения регистра",
+      "type": "POS"
+    },
+    {
+      "data": [
+        "Строка из латинских букв (99 симв.) — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI»"
+      ],
+      "id": "TC-005",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI».",
+          "expected": "В поле 99 симв., текст совпадает с введённой строкой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Сохранено ровно 99 симв. — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI», регистр и порядок букв сохранены."
+        }
+      ],
+      "title": "Сохранение строки длиной 99 без изменения регистра",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка из латинских букв (100 симв.) — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj»"
+      ],
+      "id": "TC-006",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj».",
+          "expected": "В поле 100 симв., текст совпадает с введённой строкой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Сохранено ровно 100 симв. — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj», регистр и порядок букв сохранены."
+        }
+      ],
+      "title": "Сохранение строки длиной 100 без изменения регистра",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка из латинских букв (101 симв.) — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjA»"
+      ],
+      "id": "TC-007",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjA».",
+          "expected": "В поле 101 симв., текст совпадает с введённой строкой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Сохранение отклонено. Показано сообщение «Не более 100 символов»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Ранее сохранённый текст остался без изменений — «OldNote»."
+        }
+      ],
+      "title": "Отказ при длине 101 с сохранением прежней заметки",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка из латинских букв (150 симв.) — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj»"
+      ],
+      "id": "TC-008",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст заметки — «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj».",
+          "expected": "В поле 150 симв., текст совпадает с введённой строкой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Сохранение отклонено. Показано сообщение «Не более 100 символов»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Ранее сохранённый текст остался без изменений — «OldNote»."
+        }
+      ],
+      "title": "Отказ при длине 150 с сохранением прежней заметки",
+      "type": "NEG"
+    }
+  ]
+}

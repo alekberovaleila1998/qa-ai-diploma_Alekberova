@@ -1,0 +1,48 @@
+{
+  "provenance": "Independent explicit string length check for E08; not model output",
+  "lengths": [
+    {
+      "id": "TC-002",
+      "claimed": 1,
+      "actual": 1,
+      "valid": true
+    },
+    {
+      "id": "TC-003",
+      "claimed": 2,
+      "actual": 2,
+      "valid": true
+    },
+    {
+      "id": "TC-004",
+      "claimed": 8,
+      "actual": 8,
+      "valid": true
+    },
+    {
+      "id": "TC-005",
+      "claimed": 99,
+      "actual": 99,
+      "valid": true
+    },
+    {
+      "id": "TC-006",
+      "claimed": 100,
+      "actual": 100,
+      "valid": true
+    },
+    {
+      "id": "TC-007",
+      "claimed": 101,
+      "actual": 101,
+      "valid": true
+    },
+    {
+      "id": "TC-008",
+      "claimed": 200,
+      "actual": 200,
+      "valid": true
+    }
+  ],
+  "all_valid": true
+}

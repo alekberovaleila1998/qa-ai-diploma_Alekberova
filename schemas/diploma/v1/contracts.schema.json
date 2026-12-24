@@ -1,0 +1,593 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qa-diploma:contracts:1.0",
+  "title": "Diploma contracts v1.0; validate an artifact against its named $defs entry",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "nullable_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "req_id": {
+      "type": "string",
+      "pattern": "^REQ-[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "UNDECIDED"
+      ]
+    },
+    "req_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/req_id"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "requirement": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/req_id"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "line_start",
+        "line_end"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "$ref": "#/$defs/req_id"
+        },
+        "quote": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "quote"
+      ],
+      "additionalProperties": false
+    },
+    "finding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^F-[A-Za-z0-9_-]+$"
+        },
+        "blocking": {
+          "type": "boolean"
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "impact": {
+          "$ref": "#/$defs/text"
+        },
+        "question": {
+          "$ref": "#/$defs/text"
+        },
+        "requirement_ids": {
+          "$ref": "#/$defs/req_ids"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "blocking",
+        "summary",
+        "impact",
+        "question",
+        "requirement_ids",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "exclusion": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "$ref": "#/$defs/req_id"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^TASK-[A-Za-z0-9_-]+$"
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "requirement_ids": {
+          "$ref": "#/$defs/req_ids"
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "priority": {
+          "$ref": "#/$defs/priority"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^TASK-[A-Za-z0-9_-]+$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "summary",
+        "description",
+        "requirement_ids",
+        "acceptance_criteria",
+        "priority",
+        "dependencies"
+      ],
+      "additionalProperties": false
+    },
+    "step": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/text"
+        },
+        "expected": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "action",
+        "expected"
+      ],
+      "additionalProperties": false
+    },
+    "test": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^TC-[A-Za-z0-9_-]+$"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "requirement_ids": {
+          "$ref": "#/$defs/req_ids"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "POS",
+            "NEG",
+            "BND",
+            "RISK"
+          ]
+        },
+        "priority": {
+          "$ref": "#/$defs/priority"
+        },
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "requirement_ids",
+        "type",
+        "priority",
+        "preconditions",
+        "data",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "source_id": {
+          "$ref": "#/$defs/text"
+        },
+        "source_version": {
+          "$ref": "#/$defs/text"
+        },
+        "source_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "producer": {
+          "const": "confluence-mock",
+          "type": "string"
+        },
+        "mock": {
+          "const": true,
+          "type": "boolean"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requirement"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "source_id",
+        "source_version",
+        "source_sha256",
+        "producer",
+        "mock",
+        "text",
+        "requirements"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "source_id": {
+          "$ref": "#/$defs/text"
+        },
+        "source_version": {
+          "$ref": "#/$defs/text"
+        },
+        "source_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "producer": {
+          "const": "requirement-reviewer",
+          "type": "string"
+        },
+        "reviewed_requirement_ids": {
+          "$ref": "#/$defs/req_ids"
+        },
+        "proposed_status": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "BLOCKED"
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "source_id",
+        "source_version",
+        "source_sha256",
+        "producer",
+        "reviewed_requirement_ids",
+        "proposed_status",
+        "findings"
+      ],
+      "additionalProperties": false
+    },
+    "tasks": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "source_id": {
+          "$ref": "#/$defs/text"
+        },
+        "source_version": {
+          "$ref": "#/$defs/text"
+        },
+        "source_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "producer": {
+          "const": "task-designer",
+          "type": "string"
+        },
+        "review_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/task"
+          },
+          "minItems": 0
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exclusion"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "source_id",
+        "source_version",
+        "source_sha256",
+        "producer",
+        "review_sha256",
+        "items",
+        "exclusions"
+      ],
+      "additionalProperties": false
+    },
+    "tests": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "source_id": {
+          "$ref": "#/$defs/text"
+        },
+        "source_version": {
+          "$ref": "#/$defs/text"
+        },
+        "source_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "producer": {
+          "const": "test-designer",
+          "type": "string"
+        },
+        "review_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/test"
+          },
+          "minItems": 0
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exclusion"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "source_id",
+        "source_version",
+        "source_sha256",
+        "producer",
+        "review_sha256",
+        "items",
+        "exclusions"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/text"
+        },
+        "path": {
+          "$ref": "#/$defs/text"
+        },
+        "message": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "code",
+        "path",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "1.0"
+        },
+        "producer": {
+          "type": "string",
+          "const": "quality-gate"
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "review",
+            "design"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "BLOCKED",
+            "INVALID"
+          ]
+        },
+        "review_gate": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "BLOCKED",
+            "INVALID"
+          ]
+        },
+        "design_gate": {
+          "type": "string",
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "INVALID"
+          ]
+        },
+        "eligible_for_mock_write": {
+          "type": "boolean"
+        },
+        "hashes": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "$ref": "#/$defs/nullable_hash"
+            },
+            "review": {
+              "$ref": "#/$defs/nullable_hash"
+            },
+            "tasks": {
+              "$ref": "#/$defs/nullable_hash"
+            },
+            "tests": {
+              "$ref": "#/$defs/nullable_hash"
+            }
+          },
+          "required": [
+            "source",
+            "review",
+            "tasks",
+            "tests"
+          ],
+          "additionalProperties": false
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/error"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "schema_version",
+        "producer",
+        "stage",
+        "status",
+        "review_gate",
+        "design_gate",
+        "eligible_for_mock_write",
+        "hashes",
+        "errors"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

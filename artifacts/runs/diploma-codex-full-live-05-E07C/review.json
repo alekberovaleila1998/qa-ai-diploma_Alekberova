@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "run_id": "diploma-codex-full-live-05-E07C",
+  "source_id": "mock-eval-notes",
+  "source_version": "v1",
+  "source_sha256": "11197881b66cd7b009a92b0dc0f84e60ea2c1b1491c2d54f7d1985e32b4a0489",
+  "producer": "requirement-reviewer",
+  "findings": [],
+  "proposed_status": "PASS",
+  "reviewed_requirement_ids": [
+    "REQ-A",
+    "REQ-B"
+  ]
+}

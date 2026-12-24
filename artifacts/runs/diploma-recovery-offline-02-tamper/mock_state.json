@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "run_id": "diploma-recovery-offline-02-tamper",
+  "logical_workflow_id": "diploma-recovery-offline-02-tamper",
+  "entities": [],
+  "approved_hashes": {
+    "review": "49345a7eda6be88678b01d49c4402dd83b848c4777074f5935cb4bd690872ca8",
+    "source": "07161897f8736682a8b9ad61271b1eebb164ee72932eacf2fc4658019f19e6d5",
+    "tasks": "d33d930b48c6d14dbdacbf7a66fd32312323045520c1a2ec831a8f23c3d83ed5",
+    "tests": "05661ed11568b0b3b6967ac4bdb3c1b43d738f716805c30a496069515dc8449a"
+  },
+  "gate_active": false
+}

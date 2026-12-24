@@ -1,0 +1,9 @@
+{
+  "model": "openrouter/openrouter/free",
+  "exit_code": 1,
+  "observed_error": "Access denied by security policy.",
+  "agent_workflow_completed": false,
+  "judge_execution": false,
+  "provenance": "Codex captured CLI result; not raw provider response",
+  "command": "python3 -B scripts/diploma_mode.py launch diploma-live-pass-02 -- run --model openrouter/openrouter/free 'Обработай mock-страницу mock-page-notes, версия draft-3, через дипломный MCP workflow.'"
+}

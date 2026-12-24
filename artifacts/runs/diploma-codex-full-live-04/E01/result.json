@@ -1,0 +1,25 @@
+{
+  "id": "E01",
+  "status": "ERROR",
+  "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E01",
+  "reason": "orchestrator transport/tool failure in phase 1",
+  "interrupted": false,
+  "deterministic": {
+    "status": "FAIL",
+    "failures": [
+      "Unexpected/missing final status",
+      "No MCP calls",
+      "No successful finalize",
+      "Source differs from fixture",
+      "Missing review",
+      "Missing tasks",
+      "Missing tests"
+    ]
+  },
+  "judge": {
+    "status": "ERROR",
+    "errors": [
+      "Judge transport or forbidden tool error"
+    ]
+  }
+}

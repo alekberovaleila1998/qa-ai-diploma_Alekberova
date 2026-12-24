@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "run_id": "diploma-recovery-offline-01-parent",
+  "logical_workflow_id": "diploma-recovery-offline-01-parent",
+  "entities": [
+    {
+      "service": "jira",
+      "id": "MOCK-JIRA-0001",
+      "local_id": "TASK-save",
+      "project_id": "MOCK-JIRA-PROJECT",
+      "payload": {
+        "acceptance_criteria": [
+          "Заметка длиной 1–100 символов сохраняется.",
+          "Пустая заметка отклоняется с сообщением «Введите текст»."
+        ],
+        "dependencies": [],
+        "description": "Добавить сохранение заметки и проверку пустого текста.",
+        "id": "TASK-save",
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-A",
+          "REQ-B"
+        ],
+        "summary": "Сохранение заметки"
+      },
+      "payload_sha256": "a2bb58ab2258dd54a2c820c74642c29f9851a1199d15ddacd28aa29aff14deda"
+    }
+  ],
+  "approved_hashes": {
+    "review": "2ed4260da6c2734138b83d8a40131ab65ec819ea103f2fc258646fffa8c783f3",
+    "source": "3b423429803e8d5166fbf0204ab35a3110c51d987ad18d8b738b8b541ff50624",
+    "tasks": "d3a0858d6e5ea4c8e36a5ee53c1c04a6226a18afabc3e80c0f9095b0505fb9a9",
+    "tests": "97b0649e97b9c81687e50e6ff737f4d012cd10496b839895ff4f1947852c376c"
+  },
+  "gate_active": true
+}

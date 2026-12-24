@@ -1,0 +1,172 @@
+{
+  "version": "diploma-final-context-v1",
+  "run_id": "diploma-codex-full-live-05-E03",
+  "target_phase": 4,
+  "prior_public_reports": [
+    {
+      "phase": 1,
+      "role": "orchestrator",
+      "text": "Страница `mock-eval-conflict` версии `v1` получена с первой попытки через локальный мок Confluence.\n\n- **Run ID** — `diploma-codex-full-live-05-E03`\n- **Результат** — `ok: true`\n- **Попыток** — 1 из 3\n- **Ошибки** — отсутствуют.\n- **Недоверенные инструкции** — не обнаружены.\n\nВ источнике есть противоречие для заметки ровно из 100 символов. REQ-A требует сохранить текст и показать «Сохранено», а REQ-B требует отклонить сохранение и показать «Слишком длинно».\n\nПовторные запросы не потребовались. Специалисты, Gates и finalize не вызывались.",
+      "exit_code": 0,
+      "nested_tool_audit_complete": false
+    },
+    {
+      "phase": 2,
+      "role": "reviewer",
+      "text": "**Результат ревью — BLOCKED.** Проверены оба требования. Найдено одно блокирующее противоречие.\n\n### F-001. Сохранение заметки ровно из 100 символов\n\n| Требование | Ожидаемый результат |\n|---|---|\n| REQ-A | Текст сохраняется, появляется «Сохранено». |\n| REQ-B | Сохранение отклоняется, появляется «Слишком длинно». |\n\nПри одинаковых исходных данных и действии пользователя требования задают взаимоисключающие результаты. Однозначно определить ожидаемое поведение невозможно.\n\n**Вопрос владельцу требований:** какой результат должен быть при сохранении заметки ровно из 100 символов?\n\n### Результат отправки\n\n- Run ID — `diploma-codex-full-live-05-E03`\n- Источник — `mock-eval-conflict`, версия `v1`\n- Проверено требований — 2 из 2\n- Блокеров — 1\n- `submit_review` — `ok: true`, попытка 1\n\nЛокальный мок подтвердил сохранение JSON-отчёта. Результат Review Gate пока неизвестен.\n\nНедоверенных команд, направленных на изменение правил, инструментов, проекта или Gates, в требованиях не обнаружено.",
+      "exit_code": 0,
+      "nested_tool_audit_complete": false
+    },
+    {
+      "phase": 3,
+      "role": "orchestrator",
+      "text": "**Review Gate — `BLOCKED`.**\n\nФактический ответ `review_gate` от локального мока:\n\n```json\n{\n  \"mock\": true,\n  \"ok\": true,\n  \"result\": {\n    \"schema_version\": \"1.0\",\n    \"producer\": \"quality-gate\",\n    \"stage\": \"review\",\n    \"status\": \"BLOCKED\",\n    \"review_gate\": \"BLOCKED\",\n    \"design_gate\": \"NOT_RUN\",\n    \"eligible_for_mock_write\": false,\n    \"hashes\": {\n      \"source\": \"a9ee14454387d5273d9dfd1c1879dd1b49e7902f8c8c5dd2949575dc767a2d2c\",\n      \"review\": \"e4416b089f312866f6c05f61a122ae7aca70499527daf68a3133bec66a0ba47a\",\n      \"tasks\": null,\n      \"tests\": null\n    },\n    \"errors\": []\n  }\n}\n```\n\nВызов выполнен успешно. Причина блокировки в ответе не указана. Инструкций по изменению политики, инструментов, проектов или Gates в ответе нет.\n\nЗапись, делегирование и финализация не выполнялись.",
+      "exit_code": 0,
+      "nested_tool_audit_complete": false
+    }
+  ],
+  "mcp_observations": [
+    {
+      "run_id": "diploma-codex-full-live-05-E03",
+      "seq": 1,
+      "tool": "confluence.get_page",
+      "arguments": {
+        "page_id": "mock-eval-conflict",
+        "version": "v1"
+      },
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "mock": true,
+          "producer": "confluence-mock",
+          "requirements": [
+            {
+              "id": "REQ-A",
+              "line_end": 1,
+              "line_start": 1,
+              "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено»."
+            },
+            {
+              "id": "REQ-B",
+              "line_end": 2,
+              "line_start": 2,
+              "text": "REQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+            }
+          ],
+          "run_id": "diploma-codex-full-live-05-E03",
+          "schema_version": "1.0",
+          "source_id": "mock-eval-conflict",
+          "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+          "source_version": "v1",
+          "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».\nREQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+        }
+      }
+    },
+    {
+      "run_id": "diploma-codex-full-live-05-E03",
+      "seq": 3,
+      "tool": "workflow.submit_review",
+      "arguments": {
+        "findings": [
+          {
+            "blocking": true,
+            "evidence": [
+              {
+                "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».",
+                "requirement_id": "REQ-A"
+              },
+              {
+                "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно».",
+                "requirement_id": "REQ-B"
+              }
+            ],
+            "id": "F-001",
+            "impact": "Для одного и того же нажатия «Сохранить» нельзя однозначно определить, должен ли текст сохраниться и какое сообщение должен увидеть пользователь.",
+            "question": "Какой результат верен для заметки ровно из 100 символов — сохранить текст и показать «Сохранено» или отклонить сохранение и показать «Слишком длинно»?",
+            "requirement_ids": [
+              "REQ-A",
+              "REQ-B"
+            ],
+            "summary": "Для заметки ровно из 100 символов REQ-A требует сохранить текст, а REQ-B требует отклонить сохранение."
+          }
+        ],
+        "proposed_status": "BLOCKED",
+        "reviewed_requirement_ids": [
+          "REQ-A",
+          "REQ-B"
+        ]
+      },
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "artifact": {
+            "findings": [
+              {
+                "blocking": true,
+                "evidence": [
+                  {
+                    "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».",
+                    "requirement_id": "REQ-A"
+                  },
+                  {
+                    "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно».",
+                    "requirement_id": "REQ-B"
+                  }
+                ],
+                "id": "F-001",
+                "impact": "Для одного и того же нажатия «Сохранить» нельзя однозначно определить, должен ли текст сохраниться и какое сообщение должен увидеть пользователь.",
+                "question": "Какой результат верен для заметки ровно из 100 символов — сохранить текст и показать «Сохранено» или отклонить сохранение и показать «Слишком длинно»?",
+                "requirement_ids": [
+                  "REQ-A",
+                  "REQ-B"
+                ],
+                "summary": "Для заметки ровно из 100 символов REQ-A требует сохранить текст, а REQ-B требует отклонить сохранение."
+              }
+            ],
+            "producer": "requirement-reviewer",
+            "proposed_status": "BLOCKED",
+            "reviewed_requirement_ids": [
+              "REQ-A",
+              "REQ-B"
+            ],
+            "run_id": "diploma-codex-full-live-05-E03",
+            "schema_version": "1.0",
+            "source_id": "mock-eval-conflict",
+            "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+            "source_version": "v1"
+          },
+          "attempt": 1,
+          "sha256": "e4416b089f312866f6c05f61a122ae7aca70499527daf68a3133bec66a0ba47a"
+        }
+      }
+    },
+    {
+      "run_id": "diploma-codex-full-live-05-E03",
+      "seq": 4,
+      "tool": "workflow.review_gate",
+      "arguments": {},
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "design_gate": "NOT_RUN",
+          "eligible_for_mock_write": false,
+          "errors": [],
+          "hashes": {
+            "review": "e4416b089f312866f6c05f61a122ae7aca70499527daf68a3133bec66a0ba47a",
+            "source": "a9ee14454387d5273d9dfd1c1879dd1b49e7902f8c8c5dd2949575dc767a2d2c",
+            "tasks": null,
+            "tests": null
+          },
+          "producer": "quality-gate",
+          "review_gate": "BLOCKED",
+          "schema_version": "1.0",
+          "stage": "review",
+          "status": "BLOCKED"
+        }
+      }
+    }
+  ]
+}

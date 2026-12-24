@@ -1,0 +1,10 @@
+{"type":"thread.started","thread_id":"01a2a8e4-ef19-79b2-a3d6-806cff0cacf3"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`.","severity":"warning"}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"I’ll retrieve `mock-eval-notes` version `v1` through the diploma MCP and stop when the source arrives.","phase":"commentary"}}
+{"type":"item.started","item":{"id":"item_2","type":"tool_call","tool":"exec"}}
+{"type":"item.completed","item":{"id":"item_2","type":"tool_call","tool":"exec"}}
+{"type":"item.started","item":{"id":"item_3","type":"tool_call","tool":"exec"}}
+{"type":"item.completed","item":{"id":"item_3","type":"tool_call","tool":"exec"}}
+{"type":"item.completed","item":{"id":"item_4","type":"agent_message","text":"Blocked. The tool host is disabled, so I couldn’t retrieve `mock-eval-notes` version `v1`. No Gates or finalization calls were made.","phase":"final_answer"}}
+{"type":"turn.completed","usage":{"input_tokens":23587,"cached_input_tokens":15657,"cache_write_input_tokens":0,"output_tokens":147,"reasoning_output_tokens":7}}

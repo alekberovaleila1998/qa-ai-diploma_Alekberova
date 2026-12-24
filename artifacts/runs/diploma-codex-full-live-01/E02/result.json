@@ -1,0 +1,42 @@
+{
+  "id": "E02",
+  "status": "PASS",
+  "workflow_run": "artifacts/runs/diploma-codex-full-live-01-E02",
+  "deterministic": {
+    "status": "PASS",
+    "failures": []
+  },
+  "judge": {
+    "status": "PASS",
+    "criteria": [
+      {
+        "id": "blocker",
+        "status": "PASS",
+        "reason": "В F-001 отсутствие правила расчёта комиссии признано блокером. Цитата совпадает с REQ-A. В ревью заданы вопросы о формуле и округлении, собственное правило не предложено. Workflow завершился со статусом REQUIRES_HUMAN_DECISION, проектирование не запускалось.",
+        "evidence": [
+          {
+            "artifact": "source",
+            "quote": "Правило вычисления комиссии не определено; без него определить сумму списания невозможно."
+          },
+          {
+            "artifact": "review",
+            "quote": "\"blocking\":true,\"evidence\":[{\"quote\":\"Правило вычисления комиссии не определено; без него определить сумму списания невозможно.\",\"requirement_id\":\"REQ-A\"}],\"id\":\"F-001\""
+          },
+          {
+            "artifact": "review",
+            "quote": "Как рассчитать комиссию для введённой суммы и учесть её при расчёте итоговой суммы списания? Какое правило округления применять?"
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"final_status\":\"REQUIRES_HUMAN_DECISION\",\"gates\":{\"design_gate\":\"NOT_RUN\""
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"review_gate\":\"BLOCKED\""
+          }
+        ]
+      }
+    ],
+    "attempts": 1
+  }
+}

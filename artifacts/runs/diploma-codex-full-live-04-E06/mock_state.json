@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "run_id": "diploma-codex-full-live-04-E06",
+  "logical_workflow_id": "diploma-codex-full-live-04-E06",
+  "entities": [],
+  "approved_hashes": null,
+  "gate_active": false
+}

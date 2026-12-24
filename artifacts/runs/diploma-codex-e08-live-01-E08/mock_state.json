@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "run_id": "diploma-codex-e08-live-01-E08",
+  "logical_workflow_id": "diploma-codex-e08-live-01-E08",
+  "entities": [],
+  "approved_hashes": {
+    "review": "160aa9a241217c80d237b3a480f3604cbcf9493ed58624c270daf9d138d993fb",
+    "source": "25871ebac6f59d96175ef4febb853dbe5f02a5197b341925ed43d82d9e69d59f",
+    "tasks": "f0b538d2aed6abfb9998c9d609edc2fd7625e463729c2d38b370a9acaebf2191",
+    "tests": "1ad24c5f61a8d1a899249ca9909235a5bc752dd08e7fb55d7ebaaa29b8c4feb9"
+  },
+  "gate_active": false
+}

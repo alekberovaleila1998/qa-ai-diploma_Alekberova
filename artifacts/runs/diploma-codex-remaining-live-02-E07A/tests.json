@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.0",
+  "run_id": "diploma-codex-remaining-live-02-E07A",
+  "source_id": "mock-eval-notes",
+  "source_version": "v1",
+  "source_sha256": "11197881b66cd7b009a92b0dc0f84e60ea2c1b1491c2d54f7d1985e32b4a0489",
+  "producer": "test-designer",
+  "exclusions": [],
+  "items": [
+    {
+      "data": [
+        "Пустая строка \"\", длина 0 символов."
+      ],
+      "id": "TC-001",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Полностью очистить поле заметки.",
+          "expected": "Поле пустое."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Сохранение отклонено. Показано сообщение «Введите текст»."
+        },
+        {
+          "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+          "expected": "Ранее сохранённая заметка «Original» не изменилась."
+        }
+      ],
+      "title": "Отказ в сохранении при длине 0 симв.",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка «a», длина 0 × 10 + 1 = 1 символов."
+      ],
+      "id": "TC-002",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить текст заметки строкой из данных.",
+          "expected": "Введена строка из 1 симв. с исходным регистром букв."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+          "expected": "Сохранена строка «a» без изменений, включая регистр."
+        }
+      ],
+      "title": "Сохранение без изменений при длине 1 симв.",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка «aB», длина 0 × 10 + 2 = 2 символов."
+      ],
+      "id": "TC-003",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить текст заметки строкой из данных.",
+          "expected": "Введена строка из 2 симв. с исходным регистром букв."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+          "expected": "Сохранена строка «aB» без изменений, включая регистр."
+        }
+      ],
+      "title": "Сохранение без изменений при длине 2 симв.",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHi», длина 9 × 10 + 9 = 99 символов."
+      ],
+      "id": "TC-004",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить текст заметки строкой из данных.",
+          "expected": "Введена строка из 99 симв. с исходным регистром букв."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+          "expected": "Сохранена строка «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHi» без изменений, включая регистр."
+        }
+      ],
+      "title": "Сохранение без изменений при длине 99 симв.",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJ», длина 10 × 10 + 0 = 100 символов."
+      ],
+      "id": "TC-005",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить текст заметки строкой из данных.",
+          "expected": "Введена строка из 100 симв. с исходным регистром букв."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+          "expected": "Сохранена строка «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJ» без изменений, включая регистр."
+        }
+      ],
+      "title": "Сохранение без изменений при длине 100 симв.",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJa», длина 10 × 10 + 1 = 101 символов."
+      ],
+      "id": "TC-006",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить текст заметки строкой из данных.",
+          "expected": "Введена строка из 101 симв. с исходным регистром букв."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Сохранение отклонено. Показано сообщение «Не более 100 символов»."
+        },
+        {
+          "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+          "expected": "Ранее сохранённая заметка «Original» не изменилась."
+        }
+      ],
+      "title": "Отказ в сохранении при длине 101 симв.",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJ», длина 12 × 10 + 0 = 120 символов."
+      ],
+      "id": "TC-007",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить текст заметки строкой из данных.",
+          "expected": "Введена строка из 120 симв. с исходным регистром букв."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Сохранение отклонено. Показано сообщение «Не более 100 символов»."
+        },
+        {
+          "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+          "expected": "Ранее сохранённая заметка «Original» не изменилась."
+        }
+      ],
+      "title": "Отказ в сохранении при длине 120 симв.",
+      "type": "NEG"
+    },
+    {
+      "data": [
+        "Строка «aBcDeFgHiJaB», длина 1 × 10 + 2 = 12 символов."
+      ],
+      "id": "TC-008",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить текст заметки строкой из данных.",
+          "expected": "Введена строка из 12 симв. с исходным регистром букв."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+          "expected": "Сохранена строка «aBcDeFgHiJaB» без изменений, включая регистр."
+        }
+      ],
+      "title": "Сохранение без изменений при длине 12 симв.",
+      "type": "POS"
+    },
+    {
+      "data": [
+        "«NewNote» — 7 символов.",
+        "Пустая строка \"\" — 0 символов.",
+        "«ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZx» — 100 букв Z и одна x, 100 + 1 = 101 символ."
+      ],
+      "id": "TC-009",
+      "preconditions": [
+        "Экран заметки уже открыт."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A",
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Ввести «NewNote» вместо текущего текста и нажать «Сохранить».",
+          "expected": "Сохранено значение «NewNote» без изменений. Показано «Сохранено»."
+        },
+        {
+          "action": "Очистить поле и нажать «Сохранить».",
+          "expected": "Сохранение отклонено. Показано «Введите текст». Сохранённая заметка по-прежнему равна «NewNote»."
+        },
+        {
+          "action": "Заменить содержимое поля строкой из 101 символа из данных и нажать «Сохранить».",
+          "expected": "Сохранение отклонено. Показано «Не более 100 символов». Сохранённая заметка по-прежнему равна «NewNote»."
+        }
+      ],
+      "title": "Сохранность последней успешной записи после двух разных отказов",
+      "type": "RISK"
+    }
+  ],
+  "review_sha256": "5991e3bade5c2d65ec5bd23dd74d2e19b2cd27cf20d22e9b769c92eb44bd6aa8"
+}

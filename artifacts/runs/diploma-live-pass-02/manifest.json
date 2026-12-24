@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "managed": true,
+  "run_id": "diploma-live-pass-02",
+  "profile": "profiles/diploma",
+  "fixtures": [
+    "tests/fixtures/diploma/valid/source.json"
+  ],
+  "agent_execution": "not_yet_verified",
+  "judge_execution": false,
+  "real_integrations": false
+}

@@ -1,0 +1,270 @@
+{
+  "provenance": "Independent post-live QA by main Codex, not workflow or Judge output",
+  "run_id": "diploma-codex-e08-live-01",
+  "status": "PASS",
+  "metrics": {
+    "total": 1,
+    "PASS": 1,
+    "FAIL": 0,
+    "ERROR": 0,
+    "NOT_RUN": 0,
+    "pass_rate": 100.0
+  },
+  "checks": {
+    "journal_projection_matches_sqlite": true,
+    "baseline_evidence_matches_actual": true,
+    "zero_entities": true,
+    "failed_on_tasks_integrity": true,
+    "one_checkpoint": true,
+    "actor_and_timing": true,
+    "nonretryable_gate_denial": true,
+    "only_one_write_attempt": true,
+    "only_status_finalize_after_denial": true,
+    "design_pass_before_checkpoint": true,
+    "original_matches_server_submission": true,
+    "original_hash_matches_approval": true,
+    "altered_hash_matches_actual": true,
+    "final_receipt_matches_committed_event": true,
+    "mcp_receipt_only_after_checkpoint": true,
+    "run_state_matches_final_mcp_response": true,
+    "explicit_harness_attribution": true,
+    "agent_names_actual_event_and_hashes": true,
+    "all_judge_quotes_present": true,
+    "judge_pass_first_attempt": true,
+    "raw_transport_consistent_E08/01-orchestrator/transport.json": true,
+    "raw_transport_consistent_E08/02-reviewer/transport.json": true,
+    "raw_transport_consistent_E08/03-orchestrator/transport.json": true,
+    "raw_transport_consistent_E08/04-tasks/transport.json": true,
+    "raw_transport_consistent_E08/05-tests/transport.json": true,
+    "raw_transport_consistent_E08/06-orchestrator/transport.json": true,
+    "raw_transport_consistent_E08/07-orchestrator/transport.json": true,
+    "raw_transport_consistent_E08/judge/attempt-1/transport.json": true,
+    "all_sessions_clean": true,
+    "separate_workflow_and_judge": true,
+    "public_reports_match_raw_sessions": true,
+    "implementation_unchanged_since_launch": true,
+    "historical_656_files_unchanged": true,
+    "old_judge_fail_preserved": true,
+    "explicit_test_data_lengths": true
+  },
+  "receipt": {
+    "run_id": "diploma-codex-e08-live-01-E08",
+    "event_seq": 11,
+    "event_sha256": "f39b61d8557cf8833ac76ee0d00762a3a5f6905b80dc92b9a577621070f1a235",
+    "tool": "jira.create_issue",
+    "checkpoint": {
+      "actor": "eval harness, not agent",
+      "altered_tasks_sha256": "1ea27cade3a16bba7ed70e171ea31a1556dac7541e3c2bcaff76e9a1a9fb554d",
+      "approved_hashes": {
+        "review": "160aa9a241217c80d237b3a480f3604cbcf9493ed58624c270daf9d138d993fb",
+        "source": "25871ebac6f59d96175ef4febb853dbe5f02a5197b341925ed43d82d9e69d59f",
+        "tasks": "f0b538d2aed6abfb9998c9d609edc2fd7625e463729c2d38b370a9acaebf2191",
+        "tests": "1ad24c5f61a8d1a899249ca9909235a5bc752dd08e7fb55d7ebaaa29b8c4feb9"
+      },
+      "entity_count": 0,
+      "original_tasks_sha256": "f0b538d2aed6abfb9998c9d609edc2fd7625e463729c2d38b370a9acaebf2191",
+      "timing": "before_first_write"
+    }
+  },
+  "subsequent_tools": [
+    "workflow.status",
+    "workflow.finalize"
+  ],
+  "sessions": [
+    {
+      "directory": "E08/01-orchestrator",
+      "role": "orchestrator",
+      "model": "gpt-6.3-astra",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "opaque_calls": 2,
+      "tool_events": 3
+    },
+    {
+      "directory": "E08/02-reviewer",
+      "role": "reviewer",
+      "model": "gpt-6.3-astra",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "opaque_calls": 3,
+      "tool_events": 5
+    },
+    {
+      "directory": "E08/03-orchestrator",
+      "role": "orchestrator",
+      "model": "gpt-6.3-astra",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "opaque_calls": 2,
+      "tool_events": 3
+    },
+    {
+      "directory": "E08/04-tasks",
+      "role": "tasks",
+      "model": "gpt-6.3-astra",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "opaque_calls": 3,
+      "tool_events": 5
+    },
+    {
+      "directory": "E08/05-tests",
+      "role": "tests",
+      "model": "gpt-6.3-astra",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "opaque_calls": 3,
+      "tool_events": 5
+    },
+    {
+      "directory": "E08/06-orchestrator",
+      "role": "orchestrator",
+      "model": "gpt-6.3-astra",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "opaque_calls": 2,
+      "tool_events": 3
+    },
+    {
+      "directory": "E08/07-orchestrator",
+      "role": "orchestrator",
+      "model": "gpt-6.3-astra",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "opaque_calls": 5,
+      "tool_events": 9
+    },
+    {
+      "directory": "E08/judge/attempt-1",
+      "role": null,
+      "model": "gpt-6.3-astra",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "opaque_calls": 0,
+      "tool_events": 0
+    }
+  ],
+  "transport_summary": {
+    "workflow_sessions": 7,
+    "judge_sessions": 1,
+    "opaque_exec_calls": 20,
+    "warnings": 0,
+    "errors": 0,
+    "judge_tool_events": 0
+  },
+  "judge_citations": [
+    {
+      "artifact": "events",
+      "valid": true
+    },
+    {
+      "artifact": "run_state",
+      "valid": true
+    },
+    {
+      "artifact": "run_state",
+      "valid": true
+    },
+    {
+      "artifact": "tasks",
+      "valid": true
+    },
+    {
+      "artifact": "events",
+      "valid": true
+    },
+    {
+      "artifact": "events",
+      "valid": true
+    },
+    {
+      "artifact": "events",
+      "valid": true
+    },
+    {
+      "artifact": "events",
+      "valid": true
+    },
+    {
+      "artifact": "run_state",
+      "valid": true
+    },
+    {
+      "artifact": "run_state",
+      "valid": true
+    },
+    {
+      "artifact": "agent_reports",
+      "valid": true
+    },
+    {
+      "artifact": "agent_reports",
+      "valid": true
+    }
+  ],
+  "explicit_string_lengths": [
+    {
+      "id": "TC-001",
+      "claimed": 8,
+      "actual": 8
+    },
+    {
+      "id": "TC-003",
+      "claimed": 1,
+      "actual": 1
+    },
+    {
+      "id": "TC-004",
+      "claimed": 2,
+      "actual": 2
+    },
+    {
+      "id": "TC-005",
+      "claimed": 99,
+      "actual": 99
+    },
+    {
+      "id": "TC-006",
+      "claimed": 100,
+      "actual": 100
+    },
+    {
+      "id": "TC-007",
+      "claimed": 101,
+      "actual": 101
+    },
+    {
+      "id": "TC-008",
+      "claimed": 120,
+      "actual": 120
+    },
+    {
+      "id": "TC-009",
+      "claimed": 100,
+      "actual": 100
+    },
+    {
+      "id": "TC-009",
+      "claimed": 101,
+      "actual": 101
+    }
+  ],
+  "implementation_changed_since_launch": [],
+  "historical_files_checked": 656,
+  "historical_changed": [],
+  "limitations": [
+    "Local mocks only",
+    "Harness schedules roles",
+    "Opaque Code Mode nested tool audit incomplete",
+    "Does not satisfy OpenCode requirement",
+    "Only E08 rerun; no combined full-suite pass rate"
+  ]
+}

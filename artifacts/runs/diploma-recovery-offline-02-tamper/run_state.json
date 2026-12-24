@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "run_id": "diploma-recovery-offline-02-tamper",
+  "gates": {
+    "schema_version": "1.0",
+    "producer": "quality-gate",
+    "stage": "design",
+    "status": "PASS",
+    "review_gate": "PASS",
+    "design_gate": "PASS",
+    "eligible_for_mock_write": true,
+    "hashes": {
+      "source": "07161897f8736682a8b9ad61271b1eebb164ee72932eacf2fc4658019f19e6d5",
+      "review": "49345a7eda6be88678b01d49c4402dd83b848c4777074f5935cb4bd690872ca8",
+      "tasks": "b21105bb0a5c2aa067c1dcbd207e82d821a552f08e887a33ba06dbb590cb711d",
+      "tests": "05661ed11568b0b3b6967ac4bdb3c1b43d738f716805c30a496069515dc8449a"
+    },
+    "errors": []
+  },
+  "integrity_errors": [
+    "tasks"
+  ],
+  "final_status": "FAILED",
+  "entities": [],
+  "recovery": null,
+  "tasks": [
+    {
+      "acceptance_criteria": [
+        "Заметка длиной 1–100 символов сохраняется.",
+        "Пустая заметка отклоняется с сообщением «Введите текст»."
+      ],
+      "dependencies": [],
+      "description": "Добавить сохранение заметки и проверку пустого текста.",
+      "id": "TASK-save",
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A",
+        "REQ-B"
+      ],
+      "summary": "Сохранение заметки"
+    }
+  ],
+  "tests": [
+    {
+      "data": [
+        "Текст: пустая строка."
+      ],
+      "id": "TC-empty",
+      "preconditions": [
+        "Открыта форма заметки."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Заметка не сохранена; отображается «Введите текст»."
+        }
+      ],
+      "title": "Пустая заметка",
+      "type": "NEG"
+    },
+    {
+      "data": [
+        "Текст: «А» (1 символ)."
+      ],
+      "id": "TC-min",
+      "preconditions": [
+        "Открыта форма заметки."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Ввести текст и нажать «Сохранить».",
+          "expected": "Сохранена заметка с текстом «А»."
+        }
+      ],
+      "title": "Минимальная длина",
+      "type": "BND"
+    }
+  ]
+}

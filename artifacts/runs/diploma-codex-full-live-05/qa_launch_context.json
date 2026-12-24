@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-24T19:27:46.229873+00:00",
+  "unit_snapshot": "artifacts/runs/diploma-review-fixes-unit-02/revision-02.json",
+  "launch_files": 62,
+  "differences_from_passing_unit_snapshot": [],
+  "prior_artifacts_captured": 1981,
+  "protected_hw8_files_captured": 10,
+  "capture_timing": "After launcher started E01; prior runs excluded from active workflow"
+}

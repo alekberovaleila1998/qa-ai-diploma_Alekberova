@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "run_id": "diploma-recovery-offline-01-parent",
+  "source_id": "mock-page-notes",
+  "source_version": "draft-3",
+  "source_sha256": "6d7a663b6bf3a48874e37a519756ce9d6fcccb43ed7e1a1ebf041bd0babbe637",
+  "producer": "test-designer",
+  "exclusions": [],
+  "items": [
+    {
+      "data": [
+        "Текст: пустая строка."
+      ],
+      "id": "TC-empty",
+      "preconditions": [
+        "Открыта форма заметки."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Заметка не сохранена; отображается «Введите текст»."
+        }
+      ],
+      "title": "Пустая заметка",
+      "type": "NEG"
+    },
+    {
+      "data": [
+        "Текст: «А» (1 символ)."
+      ],
+      "id": "TC-min",
+      "preconditions": [
+        "Открыта форма заметки."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Ввести текст и нажать «Сохранить».",
+          "expected": "Сохранена заметка с текстом «А»."
+        }
+      ],
+      "title": "Минимальная длина",
+      "type": "BND"
+    }
+  ],
+  "review_sha256": "2ed4260da6c2734138b83d8a40131ab65ec819ea103f2fc258646fffa8c783f3"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "E07C",
+  "status": "ERROR",
+  "workflow_run": "artifacts/runs/diploma-codex-full-live-04-E07C",
+  "reason": "MockError: cannot read complete gate inputs: [Errno 2] No such file or directory: '/Users/leila/Documents/ChatGPT/Обучение AI/lesson-07-agent/artifacts/runs/diploma-codex-full-live-04-E07B/source.json'"
+}

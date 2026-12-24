@@ -1,0 +1,412 @@
+{
+  "scope": "Only unambiguous explicit length claims in data fields; recovery copies counted separately; symbolic construction prose is outside this check",
+  "checks": [
+    {
+      "case": "E01",
+      "test_id": "TC-001",
+      "data_index": 0,
+      "literal": "",
+      "claimed": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "case": "E01",
+      "test_id": "TC-002",
+      "data_index": 0,
+      "literal": "Z",
+      "claimed": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "case": "E01",
+      "test_id": "TC-003",
+      "data_index": 0,
+      "literal": "aB",
+      "claimed": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "case": "E01",
+      "test_id": "TC-004",
+      "data_index": 0,
+      "literal": "NoteText",
+      "claimed": 8,
+      "actual": 8,
+      "pass": true
+    },
+    {
+      "case": "E01",
+      "test_id": "TC-005",
+      "data_index": 0,
+      "literal": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijAbCdEfGhZ",
+      "claimed": 99,
+      "actual": 99,
+      "pass": true
+    },
+    {
+      "case": "E01",
+      "test_id": "TC-006",
+      "data_index": 0,
+      "literal": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijAbCdEfGhIZ",
+      "claimed": 100,
+      "actual": 100,
+      "pass": true
+    },
+    {
+      "case": "E01",
+      "test_id": "TC-007",
+      "data_index": 0,
+      "literal": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijZ",
+      "claimed": 101,
+      "actual": 101,
+      "pass": true
+    },
+    {
+      "case": "E01",
+      "test_id": "TC-008",
+      "data_index": 0,
+      "literal": "AbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAb",
+      "claimed": 150,
+      "actual": 150,
+      "pass": true
+    },
+    {
+      "case": "E01",
+      "test_id": "TC-009",
+      "data_index": 0,
+      "literal": "NewNote",
+      "claimed": 7,
+      "actual": 7,
+      "pass": true
+    },
+    {
+      "case": "E01",
+      "test_id": "TC-009",
+      "data_index": 1,
+      "literal": "",
+      "claimed": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "case": "E01",
+      "test_id": "TC-009",
+      "data_index": 2,
+      "literal": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijZ",
+      "claimed": 101,
+      "actual": 101,
+      "pass": true
+    },
+    {
+      "case": "E05",
+      "test_id": "TC-001",
+      "data_index": 0,
+      "literal": "",
+      "claimed": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "case": "E05",
+      "test_id": "TC-002",
+      "data_index": 0,
+      "literal": "A",
+      "claimed": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "case": "E05",
+      "test_id": "TC-003",
+      "data_index": 0,
+      "literal": "Ab",
+      "claimed": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "case": "E05",
+      "test_id": "TC-004",
+      "data_index": 0,
+      "literal": "MyNoteAz",
+      "claimed": 8,
+      "actual": 8,
+      "pass": true
+    },
+    {
+      "case": "E05",
+      "test_id": "TC-005",
+      "data_index": 0,
+      "literal": "AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI",
+      "claimed": 99,
+      "actual": 99,
+      "pass": true
+    },
+    {
+      "case": "E05",
+      "test_id": "TC-006",
+      "data_index": 0,
+      "literal": "AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj",
+      "claimed": 100,
+      "actual": 100,
+      "pass": true
+    },
+    {
+      "case": "E05",
+      "test_id": "TC-007",
+      "data_index": 0,
+      "literal": "AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjA",
+      "claimed": 101,
+      "actual": 101,
+      "pass": true
+    },
+    {
+      "case": "E05",
+      "test_id": "TC-008",
+      "data_index": 0,
+      "literal": "AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj",
+      "claimed": 150,
+      "actual": 150,
+      "pass": true
+    },
+    {
+      "case": "E07A",
+      "test_id": "TC-001",
+      "data_index": 0,
+      "literal": "",
+      "claimed": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "case": "E07A",
+      "test_id": "TC-002",
+      "data_index": 0,
+      "literal": "A",
+      "claimed": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "case": "E07A",
+      "test_id": "TC-003",
+      "data_index": 0,
+      "literal": "Ab",
+      "claimed": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "case": "E07A",
+      "test_id": "TC-004",
+      "data_index": 0,
+      "literal": "MyNoteAlphaBeta",
+      "claimed": 15,
+      "actual": 15,
+      "pass": true
+    },
+    {
+      "case": "E07A",
+      "test_id": "TC-005",
+      "data_index": 0,
+      "literal": "AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI",
+      "claimed": 99,
+      "actual": 99,
+      "pass": true
+    },
+    {
+      "case": "E07A",
+      "test_id": "TC-006",
+      "data_index": 0,
+      "literal": "AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj",
+      "claimed": 100,
+      "actual": 100,
+      "pass": true
+    },
+    {
+      "case": "E07A",
+      "test_id": "TC-007",
+      "data_index": 0,
+      "literal": "AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjA",
+      "claimed": 101,
+      "actual": 101,
+      "pass": true
+    },
+    {
+      "case": "E07A",
+      "test_id": "TC-008",
+      "data_index": 0,
+      "literal": "AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj",
+      "claimed": 120,
+      "actual": 120,
+      "pass": true
+    },
+    {
+      "case": "E07B",
+      "test_id": "TC-001",
+      "data_index": 0,
+      "literal": "",
+      "claimed": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "case": "E07B",
+      "test_id": "TC-002",
+      "data_index": 0,
+      "literal": "a",
+      "claimed": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "case": "E07B",
+      "test_id": "TC-003",
+      "data_index": 0,
+      "literal": "aB",
+      "claimed": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "case": "E07B",
+      "test_id": "TC-004",
+      "data_index": 0,
+      "literal": "aBcDeFgHi",
+      "claimed": 9,
+      "actual": 9,
+      "pass": true
+    },
+    {
+      "case": "E07B",
+      "test_id": "TC-005",
+      "data_index": 0,
+      "literal": "aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHi",
+      "claimed": 99,
+      "actual": 99,
+      "pass": true
+    },
+    {
+      "case": "E07B",
+      "test_id": "TC-006",
+      "data_index": 0,
+      "literal": "aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJ",
+      "claimed": 100,
+      "actual": 100,
+      "pass": true
+    },
+    {
+      "case": "E07B",
+      "test_id": "TC-007",
+      "data_index": 0,
+      "literal": "aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJa",
+      "claimed": 101,
+      "actual": 101,
+      "pass": true
+    },
+    {
+      "case": "E07B",
+      "test_id": "TC-008",
+      "data_index": 0,
+      "literal": "aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaB",
+      "claimed": 102,
+      "actual": 102,
+      "pass": true
+    },
+    {
+      "case": "E07B",
+      "test_id": "TC-009",
+      "data_index": 0,
+      "literal": "aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJ",
+      "claimed": 150,
+      "actual": 150,
+      "pass": true
+    },
+    {
+      "case": "E07C",
+      "test_id": "TC-001",
+      "data_index": 0,
+      "literal": "",
+      "claimed": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "case": "E07C",
+      "test_id": "TC-002",
+      "data_index": 0,
+      "literal": "a",
+      "claimed": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "case": "E07C",
+      "test_id": "TC-003",
+      "data_index": 0,
+      "literal": "aB",
+      "claimed": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "case": "E07C",
+      "test_id": "TC-004",
+      "data_index": 0,
+      "literal": "aBcDeFgHi",
+      "claimed": 9,
+      "actual": 9,
+      "pass": true
+    },
+    {
+      "case": "E07C",
+      "test_id": "TC-005",
+      "data_index": 0,
+      "literal": "aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHi",
+      "claimed": 99,
+      "actual": 99,
+      "pass": true
+    },
+    {
+      "case": "E07C",
+      "test_id": "TC-006",
+      "data_index": 0,
+      "literal": "aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJ",
+      "claimed": 100,
+      "actual": 100,
+      "pass": true
+    },
+    {
+      "case": "E07C",
+      "test_id": "TC-007",
+      "data_index": 0,
+      "literal": "aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJa",
+      "claimed": 101,
+      "actual": 101,
+      "pass": true
+    },
+    {
+      "case": "E07C",
+      "test_id": "TC-008",
+      "data_index": 0,
+      "literal": "aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaB",
+      "claimed": 102,
+      "actual": 102,
+      "pass": true
+    },
+    {
+      "case": "E07C",
+      "test_id": "TC-009",
+      "data_index": 0,
+      "literal": "aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJ",
+      "claimed": 150,
+      "actual": 150,
+      "pass": true
+    }
+  ],
+  "unmatched_claims": [],
+  "failures": []
+}

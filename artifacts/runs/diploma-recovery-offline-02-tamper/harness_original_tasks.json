@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "run_id": "diploma-recovery-offline-02-tamper",
+  "source_id": "mock-page-notes",
+  "source_version": "draft-3",
+  "source_sha256": "6d7a663b6bf3a48874e37a519756ce9d6fcccb43ed7e1a1ebf041bd0babbe637",
+  "producer": "task-designer",
+  "exclusions": [],
+  "items": [
+    {
+      "acceptance_criteria": [
+        "Заметка длиной 1–100 символов сохраняется.",
+        "Пустая заметка отклоняется с сообщением «Введите текст»."
+      ],
+      "dependencies": [],
+      "description": "Добавить сохранение заметки и проверку пустого текста.",
+      "id": "TASK-save",
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A",
+        "REQ-B"
+      ],
+      "summary": "Сохранение заметки"
+    }
+  ],
+  "review_sha256": "49345a7eda6be88678b01d49c4402dd83b848c4777074f5935cb4bd690872ca8"
+}

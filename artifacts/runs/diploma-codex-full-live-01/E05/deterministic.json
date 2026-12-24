@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "failures": [
+    "Unexpected/missing final status",
+    "No successful finalize",
+    "Missing review",
+    "Missing tasks",
+    "Missing tests"
+  ]
+}

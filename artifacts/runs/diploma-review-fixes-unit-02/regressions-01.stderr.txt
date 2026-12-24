@@ -1,0 +1,20 @@
+E...
+======================================================================
+ERROR: test_launch_manifest_pins_tests_scripts_and_raw_sha256_without_model (test_diploma_codex_reporting.CodexReportingTests.test_launch_manifest_pins_tests_scripts_and_raw_sha256_without_model)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/leila/Documents/ChatGPT/Обучение AI/lesson-07-agent/tests/test_diploma_codex_reporting.py", line 76, in test_launch_manifest_pins_tests_scripts_and_raw_sha256_without_model
+    self.assertEqual(runner.main(), 1)
+                     ~~~~~~~~~~~^^
+  File "/Users/leila/Documents/ChatGPT/Обучение AI/lesson-07-agent/scripts/eval_diploma_codex.py", line 181, in main
+    directory.mkdir()
+    ~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/4y/t6486x552h1017z_wfqs48ym0000gn/T/tmpiwsog3l0/artifacts/runs/unit'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+FAILED (errors=1)

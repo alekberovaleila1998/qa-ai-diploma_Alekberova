@@ -1,0 +1,11 @@
+{
+  "engine": "codex",
+  "model": "gpt-6.3-astra",
+  "prompt_version": "diploma-codex-judge-v3",
+  "max_attempts": 2,
+  "additional_criteria": [
+    "final_report_context"
+  ],
+  "input_method": "stdin",
+  "sampling": "provider defaults"
+}

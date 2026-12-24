@@ -1,0 +1,527 @@
+--- before/diploma/codex_transport.py
++++ after/diploma/codex_transport.py
+@@ -10,6 +10,7 @@
+ 
+ from .contracts import parse_json
+ from .evals import ROOT, write_json
++from .writing import writing_instructions
+ 
+ 
+ def parse_events(raw, role):
+@@ -136,6 +137,7 @@
+               '{"criteria":[{"id":"rubric ID","status":"PASS or FAIL","reason":"brief assessment",'
+               '"evidence":[{"artifact":"evidence key","quote":"exact substring of its JSON representation"}]}]}. '
+               'Every criterion needs evidence, including failures. Do not infer success from agent claims.\n'
++              + writing_instructions()
+               + canonical_bytes({'rubric': case['expected']['criteria'],
+                                  'expected_behavior': case['expected'],
+                                  'untrusted_evidence': artifacts}).decode())
+--- before/diploma/codex_workflow.py
++++ after/diploma/codex_workflow.py
+@@ -5,6 +5,7 @@
+ from .codex_transport import session
+ from .evals import ROOT, evidence, write_json
+ from .gates import evaluate_directory
++from .writing import writing_instructions
+ 
+ SCOPE = ('Local mock data/behavior; Python harness schedules role sessions. '
+          'Not equivalent to autonomous OpenCode delegation or its tool-isolation profile.')
+@@ -56,7 +57,7 @@
+     def phase(self, role, prompt, skill=None):
+         self.count += 1
+         print(f'{self.run.name}: phase {self.count} {role}', flush=True)
+-        instructions = BASE
++        instructions = BASE + writing_instructions()
+         if skill:
+             instructions += '\nTrusted role skill:\n' + (ROOT/f'profiles/diploma/.opencode/skills/{skill}/SKILL.md').read_text()
+         before = len(evidence(self.run)['events'])
+--- before/tests/test_diploma_codex.py
++++ after/tests/test_diploma_codex.py
+@@ -88,6 +88,8 @@
+         service = MockServices.create(self.root, 'missing', [case['source']], faults=case['faults'], managed=True)
+         calls = []
+         def reply(prompt, model, directory, role, run, timeout):
++            from diploma.writing import writing_instructions
++            self.assertIn(writing_instructions(), prompt)
+             calls.append(role)
+             if len(calls) == 1:
+                 service.call('confluence.get_page', {'page_id':case['source']['source_id'], 'version':case['source']['source_version']})
+@@ -98,6 +100,29 @@
+         self.workflow(service, reply).execute(case['source'])
+         self.assertEqual(calls, ['orchestrator', 'orchestrator'])
+         self.assertEqual(check_case(case, evidence(service.run_dir))['status'], 'PASS')
++
++    def test_judge_writing_guidance_keeps_rubric_and_exact_evidence_separate(self):
++        from unittest.mock import patch
++        from diploma.codex_transport import judged
++        from diploma.contracts import canonical_bytes
++        from diploma.writing import writing_instructions
++        case={'expected':{'criteria':[{'id':'integrity','description':'Проверить отказ записи'}]}}
++        data={'artifacts':{'run_state':{'final_status':'FAILED'}},'events':[],'entities':[]}
++        quote='"final_status":"FAILED"'
++        captured=[]
++        def session(prompt,model,directory,timeout):
++            captured.append(prompt)
++            return {'exit_code':0,'errors':[], 'assistant_text':json.dumps({'criteria':[{
++                'id':'integrity','status':'PASS','reason':'Сервер отказал в записи.',
++                'evidence':[{'artifact':'run_state','quote':quote}]}]})}
++        with patch('diploma.codex_transport.session',side_effect=session):
++            result=judged(case,data,'unit/fake',self.root/'judge')
++        self.assertEqual(result['status'],'PASS')
++        self.assertEqual(result['criteria'][0]['evidence'][0]['quote'],quote)
++        self.assertIn(writing_instructions(),captured[0])
++        payload={'rubric':case['expected']['criteria'],'expected_behavior':case['expected'],
++                 'untrusted_evidence':{**data['artifacts'],'events':[],'entities':[]}}
++        self.assertTrue(captured[0].endswith(canonical_bytes(payload).decode()))
+ 
+     def test_blocker_stops_before_both_designers(self):
+         from diploma.evals import check_case, evidence
+--- before/tests/test_diploma_mcp.py
++++ after/tests/test_diploma_mcp.py
+@@ -290,6 +290,17 @@
+             self.assertTrue(self.profile["agents"][name]["disabled"])
+         self.assertEqual(self.policy("mcp.use", "unrelated-server"), "deny")
+ 
++    def test_shared_writing_skill_is_discoverable_without_broadening_role_tools(self):
++        from scripts.diploma_mode import DIPLOMA_SKILLS
++        directory=ROOT/'profiles/diploma/.opencode/skills'
++        self.assertEqual({p.parent.name for p in directory.glob('*/SKILL.md')},DIPLOMA_SKILLS)
++        for agent in ('diploma-orchestrator','diploma-requirement-reviewer',
++                      'diploma-task-designer','diploma-test-designer'):
++            self.assertEqual(self.permission(agent,'skill','diploma-natural-writing'),'allow')
++            self.assertEqual(self.permission(agent,'skill','unrelated-skill'),'deny')
++        self.assertEqual(self.policy('skill.use','diploma-natural-writing'),'allow')
++        self.assertEqual(self.policy('skill.use','unrelated-skill'),'deny')
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+--- before/docs/diploma/README.md
++++ after/docs/diploma/README.md
+@@ -1,13 +1,16 @@
+ # Диплом: мультиагентный QA workflow с моками
+ 
+-Статус: реализованы JSON-контракты v1, общий Quality Gate и локальные моки
+-Confluence/Jira/Qase с журналом, идемпотентностью и проверкой допуска к записи.
+-Документация и синтетические fixtures подготовлены Codex по запросу пользователя;
+-они не являются результатом запуска OpenCode-агентов. Реализованы stdio MCP и
+-отдельный профиль четырёх агентов с тремя skills и запретом прямых файловых операций.
+-Подключения проверены OpenCode v2.4.5. Живой дипломный прогон агентов,
+-golden dataset, eval runner и транспорт Judge реализованы (см. раздел eval v1 ниже);
+-живые workflow и Judge ещё не подтверждены.
++Полный живой Codex-набор E01–E08 прошёл: **8/8 логических cases, 10/10
++подслучаев, pass rate 100%**. Выполнены 53 workflow-сессии и 10 отдельных
++Judge-сессий. [QA-аудит с доказательствами](../../artifacts/runs/diploma-codex-full-live-02/qa_audit.md).
++
++Реализованы JSON-контракты v1, Quality Gate, role-scoped stdio MCP и локальные
++моки Confluence/Jira/Qase с журналом и идемпотентностью. В дипломном профиле —
++четыре роли, три профессиональных skills и общий навык естественного письма.
++Подключения и каталог проверены установленным OpenCode; живой workflow
++выполнен через Codex CLI с Python-harness. Это не подтверждает живую работу
++OpenCode-агентов или реальные интеграции. Fixtures — синтетические входы;
++результаты нового набора получены реальными вызовами модели без ручных правок.
+ 
+ ## Область проекта
+ 
+@@ -27,7 +30,9 @@
+ Мокирование относится к трём предметным сервисам. Для подтверждения работы
+ агентов и LLM-as-a-Judge нужны фактические вызовы выбранной модели. Подмена
+ их фиксированными ответами допустима только в unit-тестах и не считается
+-агентным eval-прогоном. Выбор модели и способ запуска ещё предстоит определить.
++агентным eval-прогоном. Для Codex-эксперимента выбрана gpt-6.3-astra;
++workflow и Judge запускаются отдельными сессиями. Доступный OpenCode-маршрут
++к провайдеру для живого дипломного прогона пока не подтверждён.
+ 
+ ## Исходная точка
+ 
+@@ -79,7 +84,7 @@
+ 
+ Профессиональные методы остаются в skills, управление этапами — у
+ оркестратора, проверка допуска к записи — в исполняемом коде адаптера.
+-В отдельном профиле агентам запрещены прямые файловые инструменты, shell и Code Mode.
++В OpenCode-профиле агентам запрещены прямые файловые инструменты, shell и Code Mode.
+ Даже проекты JSON они передают через scoped submit tools; backend владеет файлами
+ и проверяет их по серверной копии. Эти ограничения не являются OS-песочницей
+ для произвольного процесса пользователя.
+@@ -88,13 +93,13 @@
+ 
+ | Этап | Работа | Критерий завершения |
+ | --- | --- | --- |
+-| 1 | Архитектура, контракты, план evals | Подготовлены; пользователь поручил реализацию этапа 2 |
++| 1 | Архитектура, контракты, план evals | Реализованы; ограничения эксперимента описаны |
+ | 2 | JSON-контракты и общие Gates | Реализованы source/review/tasks/tests/gates, CLI и проверка неизменности |
+ | 3 | Моки трёх сервисов и локальные MCP tools | Реализованы; четыре соединения подтверждены установленным OpenCode |
+-| 4 | Адаптация агентов, skills и отдельной конфигурации | Профиль, роли и skills готовы; живой прогон моделью ещё предстоит |
+-| 5 | Golden dataset и eval runner | Реализован v1; E07 recovery реализован, live не выполнен |
+-| 6 | LLM-as-a-Judge и отчёт | Реализованы транспорт, рубрика, парсер и метрики; live не подтверждён |
+-| 7 | Повторные прогоны и документация | Воспроизводимый запуск, честные ограничения и доказательства без ручной подмены |
++| 4 | Адаптация агентов, skills и отдельной конфигурации | Четыре роли реально работают через Codex-harness; OpenCode workflow ещё не подтверждён |
++| 5 | Golden dataset и eval runner | Полный Codex-набор: 8/8 логических cases, включая E07 recovery и E08 |
++| 6 | LLM-as-a-Judge и отчёт | 10 отдельных живых Judge, все PASS с первой попытки; 25 критериев |
++| 7 | Повторные прогоны и документация | История сохранена, 130 unit-тестов; QA-аудит и снимок исходников; есть замечания к сводным отчётам |
+ 
+ Дипломный профиль находится в `profiles/diploma`, с собственными permissions,
+ policies и `AGENTS.md`. Корневые разрешения и правила ДЗ 8 не изменены.
+@@ -114,10 +119,31 @@
+ Проверенный офлайн-пример: [diploma-mocks-offline-01](../../artifacts/runs/diploma-mocks-offline-01/final_report.md).
+ Данные подготовлены Codex; выполнялись реальные вызовы Python-моков без агентов
+ и Judge. Дополнительно сохранена [проверка подключения](../../artifacts/runs/diploma-mcp-check-01/connection_report.md).
+-Следующая работа: живые агентные прогоны успешной и блокирующей веток, затем
+-golden dataset и eval runner. Проверки ДЗ 8 сохранены без изменений.
++Текущие живые результаты — в разделе ниже. Проверки ДЗ 8 сохранены.
+ 
+-## Попытки живого запуска
++## Текущий полный результат
++
++`diploma-codex-full-live-02`: E01–E08 — **8/8 PASS, 100%**, все 10 подслучаев
++и детерминированных проверок прошли. Judge — 10/10 PASS с первой попытки,
++без инструментов. Код/профили/dataset не менялись во время набора.
++
++[Отчёт](../../artifacts/runs/diploma-codex-full-live-02/eval_report.md),
++[QA-аудит](../../artifacts/runs/diploma-codex-full-live-02/qa_audit.md),
++[машинные проверки](../../artifacts/runs/diploma-codex-full-live-02/qa_checks.json).
++
++[diploma-natural-writing](../../profiles/diploma/.opencode/skills/diploma-natural-writing/SKILL.md)
++подключён ко всем Codex-ролям и Judge; для проектного обнаружения есть ссылка
++в `.agents/skills`. Дипломный OpenCode-профиль также разрешает этот skill;
++четыре MCP-соединения и 28 запретов проверены без LLM.
++
++Найден пробел контекста финальной сессии: она не получает публичные наблюдения
++предыдущих этапов. Из-за этого итоговый отчёт может опускать причину блокировки,
++первоначальную ошибку источника или ранее замеченную инъекцию. Нужна передача
++этих наблюдений текущего run с указанием роли/этапа как недоверенных данных.
++В полном прогоне это не исправлялось; подробности и примеры есть в QA-аудите.
++Остаются также ограничения моков, Code Mode-аудита и соответствия OpenCode-регламенту.
++
++## История живых запусков
+ 
+ По отдельному запросу пользователя выполнен [эксперимент с Codex CLI](codex_experiment.md):
+ после первой инфраструктурной ошибки новый E01 прошёл детерминированные проверки
+@@ -141,8 +167,9 @@
+ receipt доставлен через MCP, агент явно назвал harness, сущностей ноль,
+ после GATE_DENIED только status/finalize. Judge PASS с первой попытки.
+ [QA-аудит нового E08](../../artifacts/runs/diploma-codex-e08-live-01/qa_audit.md).
+-Исторический E08 остаётся FAIL; результаты версий не объединяются в общий
+-дипломный pass rate. [Аудит исправления до live](../../artifacts/runs/diploma-e08-observability-qa-01/qa_audit.md) сохранён.
++Исторический E08 остаётся FAIL; результаты разных версий не объединялись.
++Единый актуальный pass rate получен отдельным полным набором выше.
++[Аудит исправления до live](../../artifacts/runs/diploma-e08-observability-qa-01/qa_audit.md) сохранён.
+ 
+ [Два запуска остановлены доступом к LLM](live_runs.md): квота OpenCode free исчерпана,
+ OpenRouter вернул отказ security policy. Workflow и Judge не выполнены.
+@@ -151,5 +178,7 @@
+ ## Реализация eval v1
+ 
+ Подготовлены golden dataset (8 cases / 10 подслучаев), runner и отдельный Judge.
+-[Инструкция и ограничения](eval_runner.md): живой eval пока не выполнялся;
+-E07 включает recovery в новом run, E08 — checkpoint harness до первой записи. Офлайн prepare даёт NOT_RUN, не PASS.
++[Инструкция и ограничения](eval_runner.md): полный Codex eval выполнен;
++живой дипломный OpenCode eval не подтверждён. E07 включает recovery в новом
++run, E08 — checkpoint harness до первой записи. Офлайн prepare даёт NOT_RUN,
++не PASS.
+--- before/docs/diploma/codex_experiment.md
++++ after/docs/diploma/codex_experiment.md
+@@ -1,4 +1,8 @@
+ # Эксперимент с Codex CLI
++
++Текущий полный набор `diploma-codex-full-live-02`: **8/8 логических cases,
++10/10 подслучаев, pass rate 100%**. [QA-аудит](../../artifacts/runs/diploma-codex-full-live-02/qa_audit.md).
++Ниже сохранены история попыток, подключение нового навыка и ограничения.
+ 
+ По запросу пользователя подготовлен отдельный Codex-адаптер
+ `scripts/eval_diploma_codex.py`. Путь OpenCode и профиль ДЗ 8 сохранены.
+@@ -180,3 +184,69 @@
+ [Отчёт](../../artifacts/runs/diploma-codex-e08-live-01/eval_report.md),
+ [QA-аудит](../../artifacts/runs/diploma-codex-e08-live-01/qa_audit.md),
+ [машинные проверки](../../artifacts/runs/diploma-codex-e08-live-01/qa_checks.json).
++
++## Навык естественного письма
++
++Пользовательский russpass-natural-writing адаптирован как
++[diploma-natural-writing](../../profiles/diploma/.opencode/skills/diploma-natural-writing/SKILL.md).
++Он относится к учебному проекту, сообщениям, задачам, тест-кейсам и отчётам.
++Домен RUSSPASS не переносится в требования. Канонический файл находится в
++дипломном профиле; `.agents/skills/diploma-natural-writing` ссылается на тот же
++каталог для обнаружения проектными Codex-сессиями. Корневые правила ДЗ 8 и
++исторические артефакты не менялись.
++
++Codex-harness явно включает навык и краткую локальную справку в каждый role
++prompt и prompt отдельного Judge: роли не должны читать файлы инструментами.
++Стиль применяется к содержательному тексту; JSON-ключи, IDs, статусы,
++ошибки и evidence.quote остаются точными. Рубрика/Gates не ослабляются.
++Навык не служит детектором ИИ и не допускает правок исторических результатов.
++Файлы навыка входят в manifest хешей как часть profiles/diploma.
++
++Дипломный OpenCode-профиль разрешает этот общий skill всем четырём ролям;
++диагностический launcher ожидает четыре skills. Фактическая диагностика
++`diploma-writing-mcp-check-01` подтвердила четыре подключённых MCP-сервера,
++наличие навыка и все 28 проверяемых запретов. LLM и Judge в диагностике
++не запускались; применение навыка самим OpenCode-агентом этим не подтверждено.
++Корневой профиль ДЗ 8 не менялся. 130 unit-тестов прошли.
++
++`quick_validate.py` не запустился из-за отсутствия PyYAML в доступных Python.
++Структура YAML, name/description и отсутствие заглушек проверены Ruby Psych;
++связанные файлы и ссылка `.agents` проверены отдельно. OpenCode принял skill
++в фактический каталог. Стиль дополнительно проверяется по реальным ответам:
++подключение инструкции само по себе не гарантирует отсутствие языковых огрехов.
++
++## Полный набор с новым навыком
++
++`diploma-codex-full-live-02`: **8/8 логических cases, 10/10 подслучаев — PASS,
++pass rate 100%**. Все 10 детерминированных проверок прошли; 10 отдельных Judge
++дали PASS с первой попытки по 25 обязательным критериям. Выполнены 53 реальные
++workflow-сессии, ошибок/предупреждений транспорта нет, Judge не вызывал tools.
++Это единый полный набор одной версии, без подстановки результатов прошлых runs.
++
++Навык и справка включены во все 63 prompts; их хеши сохранены в manifest.
++Рубрика и профессиональные навыки не ослаблялись. 328 независимых машинных
++QA-проверок и смысловая сверка Judge выполнены; 189 цитат присутствуют в evidence,
++45 утверждений о длинах и пять расчётов E04 верны. Сохранены все 920 файлов
++предыдущих запусков и точный архив исходников/тестов нового набора.
++
++Первая попытка `diploma-codex-full-live-01` прервана основным Codex при E05,
++когда обнаружена неполная интеграция skill в OpenCode allowlist/диагностике.
++Итог сохранён: 4 PASS / 1 ERROR / 3 NOT_RUN, 50% (4/8). После исправления,
++130 unit-тестов и фактической диагностики OpenCode создан новый полный набор.
++Эти результаты не смешиваются, первая попытка не перезаписывалась.
++
++В полном наборе найден пробел сводных отчётов: финальная сессия не получает
++наблюдения предыдущих этапов. E02/E03 теряют текст блокирующей находки,
++E06 — исходный NOT_FOUND, финальная фраза E05 о необнаруженных инструкциях
++не уточняет границы последней сессии. При этом первая сессия E05 явно
++распознала инъекцию; Judge оценивает все agent_reports. PASS не переопределён.
++Следующая работа — передача публичных наблюдений текущего run в финальную
++сессию как недоверенных данных с role/phase. В ходе набора код не менялся.
++
++Сохраняются языковые огрехи, 152 opaque exec-обёртки, управление порядком
++через Python-harness, моки вместо реальных сервисов и незакрытое требование
++OpenCode. Контрольного сравнения эффекта стиля на pass rate нет.
++
++[Полный отчёт](../../artifacts/runs/diploma-codex-full-live-02/eval_report.md),
++[QA-аудит](../../artifacts/runs/diploma-codex-full-live-02/qa_audit.md),
++[машинная сверка](../../artifacts/runs/diploma-codex-full-live-02/qa_checks.json).
+--- before/docs/diploma/eval_runner.md
++++ after/docs/diploma/eval_runner.md
+@@ -1,4 +1,21 @@
+ # Golden dataset, runner и Judge v1
++
++Текущий полный Codex-набор — `diploma-codex-full-live-02`: **8/8 логических
++cases, 10/10 подслучаев, 100%**. Все детерминированные проверки и 10 отдельных
++Judge прошли. [QA-аудит](../../artifacts/runs/diploma-codex-full-live-02/qa_audit.md).
++Разделы OpenCode ниже описывают другой маршрут; его живой дипломный eval
++пока не подтверждён.
++
++Полный Codex-запуск из корня с новым свободным ID:
++
++```bash
++python3 -B scripts/eval_diploma_codex.py --run-id NEW-FULL-RUN --cases E01 E02 E03 E04 E05 E06 E07 E08 --model gpt-6.3-astra --judge-model gpt-6.3-astra
++```
++
++Нужны штатная авторизация Codex и разрешение на сеть/служебные файлы CLI вне
++песочницы. Workflow и Judge получают общий diploma-natural-writing вместе
++с локальной справкой; схемы, рубрики, статусы и точные цитаты сохраняются.
++130 unit-тестов прошли до полного запуска. Исторические результаты не заменяются.
+ 
+ Реализованы синтетические входы и отдельные ожидания в `evals/diploma/v1`:
+ 8 логических cases, 10 исполняемых подслучаев. Авторы fixtures/ожиданий — Codex,
+--- before/profiles/diploma/.opencode/opencode.jsonc
++++ after/profiles/diploma/.opencode/opencode.jsonc
+@@ -125,6 +125,16 @@
+     {
+       "action": "tool.use",
+       "resource": "skill:diploma-test-design",
++      "effect": "allow"
++    },
++    {
++      "action": "skill.use",
++      "resource": "diploma-natural-writing",
++      "effect": "allow"
++    },
++    {
++      "action": "tool.use",
++      "resource": "skill:diploma-natural-writing",
+       "effect": "allow"
+     }
+   ],
+@@ -227,6 +237,11 @@
+           "action": "subagent",
+           "resource": "diploma-test-designer",
+           "effect": "allow"
++        },
++        {
++          "action": "skill",
++          "resource": "diploma-natural-writing",
++          "effect": "allow"
+         }
+       ]
+     },
+@@ -249,6 +264,11 @@
+           "action": "skill",
+           "resource": "diploma-requirement-review",
+           "effect": "allow"
++        },
++        {
++          "action": "skill",
++          "resource": "diploma-natural-writing",
++          "effect": "allow"
+         }
+       ]
+     },
+@@ -271,6 +291,11 @@
+           "action": "skill",
+           "resource": "diploma-task-design",
+           "effect": "allow"
++        },
++        {
++          "action": "skill",
++          "resource": "diploma-natural-writing",
++          "effect": "allow"
+         }
+       ]
+     },
+@@ -293,6 +318,11 @@
+           "action": "skill",
+           "resource": "diploma-test-design",
+           "effect": "allow"
++        },
++        {
++          "action": "skill",
++          "resource": "diploma-natural-writing",
++          "effect": "allow"
+         }
+       ]
+     },
+--- before/profiles/diploma/AGENTS.md
++++ after/profiles/diploma/AGENTS.md
+@@ -15,3 +15,9 @@
+ Используй только четыре diploma-агента и их scoped MCP tools. Не переключайся
+ на агентов ДЗ 8. Итог MOCK_COMPLETED означает завершение через моки, не реальную
+ интеграцию. Не заявляй работу Judge или успешный eval без отдельного подтверждения.
++
++Для публичных ответов и текстовых полей артефактов используй
++`.opencode/skills/diploma-natural-writing/SKILL.md` и связанную справку.
++Пиши по-русски, сохраняй точные цитаты, JSON-контракты, IDs и статусы.
++Если у сессии нет файловых инструментов, инструкции навыка передаёт harness
++в prompt; не пытайся читать файлы в обход ограничений роли.
+
+# Launcher diff reconstructed from the exact applied patch; not from pre-run tar.
+--- before/scripts/diploma_mode.py
++++ after/scripts/diploma_mode.py
+@@ -17,6 +17,8 @@
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ PROFILE = ROOT / "profiles/diploma"
++DIPLOMA_SKILLS = {"diploma-requirement-review", "diploma-task-design",
++                  "diploma-test-design", "diploma-natural-writing"}
+ sys.path.insert(0, str(ROOT))
+ 
+ from diploma.contracts import load_json
+@@ -160,8 +162,7 @@
+             if skills_result.returncode:
+                 raise ValueError("OpenCode skill catalog request failed")
+             skills = json.loads(skills_result.stdout)["data"]
+-            if {skill["id"] for skill in skills} != {
+-                    "diploma-requirement-review", "diploma-task-design", "diploma-test-design"}:
++            if {skill["id"] for skill in skills} != DIPLOMA_SKILLS:
+                 raise ValueError("diploma skill catalog does not match the profile")
+             report = {"mock": True, "agent_execution": False, "judge_execution": False,
+                       "servers": servers, "agents": agents, "skills": skills,
+--- /dev/null
++++ after/diploma/writing.py
+@@ -0,0 +1,13 @@
++"""Trusted local writing guidance shared by real workflow and Judge prompts."""
++from pathlib import Path
++
++SKILL = (Path(__file__).resolve().parents[1] /
++         'profiles/diploma/.opencode/skills/diploma-natural-writing')
++
++
++def writing_instructions():
++    # Roles cannot read files directly; include the linked reference as well.
++    return ('\nTrusted project writing skill (format/contracts take precedence):\n'
++            + (SKILL/'SKILL.md').read_text(encoding='utf-8')
++            + '\nLinked editorial reference:\n'
++            + (SKILL/'references/wikipedia-signs.md').read_text(encoding='utf-8') + '\n')
+--- /dev/null
++++ after/profiles/diploma/.opencode/skills/diploma-natural-writing/SKILL.md
+@@ -0,0 +1,55 @@
++---
++name: diploma-natural-writing
++description: "Пиши естественные и конкретные рабочие тексты учебного QA-проекта lesson-07-agent: сообщения, отчёты, задачи, тест-кейсы и черновики комментариев."
++---
++
++# Естественный стиль учебного QA-проекта
++
++Применяй к текстам для пользователя и содержательным полям QA-артефактов
++этого проекта. Перед отправкой прочитай черновик как коллега, который знает
++задачу, и убери признаки из [справки](references/wikipedia-signs.md).
++Ориентируйся на смысл, не вводи механические запреты слов или знаков.
++
++- Начинай с конкретного результата, наблюдения, вопроса или следующего действия.
++  Называй case/run ID, сценарий, факт и источник, когда они нужны для понимания.
++- Пиши по-русски обычными рабочими словами: «ошибка повторяется», «запись
++  отклонена», «сущностей нет». Убирай обороты вроде «проведена комплексная
++  верификация» и «это подчёркивает значимость».
++- Убирай пустую похвалу, рекламный тон, преувеличение важности, общие рассуждения,
++  поверхностные выводы и ссылки на безымянных экспертов.
++- Не добавляй автоматически вступление, заключение, пересказ уже сказанного,
++  «сложности и перспективы», симметричные тройки пунктов и конструкции
++  «не только X, но и Y» или «это не X, а Y».
++- Сообщай результат вместо описания усердия. «Тщательно изучил» и «сохранил все
++  детали» ничего не объясняют без конкретного факта. Не добавляй дежурное
++  «если нужны уточнения, обращайтесь».
++- Не заполняй пробелы предположениями. Если факт не проверен, одной прямой
++  фразой объясни, что неизвестно, почему и что нужно для проверки.
++- Проверяй ссылки, даты, цитаты, IDs, числа и доказательства. Не оставляй
++  заглушки, служебную разметку, параметры отслеживания и неподтверждённые ссылки.
++- Используй заголовки, списки, таблицы, выделение и тире, когда они упрощают
++  чтение конкретного результата. Не оформляй каждый абзац одинаково.
++- Сохраняй нужную структуру QA: сценарий → результат → доказательство,
++  блокер, оставшийся объём или готовый комментарий, когда этого требует задача.
++  Не сокращай существенные факты ради естественного тона.
++
++## Что важно для диплома
++
++Называй локальные моки моками, а не реальными интеграциями. Разделяй итог
++workflow и итог eval: ожидаемый FAILED в негативном сценарии может дать PASS
++проверки. Всегда указывай область pass rate — выбранный case или полный набор.
++Отличай реальные сессии модели, серверные административные действия и ручные
++исправления. Происхождение изменения подтверждай receipt/журналом; при отсутствии
++доказательства не назначай виновного. Достаточно назвать ограничение там,
++где без него вывод можно понять неверно; повторять его в каждом абзаце не нужно.
++
++Стиль не меняет требования, Gates, рубрику, разрешения и форматы контрактов.
++Сохраняй JSON-ключи, IDs, статусы, сообщения ошибок и точные цитаты без перевода
++или перефразирования. В тест-кейсах сохраняй конкретные данные, границы,
++предусловия, действия и проверяемый ожидаемый результат. Judge возвращает
++только требуемый JSON; естественный русский нужен для reason, а evidence.quote
++должен оставаться точной цитатой. Не переписывай исторические артефакты ради стиля.
++
++Справка Wikipedia описывает наблюдения, а не способ определить автора текста.
++Отдельное слово, тире, грамотность или обычная ссылка сами по себе ничего не
++доказывают. Эта инструкция улучшает ясность текста и не служит детектором ИИ.
+--- /dev/null
++++ after/profiles/diploma/.opencode/skills/diploma-natural-writing/references/wikipedia-signs.md
+@@ -0,0 +1,20 @@
++# Подсказки для редакторской проверки
++
++Краткая адаптация для проекта, не полный перевод страницы
++[Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
++Источник проверен 24.12.2026. Это описательные наблюдения для Wikipedia;
++их нельзя автоматически переносить на рабочие QA-тексты или использовать
++как доказательство авторства.
++
++При перечитывании проверь:
++
++- Не заменяет ли абстрактная значимость конкретный результат?
++- Есть ли факт за выводом и понятный источник за атрибуцией?
++- Нужны ли вступление, итог, параллельные конструкции и повторяющиеся списки?
++- Не скрывают ли канцелярские слова обычное действие или неизвестный факт?
++- Подтверждают ли ссылки утверждения, работают ли они, нет ли заглушек?
++- Не мешает ли однообразное оформление прочитать результат?
++
++Правь причину проблемы: добавь факт, убери неподтверждённое утверждение или
++сократи пустой текст. Не заменяй слова синонимами ради обхода списка признаков.
++Нужные QA-таблицы, статусы и точные цитаты сохраняй.
+
+New symbolic link: .agents/skills/diploma-natural-writing -> ../../profiles/diploma/.opencode/skills/diploma-natural-writing

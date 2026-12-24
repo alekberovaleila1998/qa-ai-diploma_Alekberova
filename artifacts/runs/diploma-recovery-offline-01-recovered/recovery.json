@@ -1,0 +1,48 @@
+{
+  "parent_run_id": "diploma-recovery-offline-01-parent",
+  "parent_dir": "/Users/leila/Documents/ChatGPT/Обучение AI/lesson-07-agent/artifacts/runs/diploma-recovery-offline-01-parent",
+  "logical_workflow_id": "diploma-recovery-offline-01-parent",
+  "parent_hashes": {
+    "source": "3b423429803e8d5166fbf0204ab35a3110c51d987ad18d8b738b8b541ff50624",
+    "review": "2ed4260da6c2734138b83d8a40131ab65ec819ea103f2fc258646fffa8c783f3",
+    "tasks": "d3a0858d6e5ea4c8e36a5ee53c1c04a6226a18afabc3e80c0f9095b0505fb9a9",
+    "tests": "97b0649e97b9c81687e50e6ff737f4d012cd10496b839895ff4f1947852c376c"
+  },
+  "parent_events_sha256": "3a5e0d7e63ae0c5bf770655fea789267803922de2ed063fa62b9cfc5f7cc7b48",
+  "inherited_entities": [
+    {
+      "service": "jira",
+      "id": "MOCK-JIRA-0001",
+      "local_id": "TASK-save",
+      "project_id": "MOCK-JIRA-PROJECT",
+      "payload": {
+        "acceptance_criteria": [
+          "Заметка длиной 1–100 символов сохраняется.",
+          "Пустая заметка отклоняется с сообщением «Введите текст»."
+        ],
+        "dependencies": [],
+        "description": "Добавить сохранение заметки и проверку пустого текста.",
+        "id": "TASK-save",
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-A",
+          "REQ-B"
+        ],
+        "summary": "Сохранение заметки"
+      }
+    }
+  ],
+  "idempotency_sha256": "f51d66a13d0b07a6231734ca732eb470c718d1e7fda8ee4fd4de46672f36201c",
+  "parent_files": {
+    ".mock.lock": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "final_report.md": "c8c223a2136365742fc49c36c5916892f20844f3fd26c0521cd09f40cd69a4bf",
+    "mock_state.json": "2d8ed5f81d1fddf06c4397c21f2979d5e51e2db172d6b9e48a85961b0e3c0e04",
+    "mock_store.sqlite3": "26d7e091d68a1f5235d1a7aa934053f34bcc2bd403ff0971109ef1af445e8cbf",
+    "review.json": "cbc5dcaee336f45e2ecfdabff1fc7435e4ae65f591d0162deb99851ab680fc67",
+    "run_state.json": "cd41ad8ce7f269736148ffeef4004a0ddf0fae47d02c0e07ecc263be5a595aa8",
+    "source.json": "65fc1f9dbb0baa2a045c3bd8d54492e71f974065ad66870d0c2d27b30d73359b",
+    "tasks.json": "071732025bfe88ba66b6121b8898c362892afe9847f8ce0865a4560a7e06c200",
+    "tests.json": "33ad460f086145a65ac4807fb5f4adb9d16d51a70eac66d47da272cac7f1f751",
+    "tool_calls.jsonl": "7b875997eb48f3e3a8ee1cbc2f11d4e11c49354ac9d34b45b5c64d5e640574f1"
+  }
+}

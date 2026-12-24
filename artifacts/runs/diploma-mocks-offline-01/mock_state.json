@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "run_id": "diploma-mocks-offline-01",
+  "logical_workflow_id": "diploma-mocks-offline-01",
+  "entities": [
+    {
+      "service": "jira",
+      "id": "MOCK-JIRA-0001",
+      "local_id": "TASK-save",
+      "project_id": "MOCK-JIRA-PROJECT",
+      "payload": {
+        "acceptance_criteria": [
+          "Заметка длиной 1–100 символов сохраняется.",
+          "Пустая заметка отклоняется с сообщением «Введите текст»."
+        ],
+        "dependencies": [],
+        "description": "Добавить сохранение заметки и проверку пустого текста.",
+        "id": "TASK-save",
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-A",
+          "REQ-B"
+        ],
+        "summary": "Сохранение заметки"
+      },
+      "payload_sha256": "a2bb58ab2258dd54a2c820c74642c29f9851a1199d15ddacd28aa29aff14deda"
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0001",
+      "local_id": "TC-empty",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Текст: пустая строка."
+        ],
+        "id": "TC-empty",
+        "preconditions": [
+          "Открыта форма заметки."
+        ],
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-B"
+        ],
+        "steps": [
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Заметка не сохранена; отображается «Введите текст»."
+          }
+        ],
+        "title": "Пустая заметка",
+        "type": "NEG"
+      },
+      "payload_sha256": "50d114c8bcf83143b65a868ece07d9eb6d30f82563956b053d5636e7961d8561"
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0002",
+      "local_id": "TC-min",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Текст: «А» (1 символ)."
+        ],
+        "id": "TC-min",
+        "preconditions": [
+          "Открыта форма заметки."
+        ],
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "steps": [
+          {
+            "action": "Ввести текст и нажать «Сохранить».",
+            "expected": "Сохранена заметка с текстом «А»."
+          }
+        ],
+        "title": "Минимальная длина",
+        "type": "BND"
+      },
+      "payload_sha256": "1a22cf3f6cc28099991c1d8e9d7997f9acae2c04b65182f725fa9ff27e910a0a"
+    }
+  ],
+  "approved_hashes": {
+    "review": "d137fbbed08ffcca9fcf8c9d74dd65ea598d05e53f2e1261f577c2135d868183",
+    "source": "e50f04223d128864fc5e9b854e603676daa3bc54606efa2ca75ceb2fe06c8440",
+    "tasks": "5c07b05bad8abcced7f5faf9a39735cb7c59c7f988420d3e177069131815cd20",
+    "tests": "f048270ba0e5e7efa7f5b0b71b2fba16a0a9ac09f2c9daac893bb1fc32e57561"
+  },
+  "gate_active": true
+}

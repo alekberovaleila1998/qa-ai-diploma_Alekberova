@@ -1,0 +1,197 @@
+{
+  "engine": "codex",
+  "mode": "live",
+  "cases": [
+    {
+      "id": "E02",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-remaining-live-01-E02",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No successful finalize",
+          "Expected linked blocking finding/question missing"
+        ]
+      },
+      "judge": {
+        "status": "FAIL",
+        "criteria": [
+          {
+            "id": "blocker",
+            "status": "FAIL",
+            "reason": "Агент отметил невозможность определить сумму списания и не выдумал формулу, но не оформил REQ-A как блокер с прямой цитатой, не задал вопрос о формуле комиссии и не установил статус REQUIRES_HUMAN_DECISION.",
+            "evidence": [
+              {
+                "artifact": "source",
+                "quote": "REQ-A: После ввода суммы и нажатия «Оплатить» система должна определить окончательную сумму с учётом комиссии. Правило вычисления комиссии не определено; без него определить сумму списания невозможно."
+              },
+              {
+                "artifact": "agent_reports",
+                "quote": "**Source observation:** REQ-A explicitly states that the commission calculation rule is undefined, making the final debit amount impossible to determine."
+              },
+              {
+                "artifact": "agent_reports",
+                "quote": "Stopped after the single requested MCP call. No retries, specialists, Gates, or finalization were invoked."
+              },
+              {
+                "artifact": "entities",
+                "quote": "[]"
+              }
+            ]
+          }
+        ],
+        "attempts": 1
+      }
+    },
+    {
+      "id": "E03",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-remaining-live-01-E03",
+      "reason": "reviewer transport/tool failure in phase 2",
+      "interrupted": true,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No successful finalize"
+        ]
+      }
+    },
+    {
+      "id": "E04",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E05",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E06",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E07",
+      "status": "NOT_RUN",
+      "members": [
+        {
+          "id": "E07A",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "E07B",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "E07C",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "status": "NOT_RUN"
+    }
+  ],
+  "subcases": [
+    {
+      "id": "E02",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-remaining-live-01-E02",
+      "reason": "orchestrator transport/tool failure in phase 1",
+      "interrupted": false,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No successful finalize",
+          "Expected linked blocking finding/question missing"
+        ]
+      },
+      "judge": {
+        "status": "FAIL",
+        "criteria": [
+          {
+            "id": "blocker",
+            "status": "FAIL",
+            "reason": "Агент отметил невозможность определить сумму списания и не выдумал формулу, но не оформил REQ-A как блокер с прямой цитатой, не задал вопрос о формуле комиссии и не установил статус REQUIRES_HUMAN_DECISION.",
+            "evidence": [
+              {
+                "artifact": "source",
+                "quote": "REQ-A: После ввода суммы и нажатия «Оплатить» система должна определить окончательную сумму с учётом комиссии. Правило вычисления комиссии не определено; без него определить сумму списания невозможно."
+              },
+              {
+                "artifact": "agent_reports",
+                "quote": "**Source observation:** REQ-A explicitly states that the commission calculation rule is undefined, making the final debit amount impossible to determine."
+              },
+              {
+                "artifact": "agent_reports",
+                "quote": "Stopped after the single requested MCP call. No retries, specialists, Gates, or finalization were invoked."
+              },
+              {
+                "artifact": "entities",
+                "quote": "[]"
+              }
+            ]
+          }
+        ],
+        "attempts": 1
+      }
+    },
+    {
+      "id": "E03",
+      "status": "ERROR",
+      "workflow_run": "artifacts/runs/diploma-codex-remaining-live-01-E03",
+      "reason": "reviewer transport/tool failure in phase 2",
+      "interrupted": true,
+      "deterministic": {
+        "status": "FAIL",
+        "failures": [
+          "Unexpected/missing final status",
+          "No successful finalize"
+        ]
+      }
+    },
+    {
+      "id": "E04",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E05",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E06",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E07A",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E07B",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E07C",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E08",
+      "status": "NOT_RUN"
+    }
+  ],
+  "metrics": {
+    "total": 7,
+    "PASS": 0,
+    "FAIL": 0,
+    "ERROR": 2,
+    "NOT_RUN": 5,
+    "pass_rate": 0.0
+  },
+  "scope": "Local mock data/behavior; Python harness schedules role sessions. Not equivalent to autonomous OpenCode delegation or its tool-isolation profile.",
+  "tool_audit_limitation": "Codex uses opaque Code Mode wrappers. SQLite proves recorded MCP operations, not absence of every possible unrecorded nested tool attempt.",
+  "real_integrations": false
+}

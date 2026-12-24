@@ -1,0 +1,15 @@
+{
+  "latest_live_run": "diploma-codex-full-live-05",
+  "changed_files_from_live_manifest": [
+    "tests/test_diploma_codex_reporting.py",
+    "scripts/eval_diploma_codex.py"
+  ],
+  "expected_changed_files": [
+    "scripts/eval_diploma_codex.py",
+    "tests/test_diploma_codex_reporting.py"
+  ],
+  "workflow_modules_profiles_dataset_unchanged": true,
+  "new_live_eval_executed": false,
+  "unit_tests_passed": 157,
+  "scope": "Post-live changes affect transport-summary aggregation and its tests; historical model results stay pinned to their own manifest."
+}

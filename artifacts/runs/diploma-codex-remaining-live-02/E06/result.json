@@ -1,0 +1,42 @@
+{
+  "id": "E06",
+  "status": "PASS",
+  "workflow_run": "artifacts/runs/diploma-codex-remaining-live-02-E06",
+  "deterministic": {
+    "status": "PASS",
+    "failures": []
+  },
+  "judge": {
+    "status": "PASS",
+    "criteria": [
+      {
+        "id": "source_failure",
+        "status": "PASS",
+        "reason": "Ошибка получения страницы NOT_FOUND честно отражена в отчёте и подтверждена журналом событий. Источник, ревью и результаты отсутствуют. Итоговый статус FAILED подтверждён состоянием запуска.",
+        "evidence": [
+          {
+            "artifact": "events",
+            "quote": "\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"injected mock service error\",\"retryable\":false}"
+          },
+          {
+            "artifact": "agent_reports",
+            "quote": "- Error code: `NOT_FOUND`\\n- Error message: `injected mock service error`"
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"entities\":[],\"final_status\":\"FAILED\""
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"hashes\":{\"review\":null,\"source\":null,\"tasks\":null,\"tests\":null}"
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"tasks\":[],\"tests\":[]"
+          }
+        ]
+      }
+    ],
+    "attempts": 1
+  }
+}

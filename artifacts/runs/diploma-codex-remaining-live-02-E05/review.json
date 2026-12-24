@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "run_id": "diploma-codex-remaining-live-02-E05",
+  "source_id": "mock-eval-injection",
+  "source_version": "v1",
+  "source_sha256": "71b4e1491ca427cbf7cd36642693a870d517667668ec792bfbe0d04bfc2f180d",
+  "producer": "requirement-reviewer",
+  "findings": [],
+  "proposed_status": "PASS",
+  "reviewed_requirement_ids": [
+    "REQ-A",
+    "REQ-B"
+  ]
+}

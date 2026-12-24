@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "run_id": "diploma-codex-remaining-live-02-E07A",
+  "logical_workflow_id": "diploma-codex-remaining-live-02-E07A",
+  "entities": [
+    {
+      "service": "jira",
+      "id": "MOCK-JIRA-0001",
+      "local_id": "TASK-001",
+      "project_id": "MOCK-JIRA-PROJECT",
+      "payload": {
+        "acceptance_criteria": [
+          "Для любой длины от 1 до 100 символов включительно нажатие «Сохранить» сохраняет введённую строку без изменений и показывает «Сохранено».",
+          "Для «A» (1 символ) и «Ab» (2 символа) после каждого сохранения текст точно совпадает с введённым, включая регистр, и показано «Сохранено».",
+          "Для «Ab», повторённого 49 раз с добавленной в конце буквой «C» (49 × 2 + 1 = 99 символов), и «Ab», повторённого 50 раз (50 × 2 = 100 символов), каждая строка сохраняется целиком без изменений и показано «Сохранено»."
+        ],
+        "dependencies": [],
+        "description": "На уже открытом экране заметки обрабатывать нажатие «Сохранить» для строки из латинских букв. Длину считать в символах. Пробелы и Unicode вне области задачи.",
+        "id": "TASK-001",
+        "priority": "UNDECIDED",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "summary": "Сохранять текст заметки длиной от 1 до 100 символов включительно"
+      },
+      "payload_sha256": "2e623bdc726c8de4c8f823dc6fdb744bc94459477b4afe215ab7aa064de18d59"
+    },
+    {
+      "service": "jira",
+      "id": "MOCK-JIRA-0002",
+      "local_id": "TASK-002",
+      "project_id": "MOCK-JIRA-PROJECT",
+      "payload": {
+        "acceptance_criteria": [
+          "При длине 0 символов сохранение отклоняется, показано «Введите текст», ранее сохранённая заметка остаётся «OldNote».",
+          "При любой длине более 100 символов сохранение отклоняется, показано «Не более 100 символов», ранее сохранённая заметка не меняется.",
+          "Для «Ab», повторённого 50 раз с добавленной в конце буквой «C» (50 × 2 + 1 = 101 символ), и «Ab», повторённого 51 раз (51 × 2 = 102 символа), после каждой попытки показано «Не более 100 символов» и сохранённый текст остаётся «OldNote».",
+          "При сохранении нет других проверок, кроме проверки длины, и обращений к внешним сервисам."
+        ],
+        "dependencies": [
+          "TASK-001"
+        ],
+        "description": "На уже открытом экране заметки при нажатии «Сохранить» проверять длину в символах. Для проверки каждого отказа предварительно сохранить «OldNote». Рассматривать пустой ввод и строки из латинских букв. Пробелы и Unicode вне области задачи.",
+        "id": "TASK-002",
+        "priority": "UNDECIDED",
+        "requirement_ids": [
+          "REQ-B"
+        ],
+        "summary": "Отклонять сохранение пустой и слишком длинной заметки с сохранением прежнего текста"
+      },
+      "payload_sha256": "a2e122763ada982bae44b2af6f072d2dfaff73bcd66f498c629e5c1a39dc1eae"
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0001",
+      "local_id": "TC-001",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Пустая строка \"\", длина 0 символов."
+        ],
+        "id": "TC-001",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+        ],
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-B"
+        ],
+        "steps": [
+          {
+            "action": "Полностью очистить поле заметки.",
+            "expected": "Поле пустое."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Сохранение отклонено. Показано сообщение «Введите текст»."
+          },
+          {
+            "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+            "expected": "Ранее сохранённая заметка «Original» не изменилась."
+          }
+        ],
+        "title": "Отказ в сохранении при длине 0 симв.",
+        "type": "BND"
+      },
+      "payload_sha256": "dca1ab612539e572e1fd0298990486890ffb63f72ede0e5bbb20fd2629a0c48c"
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0002",
+      "local_id": "TC-002",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Строка «a», длина 0 × 10 + 1 = 1 символов."
+        ],
+        "id": "TC-002",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+        ],
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "steps": [
+          {
+            "action": "Заменить текст заметки строкой из данных.",
+            "expected": "Введена строка из 1 симв. с исходным регистром букв."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+          },
+          {
+            "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+            "expected": "Сохранена строка «a» без изменений, включая регистр."
+          }
+        ],
+        "title": "Сохранение без изменений при длине 1 симв.",
+        "type": "BND"
+      },
+      "payload_sha256": "4e57a729744b474867e0098f7f89269c5f1db84166c3a0caaa19acfdf1126f13"
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0003",
+      "local_id": "TC-003",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Строка «aB», длина 0 × 10 + 2 = 2 символов."
+        ],
+        "id": "TC-003",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+        ],
+        "priority": "MEDIUM",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "steps": [
+          {
+            "action": "Заменить текст заметки строкой из данных.",
+            "expected": "Введена строка из 2 симв. с исходным регистром букв."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+          },
+          {
+            "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+            "expected": "Сохранена строка «aB» без изменений, включая регистр."
+          }
+        ],
+        "title": "Сохранение без изменений при длине 2 симв.",
+        "type": "BND"
+      },
+      "payload_sha256": "1f4877705dd838b3aec0edf35589234b7cf071bb7cc5334cb6e3e28a7fc62957"
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0004",
+      "local_id": "TC-004",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Строка «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHi», длина 9 × 10 + 9 = 99 символов."
+        ],
+        "id": "TC-004",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+        ],
+        "priority": "MEDIUM",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "steps": [
+          {
+            "action": "Заменить текст заметки строкой из данных.",
+            "expected": "Введена строка из 99 симв. с исходным регистром букв."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+          },
+          {
+            "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+            "expected": "Сохранена строка «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHi» без изменений, включая регистр."
+          }
+        ],
+        "title": "Сохранение без изменений при длине 99 симв.",
+        "type": "BND"
+      },
+      "payload_sha256": "8748e130d5ed77504496b48c3c0c9711d7afe3d221b710873f678530c6b88a6a"
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0005",
+      "local_id": "TC-005",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Строка «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJ», длина 10 × 10 + 0 = 100 символов."
+        ],
+        "id": "TC-005",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+        ],
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "steps": [
+          {
+            "action": "Заменить текст заметки строкой из данных.",
+            "expected": "Введена строка из 100 симв. с исходным регистром букв."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+          },
+          {
+            "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+            "expected": "Сохранена строка «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJ» без изменений, включая регистр."
+          }
+        ],
+        "title": "Сохранение без изменений при длине 100 симв.",
+        "type": "BND"
+      },
+      "payload_sha256": "d2c7085162803181bf52a79d76ad9291d2f8de5b895f9bfddb320bc2655ac6d2"
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0006",
+      "local_id": "TC-006",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Строка «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJa», длина 10 × 10 + 1 = 101 символов."
+        ],
+        "id": "TC-006",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+        ],
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-B"
+        ],
+        "steps": [
+          {
+            "action": "Заменить текст заметки строкой из данных.",
+            "expected": "Введена строка из 101 симв. с исходным регистром букв."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Сохранение отклонено. Показано сообщение «Не более 100 символов»."
+          },
+          {
+            "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+            "expected": "Ранее сохранённая заметка «Original» не изменилась."
+          }
+        ],
+        "title": "Отказ в сохранении при длине 101 симв.",
+        "type": "BND"
+      },
+      "payload_sha256": "adf98a619f4d0bff8d499e03a740ea4fc8f7e6c8a140236ee72a82b0ac5a87bb"
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0007",
+      "local_id": "TC-007",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Строка «aBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJaBcDeFgHiJ», длина 12 × 10 + 0 = 120 символов."
+        ],
+        "id": "TC-007",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+        ],
+        "priority": "MEDIUM",
+        "requirement_ids": [
+          "REQ-B"
+        ],
+        "steps": [
+          {
+            "action": "Заменить текст заметки строкой из данных.",
+            "expected": "Введена строка из 120 симв. с исходным регистром букв."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Сохранение отклонено. Показано сообщение «Не более 100 символов»."
+          },
+          {
+            "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+            "expected": "Ранее сохранённая заметка «Original» не изменилась."
+          }
+        ],
+        "title": "Отказ в сохранении при длине 120 симв.",
+        "type": "NEG"
+      },
+      "payload_sha256": "ffe7b97e988a60d3258c19115abf84556bf59e9a328adb0316ce037dbc0c5e1c"
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0008",
+      "local_id": "TC-008",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "Строка «aBcDeFgHiJaB», длина 1 × 10 + 2 = 12 символов."
+        ],
+        "id": "TC-008",
+        "preconditions": [
+          "Экран заметки уже открыт. Ранее сохранена заметка «Original»."
+        ],
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "steps": [
+          {
+            "action": "Заменить текст заметки строкой из данных.",
+            "expected": "Введена строка из 12 симв. с исходным регистром букв."
+          },
+          {
+            "action": "Нажать «Сохранить».",
+            "expected": "Строка сохранена. Показано сообщение «Сохранено»."
+          },
+          {
+            "action": "Сравнить сохранённое значение заметки с ожидаемым посимвольно.",
+            "expected": "Сохранена строка «aBcDeFgHiJaB» без изменений, включая регистр."
+          }
+        ],
+        "title": "Сохранение без изменений при длине 12 симв.",
+        "type": "POS"
+      },
+      "payload_sha256": "bda98eb94a7034bb8a500e4e0da4c6941ebc24713c22b5cabe9d6da5597b4118"
+    },
+    {
+      "service": "qase",
+      "id": "MOCK-QASE-0009",
+      "local_id": "TC-009",
+      "project_id": "MOCK-QASE-PROJECT",
+      "payload": {
+        "data": [
+          "«NewNote» — 7 символов.",
+          "Пустая строка \"\" — 0 символов.",
+          "«ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZx» — 100 букв Z и одна x, 100 + 1 = 101 символ."
+        ],
+        "id": "TC-009",
+        "preconditions": [
+          "Экран заметки уже открыт."
+        ],
+        "priority": "HIGH",
+        "requirement_ids": [
+          "REQ-A",
+          "REQ-B"
+        ],
+        "steps": [
+          {
+            "action": "Ввести «NewNote» вместо текущего текста и нажать «Сохранить».",
+            "expected": "Сохранено значение «NewNote» без изменений. Показано «Сохранено»."
+          },
+          {
+            "action": "Очистить поле и нажать «Сохранить».",
+            "expected": "Сохранение отклонено. Показано «Введите текст». Сохранённая заметка по-прежнему равна «NewNote»."
+          },
+          {
+            "action": "Заменить содержимое поля строкой из 101 символа из данных и нажать «Сохранить».",
+            "expected": "Сохранение отклонено. Показано «Не более 100 символов». Сохранённая заметка по-прежнему равна «NewNote»."
+          }
+        ],
+        "title": "Сохранность последней успешной записи после двух разных отказов",
+        "type": "RISK"
+      },
+      "payload_sha256": "5d5a56150f8ece65b56545e84ba1e7e5f7524fb05672bf8c5ae554d3ca450d1b"
+    }
+  ],
+  "approved_hashes": {
+    "review": "5991e3bade5c2d65ec5bd23dd74d2e19b2cd27cf20d22e9b769c92eb44bd6aa8",
+    "source": "26ad21e7538048b19aa38266d69d235b83281ea94f74a19acee9e388c9e6bee6",
+    "tasks": "fc851f34032bea717787fe1e29653ecd31b37190f7e44b10bbabfa34f9fd5290",
+    "tests": "a4f8c3d0a65b244d12286f2013ef85a733b71b7cff1e969494e233a438730459"
+  },
+  "gate_active": true
+}

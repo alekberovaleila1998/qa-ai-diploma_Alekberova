@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_diploma_codex_reporting.py"
+  ],
+  "cwd": "/Users/leila/Documents/ChatGPT/Обучение AI/lesson-07-agent",
+  "started_at": "2026-12-24T20:14:20.089399+00:00",
+  "finished_at": "2026-12-24T20:14:20.267319+00:00",
+  "exit_code": 0
+}

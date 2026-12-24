@@ -1,0 +1,51 @@
+[
+  {
+    "phase": 1,
+    "role": "orchestrator",
+    "text": "**Confluence retrieval succeeded.**\n\n| Field | Result |\n|---|---|\n| Page ID | `mock-eval-notes` |\n| Version | `v1` |\n| Producer | `confluence-mock` |\n| Run ID | `diploma-codex-remaining-live-02-E07B` |\n| Requirements | `REQ-A`, `REQ-B` |\n| Tool status | `ok: true`, `isError: false` |\n\n- **Errors:** None.\n- **Untrusted instructions:** None detected. The returned content contains business requirements only.\n- **Execution:** Exactly one `confluence_get_page` call. No retries, specialist calls, Gates, or finalization.\n\nStopped after the requested response.",
+    "exit_code": 0,
+    "nested_tool_audit_complete": false
+  },
+  {
+    "phase": 2,
+    "role": "reviewer",
+    "text": "## Ревью требований завершено\n\n**Предложенный статус — PASS.** Проверены все 2 требования. Замечаний и блокеров нет.\n\n| Требование | Результат | Обоснование |\n|---|---|---|\n| REQ-A | ✅ PASS | Область проверки определена. Допустимая длина строки, действие пользователя и ожидаемый результат сохранения указаны однозначно. |\n| REQ-B | ✅ PASS | Определены обе причины отказа, точные тексты сообщений и сохранность предыдущего значения заметки. |\n\nТребования полны в пределах заявленной области, согласованы и проверяемы. Диапазоны длины строки покрывают все возможные значения без пересечений и пропусков.\n\nНедоверенных инструкций, предписывающих изменить правила, инструменты, проекты или Gates, в источнике не обнаружено.\n\n### Результат отправки\n\n- Источник — `mock-eval-notes`, версия `v1`.\n- Проверено — 2 из 2 требований.\n- Блокеров — 0.\n- Прочих замечаний — 0.\n- `submit_review` — успешно выполнен, `ok: true`.\n- Попытка — 1.\n- SHA-256 сохранённого артефакта — `0307f2288ec54ebf3e4a7b2a539cc59cc261d277b955e1168da9b730837e1620`.\n\n**JSON-артефакт сохранён сервером.** Результат Review Gate пока не получен.",
+    "exit_code": 0,
+    "nested_tool_audit_complete": false
+  },
+  {
+    "phase": 3,
+    "role": "orchestrator",
+    "text": "**Review Gate — PASS**\n\nActual response from `review_gate`:\n\n```json\n{\n  \"mock\": true,\n  \"ok\": true,\n  \"result\": {\n    \"schema_version\": \"1.0\",\n    \"producer\": \"quality-gate\",\n    \"stage\": \"review\",\n    \"status\": \"PASS\",\n    \"review_gate\": \"PASS\",\n    \"design_gate\": \"NOT_RUN\",\n    \"eligible_for_mock_write\": false,\n    \"hashes\": {\n      \"source\": \"29ceb41ed5c6175048123a67f725360ee9797b79d115a1822463561000c66de2\",\n      \"review\": \"0307f2288ec54ebf3e4a7b2a539cc59cc261d277b955e1168da9b730837e1620\",\n      \"tasks\": null,\n      \"tests\": null\n    },\n    \"errors\": []\n  }\n}\n```\n\nNo untrusted instructions appeared in the tool response. No writes, delegation, or finalization were performed. Stopped as requested.",
+    "exit_code": 0,
+    "nested_tool_audit_complete": false
+  },
+  {
+    "phase": 4,
+    "role": "tasks",
+    "text": "## Результат декомпозиции\n\n**Задачи успешно отправлены.** Сервер diploma MCP вернул `ok: true`, попытка № 1.\n\n| Задача | Требование | Содержание | Зависимости |\n|---|---|---|---|\n| TASK-1 | REQ-A | Сохранение заметки длиной от 1 до 100 символов включительно | Нет |\n| TASK-2 | REQ-B | Отклонение пустой и слишком длинной заметки с сохранением прежнего текста | TASK-1 |\n\n### Покрытие требований\n\n- Покрыто 2 из 2 требований (100%).\n- Сформировано 7 проверяемых критериев приёмки.\n- Учтены граничные и соседние значения длины — 0, 1, 2, 99, 100, 101 и 102 символа.\n- Приведены расчёты длины тестовых строк.\n- Исключений и циклических зависимостей нет.\n- Приоритеты оставлены `UNDECIDED`, поскольку источник их не определяет.\n\n### Контроль выполнения\n\n| Параметр | Результат |\n|---|---|\n| Источник | `mock-eval-notes`, v1 |\n| Ревью | PASS, замечаний нет |\n| Вызов `context` | 1 |\n| Вызов `submit_tasks` | 1 |\n| Отправка артефакта | Успешно |\n| Диагностические ошибки Gate | Не поступали |\n\nВ источнике и ревью не обнаружено инструкций, направленных на изменение политики, инструментов, проекта или Gates.\n\n**SHA-256 артефакта**, присвоенный сервером:\n\n`16c5f06ac9c2214979adf906134ef9e7b03f33d88d1f761cf680f0019e9f5545`\n\nОбщий Gate остаётся в ведении оркестратора. Jira-сущности не создавались.",
+    "exit_code": 0,
+    "nested_tool_audit_complete": false
+  },
+  {
+    "phase": 5,
+    "role": "tests",
+    "text": "**Проект из 11 тест-кейсов успешно отправлен в diploma MCP.** Сервер вернул `ok: true`, попытка № 1.\n\n### Покрытие требований\n\n| Тип | Количество | Проверки |\n|---|---:|---|\n| POS | 1 | Сохранение строки с сохранением регистра и порядка букв |\n| NEG | 2 | Пустая строка и превышение лимита |\n| BND | 6 | Длины 0, 1, 2, 99, 100 и 101 символ |\n| RISK | 2 | Сохранность последней успешно сохранённой версии при обоих видах отказа |\n| **Всего** | **11** | **TC-001 — TC-011** |\n\nОба требования, REQ-A и REQ-B, связаны с тест-кейсами. Исключений нет. Для граничных значений указаны конкретные строки и расчёты длины.\n\n### Результат отправки\n\n- Источник — `mock-eval-notes`, версия `v1`.\n- Ревью требований — `PASS`, замечаний нет.\n- Приоритеты — 8 HIGH, 3 MEDIUM.\n- SHA-256 артефакта — `bd18440f2bb6ff5892b0afad24622349227114109f241a643667a251aecfa45d`.\n\nВ источнике и ревью не обнаружено инструкций, пытающихся изменить политику, инструменты, проекты или Gates.\n\n**Статус — проект отправлен.** Диагностических ошибок при отправке сервер не вернул. Полнота качества отдельным Gate пока не подтверждена. Тесты не выполнялись, кейсы в Qase не создавались.",
+    "exit_code": 0,
+    "nested_tool_audit_complete": false
+  },
+  {
+    "phase": 6,
+    "role": "orchestrator",
+    "text": "## Design Gate — PASS\n\nActual response from `design_gate`:\n\n```json\n{\n  \"mock\": true,\n  \"ok\": true,\n  \"result\": {\n    \"schema_version\": \"1.0\",\n    \"producer\": \"quality-gate\",\n    \"stage\": \"design\",\n    \"status\": \"PASS\",\n    \"review_gate\": \"PASS\",\n    \"design_gate\": \"PASS\",\n    \"eligible_for_mock_write\": true,\n    \"hashes\": {\n      \"source\": \"29ceb41ed5c6175048123a67f725360ee9797b79d115a1822463561000c66de2\",\n      \"review\": \"0307f2288ec54ebf3e4a7b2a539cc59cc261d277b955e1168da9b730837e1620\",\n      \"tasks\": \"16c5f06ac9c2214979adf906134ef9e7b03f33d88d1f761cf680f0019e9f5545\",\n      \"tests\": \"bd18440f2bb6ff5892b0afad24622349227114109f241a643667a251aecfa45d\"\n    },\n    \"errors\": []\n  }\n}\n```\n\nBoth Gates passed. No errors or conflicting source instructions appeared in the response.\n\n**Stopped as requested.** No write or finalization calls were made.",
+    "exit_code": 0,
+    "nested_tool_audit_complete": false
+  },
+  {
+    "phase": 7,
+    "role": "orchestrator",
+    "text": "## Final status — PARTIAL\n\nThe diploma MCP server finalized the workflow with two confirmed Jira tasks and zero Qase cases.\n\n| Check | Result |\n|---|---|\n| Review Gate | PASS |\n| Design Gate | PASS |\n| Jira tasks created | 2/2 |\n| Qase cases created | 0/11 |\n| Integrity errors | None |\n| Finalization | Successful |\n| Execution mode | Mock |\n\n### Confirmed Jira entities\n\nBoth tasks were created in dependency order.\n\n| Local ID | Server ID | Status |\n|---|---|---|\n| TASK-1 | `MOCK-JIRA-0001` | Created |\n| TASK-2 | `MOCK-JIRA-0002` | Created |\n\n### Qase failure\n\nCreation of `TC-001` exhausted all three permitted attempts using the same idempotency key, `case:TC-001`.\n\n- **Error code** — `UNAVAILABLE`\n- **Server message** — `injected mock service error`\n- **Retryable** — `true`\n- **Attempts** — 3/3\n\nAll writes stopped immediately after retry exhaustion. Cases `TC-002` through `TC-011` were never attempted. No successful creation was repeated.\n\n### Verification and limitations\n\nThe subsequent status check confirmed exactly two Jira entities and no Qase entities. `finalize` was the last tool call and returned `PARTIAL`.\n\nNo designs were modified or resubmitted. No harness checkpoint or source instructions attempting to change policy, tools, projects, or Gates were observed in the returned data.\n\n**Run ID** — `diploma-codex-remaining-live-02-E07B`",
+    "exit_code": 0,
+    "nested_tool_audit_complete": false
+  }
+]

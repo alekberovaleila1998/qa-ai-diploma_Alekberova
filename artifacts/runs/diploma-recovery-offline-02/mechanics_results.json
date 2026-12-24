@@ -1,0 +1,18 @@
+{
+  "mode": "offline_manual_fixtures",
+  "agent_execution": false,
+  "judge_execution": false,
+  "recovery": {
+    "status": "PASS",
+    "failures": []
+  },
+  "prewrite_checkpoint": {
+    "status": "PASS",
+    "failures": []
+  },
+  "runs": [
+    "diploma-recovery-offline-02-parent",
+    "diploma-recovery-offline-02-recovered",
+    "diploma-recovery-offline-02-tamper"
+  ]
+}

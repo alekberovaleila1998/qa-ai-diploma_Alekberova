@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "failures": [
+    "Unexpected/missing final status",
+    "No MCP calls",
+    "No successful finalize",
+    "Source differs from fixture",
+    "Missing review",
+    "Missing tasks",
+    "Missing tests"
+  ]
+}

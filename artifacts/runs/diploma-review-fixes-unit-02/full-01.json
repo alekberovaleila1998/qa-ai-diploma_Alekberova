@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_*.py"
+  ],
+  "cwd": "/Users/leila/Documents/ChatGPT/Обучение AI/lesson-07-agent",
+  "started_at": "2026-12-24T19:22:05.455210+00:00",
+  "finished_at": "2026-12-24T19:22:07.627977+00:00",
+  "exit_code": 0,
+  "tested_source_snapshot": "revision-02.json"
+}

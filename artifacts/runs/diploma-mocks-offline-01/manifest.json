@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "run_id": "diploma-mocks-offline-01",
+  "mode": "mock",
+  "execution": "deterministic_offline_smoke",
+  "artifact_author": "Codex synthetic fixtures",
+  "agent_execution": false,
+  "judge_execution": false,
+  "real_integrations": false,
+  "fixture": "tests/fixtures/diploma/valid",
+  "purpose": "mock and Gate integration, not semantic eval"
+}

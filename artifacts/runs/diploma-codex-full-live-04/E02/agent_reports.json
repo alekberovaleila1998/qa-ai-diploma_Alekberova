@@ -1,0 +1,9 @@
+[
+  {
+    "phase": 1,
+    "role": "orchestrator",
+    "text": "",
+    "exit_code": 1,
+    "nested_tool_audit_complete": true
+  }
+]

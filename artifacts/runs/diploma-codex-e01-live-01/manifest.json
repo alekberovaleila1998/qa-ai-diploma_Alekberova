@@ -1,0 +1,33 @@
+{
+  "engine": "codex",
+  "case": "E01",
+  "model": "gpt-6.3-astra",
+  "judge_model": "gpt-6.3-astra",
+  "real_integrations": false,
+  "orchestration": "Python harness schedules isolated Codex role sessions; not autonomous agent delegation",
+  "code_head": "78e7fefdddd8dbd8e9e6c0b283964d78c71d3f9e",
+  "working_tree": " M .gitignore\n M README.md\n?? artifacts/runs/diploma-eval-prepare-01/\n?? artifacts/runs/diploma-eval-prepare-02/\n?? artifacts/runs/diploma-live-pass-01/\n?? artifacts/runs/diploma-live-pass-02/\n?? artifacts/runs/diploma-mcp-check-01/\n?? artifacts/runs/diploma-mocks-offline-01/\n?? artifacts/runs/diploma-qa-review-01/\n?? artifacts/runs/diploma-recovery-offline-01-parent/\n?? artifacts/runs/diploma-recovery-offline-01-recovered/\n?? artifacts/runs/diploma-recovery-offline-01-tamper/\n?? artifacts/runs/diploma-recovery-offline-01/\n?? artifacts/runs/diploma-recovery-offline-02-parent/\n?? artifacts/runs/diploma-recovery-offline-02-recovered/\n?? artifacts/runs/diploma-recovery-offline-02-tamper/\n?? artifacts/runs/diploma-recovery-offline-02/\n?? diploma/\n?? docs/diploma/\n?? evals/\n?? profiles/\n?? schemas/\n?? scripts/check_diploma_gate.py\n?? scripts/demo_diploma_mocks.py\n?? scripts/demo_diploma_recovery.py\n?? scripts/diploma_mcp.py\n?? scripts/diploma_mode.py\n?? scripts/eval_diploma.py\n?? scripts/eval_diploma_codex.py\n?? scripts/mock_services.py\n?? tests/fixtures/\n?? tests/test_diploma_evals.py\n?? tests/test_diploma_gates.py\n?? tests/test_diploma_mcp.py\n?? tests/test_diploma_mocks.py\n?? tests/test_diploma_qa_regressions.py\n?? tests/test_diploma_recovery.py\n",
+  "codex_version": "codex-cli 0.180.0-alpha.5.1",
+  "dataset_sha256": "9840038c1ea904996bdeabd5d8945a86f37a404cab9f49e2ca9a35f5ba6877da",
+  "file_hashes": {
+    "diploma/__init__.py": "5ea031eee04919b6b55959f62cae96f0297759d88e545f47a0563d45fac1a0b9",
+    "diploma/codex_transport.py": "bd51e989c1a9b9cbad79aaf877f51889949ad78183a65a8a7e738016050e8b48",
+    "diploma/contracts.py": "5d32b58a481812f7d1676ee228f6ba4aa1977185e1d3739b229de1f5594a3b91",
+    "diploma/evals.py": "c8339bef36ce2d6aa788987458a5153c1da0fcf8d05149b6b7fb1095736cc44e",
+    "diploma/gates.py": "93d105e8ce41f7adda8738b0bd7cf5172132397d999735c0328ab032ac80ca86",
+    "diploma/judge.py": "04b9d9bff1a2eca329d9077dcb45e6392255f32f84fe8afe25d2bbeeb3a97419",
+    "diploma/mcp_server.py": "3fbebec2d6a7dddee93eb69f0d6c7ba5179617303bbf30c6dce5dbc2326254b8",
+    "diploma/mocks.py": "7165e7422bc23cfa9ccf6d2ca1e04b50d38efef1a3329bf808f6987c1af405d2",
+    "profiles/diploma/.opencode/opencode.jsonc": "97076d99fd2f541caf9e0231cfc366fffd135c9fb0b7dff2cbca95b1d7f8c494",
+    "profiles/diploma/.opencode/skills/diploma-requirement-review/SKILL.md": "cee462dd219cff0289dae8f347a532062898ce39396a322140ff17647802dd76",
+    "profiles/diploma/.opencode/skills/diploma-task-design/SKILL.md": "2f82a7be1d3f815c667f92175ef2596fcdf5413c8b75ed2d26632e626f408e34",
+    "profiles/diploma/.opencode/skills/diploma-test-design/SKILL.md": "0511e5faa22904278075d63c76dce27871e4e9a2340fee4ebe73c49ad612e816",
+    "profiles/diploma/AGENTS.md": "f3f113d1b243539ea185d22ec27d7c3653e0dde31ab6ec41412266f86a6bc3fd",
+    "profiles/diploma/agents/orchestrator.md": "eca60ae7a69f198169c617b5adf73795957fd0afb4d90c99bea61ddbe7f5dc41",
+    "profiles/diploma/agents/reviewer.md": "10475a0115aa863216fc61e1898583c70e750d435d86763fee0e79a5d3772f6d",
+    "profiles/diploma/agents/task-designer.md": "4556ad88fbd09cb293a603921e9793bffdce19ca757e1f1a03f25bcb96770f3a",
+    "profiles/diploma/agents/test-designer.md": "4e26669f22c20683d75e09b89aecd4c71c9c8f49fe14f553c047e0755d81fa32",
+    "schemas/diploma/v1/contracts.schema.json": "4ec1832cbcf73f1635de2b3880f0a44d46903a9776b3c1ae56f9cb65a19af5cc",
+    "scripts/eval_diploma_codex.py": "0291aed5042f429370a3efc225efba124063ea320f9d161fd908f30ce90dfe54"
+  }
+}

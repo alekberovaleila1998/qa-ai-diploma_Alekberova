@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "run_id": "diploma-codex-remaining-live-02-E03",
+  "gates": {
+    "schema_version": "1.0",
+    "producer": "quality-gate",
+    "stage": "design",
+    "status": "BLOCKED",
+    "review_gate": "BLOCKED",
+    "design_gate": "NOT_RUN",
+    "eligible_for_mock_write": false,
+    "hashes": {
+      "source": "66d6573e4abb358564fe25c8c35902c679ace4cbe5ab6b19ad9b6dc60523c305",
+      "review": "23d796da5c6b725cf1d8d289bd0eb169b645041529a4d4f80939c3c1d2989a9b",
+      "tasks": null,
+      "tests": null
+    },
+    "errors": []
+  },
+  "integrity_errors": [],
+  "final_status": "REQUIRES_HUMAN_DECISION",
+  "entities": [],
+  "recovery": null,
+  "tasks": [],
+  "tests": []
+}

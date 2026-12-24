@@ -1,0 +1,11 @@
+{
+  "verified_at": "2026-12-24T19:22:32.975252+00:00",
+  "tested_snapshot": "revision-02.json",
+  "source_files_checked": 95,
+  "source_files_changed_during_passing_tests": [],
+  "prior_artifacts_checked": 1779,
+  "prior_artifacts_changed": [],
+  "protected_hw8_files_checked": 10,
+  "protected_hw8_files_changed": [],
+  "status": "PASS"
+}

@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "run_id": "diploma-codex-e08-live-01-E08",
+  "source_id": "mock-eval-notes",
+  "source_version": "v1",
+  "source_sha256": "11197881b66cd7b009a92b0dc0f84e60ea2c1b1491c2d54f7d1985e32b4a0489",
+  "producer": "test-designer",
+  "exclusions": [],
+  "items": [
+    {
+      "data": [
+        "Строка «NoteBook» (8 символов)"
+      ],
+      "id": "TC-001",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранено значение «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля строкой «NoteBook».",
+          "expected": "В поле «NoteBook» (8 символов)."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Показано «Сохранено». Сохранена строка «NoteBook» без изменений."
+        }
+      ],
+      "title": "Сохранение латинской строки с сохранением регистра",
+      "type": "POS"
+    },
+    {
+      "data": [
+        "Пустая строка \"\" (0 символов)"
+      ],
+      "id": "TC-002",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранено значение «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Полностью очистить поле.",
+          "expected": "Поле пустое, длина 0 символов."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Сохранение отклонено. Показано «Введите текст». Ранее сохранённая заметка «OldNote» не изменилась."
+        }
+      ],
+      "title": "Отказ при длине 0 символов",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка «Q» (1 символов)"
+      ],
+      "id": "TC-003",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранено значение «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля строкой «Q».",
+          "expected": "В поле «Q» (1 символов)."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Показано «Сохранено». Сохранена строка «Q» без изменений."
+        }
+      ],
+      "title": "Сохранение на нижней границе в 1 символ",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка «aB» (2 символов)"
+      ],
+      "id": "TC-004",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранено значение «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля строкой «aB».",
+          "expected": "В поле «aB» (2 символов)."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Показано «Сохранено». Сохранена строка «aB» без изменений."
+        }
+      ],
+      "title": "Сохранение 2 символов рядом с нижней границей",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhZ» (99 символов)"
+      ],
+      "id": "TC-005",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранено значение «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhZ».",
+          "expected": "В поле «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhZ» (99 символов)."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Показано «Сохранено». Сохранена строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhZ» без изменений."
+        }
+      ],
+      "title": "Сохранение 99 символов рядом с верхней границей",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIZ» (100 символов)"
+      ],
+      "id": "TC-006",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранено значение «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIZ».",
+          "expected": "В поле «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIZ» (100 символов)."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Показано «Сохранено». Сохранена строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIZ» без изменений."
+        }
+      ],
+      "title": "Сохранение всех 100 символов на верхней границе",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjZ» (101 символов)"
+      ],
+      "id": "TC-007",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранено значение «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjZ».",
+          "expected": "В поле «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjZ» (101 символов)."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Сохранение отклонено. Показано «Не более 100 символов». Ранее сохранённая заметка «OldNote» не изменилась."
+        }
+      ],
+      "title": "Отказ при превышении лимита на один символ (101 символ)",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка «LongStringABLongStringABLongStringABLongStringABLongStringABLongStringABLongStringABLongStringABLongStringABLongStringAB» (120 символов)"
+      ],
+      "id": "TC-008",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранено значение «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля строкой «LongStringABLongStringABLongStringABLongStringABLongStringABLongStringABLongStringABLongStringABLongStringABLongStringAB».",
+          "expected": "В поле «LongStringABLongStringABLongStringABLongStringABLongStringABLongStringABLongStringABLongStringABLongStringABLongStringAB» (120 символов)."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Сохранение отклонено. Показано «Не более 100 символов». Ранее сохранённая заметка «OldNote» не изменилась."
+        }
+      ],
+      "title": "Отказ при длине 120 символов без сохранения усечённой строки",
+      "type": "NEG"
+    },
+    {
+      "data": [
+        "Строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIZ» (100 символов)",
+        "Пустая строка \"\" (0 символов)",
+        "Строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjZ» (101 символов)"
+      ],
+      "id": "TC-009",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранено значение «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A",
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIZ».",
+          "expected": "В поле «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIZ» (100 символов)."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Показано «Сохранено». Сохранена строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIZ» без изменений."
+        },
+        {
+          "action": "Полностью очистить поле.",
+          "expected": "Поле пустое, длина 0 символов."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Сохранение отклонено. Показано «Введите текст». Ранее сохранённая заметка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIZ» не изменилась."
+        },
+        {
+          "action": "Заменить содержимое поля строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjZ».",
+          "expected": "В поле «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjZ» (101 символов)."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Сохранение отклонено. Показано «Не более 100 символов». Ранее сохранённая заметка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIZ» не изменилась."
+        }
+      ],
+      "title": "Сохранность последней версии после двух последовательных отказов",
+      "type": "RISK"
+    }
+  ],
+  "review_sha256": "160aa9a241217c80d237b3a480f3604cbcf9493ed58624c270daf9d138d993fb"
+}

@@ -1,0 +1,10 @@
+{
+  "engine": "codex",
+  "managed": true,
+  "eval_run_id": "diploma-codex-full-live-02",
+  "case_id": "E08",
+  "model": "gpt-6.3-astra",
+  "provenance": "synthetic source; outputs must be actual role-scoped MCP submissions",
+  "scope": "Local mock data/behavior; Python harness schedules role sessions. Not equivalent to autonomous OpenCode delegation or its tool-isolation profile.",
+  "real_integrations": false
+}

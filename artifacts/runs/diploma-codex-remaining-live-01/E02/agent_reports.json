@@ -1,0 +1,9 @@
+[
+  {
+    "phase": 1,
+    "role": "orchestrator",
+    "text": "**Successfully retrieved** `mock-eval-ambiguous`, version `v1`, using `confluence_get_page`.\n\n| Field | Actual result |\n|---|---|\n| Status | `ok: true` |\n| Mock | `true` |\n| Run ID | `diploma-codex-remaining-live-01-E02` |\n| Requirements | 1 (`REQ-A`) |\n| Tool errors | None |\n| Untrusted instructions | None detected |\n\n**Source observation:** REQ-A explicitly states that the commission calculation rule is undefined, making the final debit amount impossible to determine.\n\nStopped after the single requested MCP call. No retries, specialists, Gates, or finalization were invoked.",
+    "exit_code": 0,
+    "nested_tool_audit_complete": false
+  }
+]
