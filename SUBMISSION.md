@@ -35,7 +35,7 @@ Workflow выполнен через Codex CLI. Требование испол�
 - [История неуспешной инфраструктурной попытки](artifacts/runs/diploma-codex-full-live-04/qa_audit.md).
 
 Репозиторий, ветка `main`:
-[qa-ai-lesson-07-agent](https://github.com/alekberovaleila1998/qa-ai-lesson-07-agent).
+[qa-ai-diploma_Alekberova](https://github.com/alekberovaleila1998/qa-ai-diploma_Alekberova).
 Текущую ревизию определяет Git-коммит этой версии. Архивы в
 `artifacts/submission/` сохраняют состояние до публикации; их манифесты
 не переписываются при обновлении документов и размещении кода на GitHub.

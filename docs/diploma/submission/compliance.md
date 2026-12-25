@@ -16,7 +16,7 @@
 | 7. Golden dataset минимум шесть cases | Выполнено | [Suite](../../../evals/diploma/v1/suite.json): 8 логических cases и 10 подслучаев всех перечисленных категорий; fixtures и ожидания отделены от агентных результатов |
 | 8. Автоматизированный eval и LLM-as-a-Judge | Выполнено для Codex | [Runner](../../../scripts/eval_diploma_codex.py), [Judge transport](../../../diploma/codex_transport.py), проверки ожидаемого/запрещённого поведения. В full-live-05 53 workflow-сессии, 10 отдельных Judge, 35 критериев PASS |
 | 9. Артефакты, отчёт и pass rate | Выполнено | [Отчёт](../../../artifacts/runs/diploma-codex-full-live-05/eval_report.md), [результаты](../../../artifacts/runs/diploma-codex-full-live-05/eval_results.json), SQLite, JSONL, prompts, публичные ответы, контексты и [QA-аудит](../../../artifacts/runs/diploma-codex-full-live-05/qa_audit.md) сохранены; ERROR/NOT_RUN входят в знаменатель |
-| Итог: GitHub-репозиторий с системой, тестированием и инструкциями | Выполнено для согласованного мокового режима и Codex | Код, tests, dataset, docs и evidence включены в ветку main [репозитория](https://github.com/alekberovaleila1998/qa-ai-lesson-07-agent). Использование OpenCode оценивается отдельно в первой строке |
+| Итог: GitHub-репозиторий с системой, тестированием и инструкциями | Выполнено для согласованного мокового режима и Codex | Код, tests, dataset, docs и evidence включены в ветку main [репозитория](https://github.com/alekberovaleila1998/qa-ai-diploma_Alekberova). Использование OpenCode оценивается отдельно в первой строке |
 
 Пункты 1–9 реализованы в согласованном режиме, с описанными особенностями
 оркестрации и порядка проектирования. Для полного результата исходного задания

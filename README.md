@@ -1,5 +1,7 @@
 # Диплом — мультиагентная система работы с требованиями
 
+Репозиторий: [qa-ai-diploma_Alekberova](https://github.com/alekberovaleila1998/qa-ai-diploma_Alekberova).
+
 Система получает требования из Confluence mock, анализирует их, проверяет
 Quality Gates, создаёт задачи в Jira mock и тест-кейсы в Qase mock, сохраняет
 артефакты и итоговый отчёт. Три предметных сервиса реализованы локальными
@@ -228,4 +230,4 @@ python3 scripts/check_design_gate.py input/requirements_v2.md "artifacts/runs/${
 
 ### Материалы ДЗ 8
 
-Ссылка для сдачи: [qa-ai-lesson-07-agent](https://github.com/alekberovaleila1998/qa-ai-lesson-07-agent). Актуальные изменения ДЗ 8 опубликованы в ветке `main`; ручные исправления живого v2-запуска отмечены в `artifacts/runs/hw8-v2-live-01/qa_audit.md`. Исторический текстовый пакет ДЗ 7 хранится отдельно и не является результатом ДЗ 8.
+Ссылка для сдачи: [qa-ai-diploma_Alekberova](https://github.com/alekberovaleila1998/qa-ai-diploma_Alekberova). Актуальные изменения ДЗ 8 опубликованы в ветке `main`; ручные исправления живого v2-запуска отмечены в `artifacts/runs/hw8-v2-live-01/qa_audit.md`. Исторический текстовый пакет ДЗ 7 хранится отдельно и не является результатом ДЗ 8.
