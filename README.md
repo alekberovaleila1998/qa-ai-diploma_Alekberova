@@ -1,5 +1,10 @@
 # Диплом — мультиагентная система работы с требованиями
 
+После замечаний преподавателя выполнен [рефакторинг оркестрации и Judge](docs/diploma/orchestration_refactor.md).
+Теперь специалистов выбирает модельный orchestrator через MCP delegate,
+а оценка требует другой модели. Локально прошли 169 тестов; нового живого
+прогона этой архитектуры нет. Метрики full-live-05 ниже относятся к прежней версии.
+
 Репозиторий: [qa-ai-diploma_Alekberova](https://github.com/alekberovaleila1998/qa-ai-diploma_Alekberova).
 
 Система получает требования из Confluence mock, анализирует их, проверяет
@@ -32,7 +37,7 @@ SQLite-моками через MCP. Пользователь подтверди�
 | [Task management agent](profiles/diploma/agents/task-designer.md) | Проектирование задач и связей с требованиями |
 | [Test design agent](profiles/diploma/agents/test-designer.md) | Тестовая модель POS/NEG/BND/RISK и покрытие требований |
 | [Skills](profiles/diploma/.opencode/skills) | Алгоритмы работы, ограничения и правила оформления результатов |
-| [Python-harness](diploma/codex_workflow.py) | Порядок отдельных модельных сессий и передача результатов между этапами |
+| [Runtime](diploma/codex_workflow.py) и [delegate](diploma/delegation.py) | Одна управляющая сессия; специалисты запускаются только по её MCP-вызовам |
 | [MCP-сервер](diploma/mcp_server.py), [моки](diploma/mocks.py), [Gates](diploma/gates.py) | Разделение доступа по ролям, серверный допуск к записи, журнал, идемпотентность и recovery |
 | [Golden dataset](evals/diploma/v1/suite.json), [eval runner](scripts/eval_diploma_codex.py) | 8 логических cases, 10 подслучаев, ожидаемое/запрещённое поведение и отдельный LLM-as-a-Judge |
 
@@ -102,12 +107,13 @@ SQLite и локальные subprocess; модель им не нужна:
 python3 -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-Новый полный eval требует Codex CLI, авторизации вне репозитория, сети и доступа
-к выбранной модели. Он создаёт новые артефакты и расходует квоту модели.
+Новый полный eval требует Codex CLI и, по умолчанию для Judge, OpenCode CLI
+с настроенным провайдером. Задайте WORKFLOW_MODEL и JUDGE_MODEL разными
+доступными моделями. Нужны авторизация вне репозитория и сеть. Он создаёт новые артефакты и расходует квоту модели.
 Замените пример ID на свободный; существующие runs не перезаписывать:
 
 ```bash
-python3 -B scripts/eval_diploma_codex.py --run-id NEW-DIPLOMA-EVAL-ID --cases E01 E02 E03 E04 E05 E06 E07 E08 --model gpt-6.3-astra --judge-model gpt-6.3-astra
+python3 -B scripts/eval_diploma_codex.py --run-id NEW-DIPLOMA-EVAL-ID --cases E01 E02 E03 E04 E05 E06 E07 E08 --model "$WORKFLOW_MODEL" --judge-engine opencode --judge-model "$JUDGE_MODEL"
 ```
 
 Доступность модели нужно проверить в своём окружении. Полные условия и структура

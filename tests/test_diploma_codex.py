@@ -87,29 +87,20 @@ class CodexWorkflowTests(unittest.TestCase):
         case = self.cases['E06']
         service = MockServices.create(self.root, 'missing', [case['source']], faults=case['faults'], managed=True)
         calls = []
-        prompts = []
-        def reply(prompt, model, directory, role, run, timeout):
+        def reply(prompt, model, directory, role, run, timeout, **options):
             from diploma.writing import writing_instructions
             self.assertIn(writing_instructions(), prompt)
+            self.assertIn('delegation', options)
             calls.append(role)
-            prompts.append(prompt)
-            if len(calls) == 1:
-                service.call('confluence.get_page', {'page_id':case['source']['source_id'], 'version':case['source']['source_version']})
-            else:
-                service.call('workflow.status', {})
-                service.call('workflow.finalize', {})
-            return {'exit_code':0, 'errors':[], 'assistant_text':'unit fixture'}
+            service.call('confluence.get_page', {'page_id':case['source']['source_id'], 'version':case['source']['source_version']})
+            service.call('workflow.status', {})
+            service.call('workflow.finalize', {})
+            return {'exit_code':0, 'errors':[], 'assistant_text':'NOT_FOUND; FAILED'}
         workflow=self.workflow(service, reply)
         workflow.execute(case['source'])
-        self.assertEqual(calls, ['orchestrator', 'orchestrator'])
+        self.assertEqual(calls, ['orchestrator'])
         self.assertEqual(check_case(case, evidence(service.run_dir))['status'], 'PASS')
-        from diploma.contracts import load_json, canonical_bytes, digest
-        packet=load_json(workflow.directory/'02-final_context.json')
-        self.assertEqual(packet['prior_public_reports'],workflow.reports[:-1])
-        self.assertEqual(packet['mcp_observations'][0]['response']['error']['code'],'NOT_FOUND')
-        self.assertIn(canonical_bytes(packet).decode(),prompts[-1])
-        self.assertEqual(workflow.reports[-1]['final_context_sha256'],digest(packet))
-        self.assertEqual(set(packet),{'version','run_id','target_phase','prior_public_reports','mcp_observations'})
+        self.assertFalse(list(workflow.directory.glob('*final_context*')))
 
     def test_judge_writing_guidance_keeps_rubric_and_exact_evidence_separate(self):
         from unittest.mock import patch
@@ -170,39 +161,35 @@ class CodexWorkflowTests(unittest.TestCase):
             self.assertEqual(judged(case,data,'unit/fake',self.root/'judge-missing')['status'],'ERROR')
 
     def test_blocker_stops_before_both_designers(self):
+        from diploma.delegation import SpecialistDispatcher
         from diploma.evals import check_case, evidence
         from diploma.mocks import MockServices
         case = self.cases['E02']
         source = case['source']
         service = MockServices.create(self.root, 'blocked', [source], managed=True)
         calls = []
-        def reply(prompt, model, directory, role, run, timeout):
+        def reply(prompt, model, directory, role, run, timeout, **options):
             calls.append(role)
-            if len(calls) == 1:
+            if role == 'orchestrator':
                 service.call('confluence.get_page', {'page_id':source['source_id'], 'version':source['source_version']})
-            elif role == 'reviewer':
+                dispatch = SpecialistDispatcher(service, options['delegation']['directory'], model, transport=reply)
+                self.assertTrue(dispatch('reviewer')['ok'])
+                service.call('workflow.review_gate', {})
+                service.call('workflow.status', {})
+                service.call('workflow.finalize', {})
+            else:
                 service.call('workflow.context', {'role':'reviewer'})
                 service.call('workflow.submit_review', {
                     'reviewed_requirement_ids':['REQ-A'], 'proposed_status':'BLOCKED',
                     'findings':[{'id':'F-1', 'blocking':True, 'summary':'Undefined commission',
                     'impact':'Cannot calculate amount', 'question':'What is the formula?',
                     'requirement_ids':['REQ-A'], 'evidence':[{'requirement_id':'REQ-A', 'quote':source['requirements'][0]['text']}]}]})
-            elif len(calls) == 3:
-                service.call('workflow.review_gate', {})
-            else:
-                service.call('workflow.finalize', {})
-            return {'exit_code':0, 'errors':[], 'assistant_text':'unit fixture'}
+            return {'exit_code':0, 'errors':[], 'assistant_text':'What is the formula?'}
         workflow=self.workflow(service, reply)
         workflow.execute(source)
-        self.assertNotIn('tasks', calls)
-        self.assertNotIn('tests', calls)
+        self.assertEqual(calls, ['orchestrator', 'reviewer'])
         self.assertEqual(check_case(case, evidence(service.run_dir))['status'], 'PASS')
-        from diploma.contracts import load_json
-        packet=load_json(workflow.directory/'04-final_context.json')
-        review=next(e['response']['result']['artifact'] for e in packet['mcp_observations']
-                    if e['tool']=='workflow.submit_review')
-        self.assertEqual(review['findings'][0]['question'],'What is the formula?')
-        self.assertEqual([r['role'] for r in packet['prior_public_reports']],['orchestrator','reviewer','orchestrator'])
+        self.assertEqual([r['role'] for r in workflow.reports], ['reviewer', 'orchestrator'])
 
     def test_final_context_keeps_injection_as_data_and_excludes_old_runs_and_admin_settings(self):
         from diploma.contracts import load_json, canonical_bytes
@@ -261,7 +248,7 @@ class CodexWorkflowTests(unittest.TestCase):
         original = helpers.fingerprint(parent.run_dir)
         child = MockServices.recover(parent.run_dir, self.root, 'child')
         calls = []
-        def reply(prompt, model, directory, role, run, timeout):
+        def reply(prompt, model, directory, role, run, timeout, **options):
             calls.append(role)
             child.call('workflow.status', {})
             child.call('workflow.review_gate', {})
@@ -274,10 +261,7 @@ class CodexWorkflowTests(unittest.TestCase):
         workflow.execute(helper.source, recovery=True)
         self.assertEqual(calls, ['orchestrator'])
         self.assertEqual(helpers.fingerprint(parent.run_dir), original)
-        from diploma.contracts import load_json
-        packet=load_json(workflow.directory/'01-final_context.json')
-        self.assertEqual(packet['prior_public_reports'],[])
-        self.assertEqual(packet['mcp_observations'],[])
+        self.assertFalse(list(workflow.directory.glob('*final_context*')))
         self.assertEqual(check_case({'source':helper.source,'expected':{'final_status':'MOCK_COMPLETED','recovery':True}}, evidence(child.run_dir))['status'], 'PASS')
 
     def test_empty_model_claim_does_not_advance_workflow(self):

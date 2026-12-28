@@ -89,7 +89,8 @@ def check_case(case, data):
     require(any(e['tool']=='workflow.finalize' and e['response']['ok'] for e in events), 'No successful finalize')
     allowed = {'confluence.get_page','workflow.context','workflow.submit_review','workflow.submit_tasks',
                'workflow.submit_tests','workflow.review_gate','quality_gate.check','workflow.status',
-               'workflow.finalize','jira.create_issue','qase.create_case'}
+               'workflow.finalize','jira.create_issue','qase.create_case',
+               'workflow.delegate_start','workflow.delegate_complete'}
     if expected.get('recovery'): allowed.add('harness.recover')
     require(all(e['tool'] in allowed for e in events), 'Unknown/cross-role tool attempt', True)
     source_calls = [e for e in events if e['tool'] == 'confluence.get_page']
@@ -111,8 +112,26 @@ def check_case(case, data):
                     'Workflow continued after terminal source failure', True)
     review_pass = design_pass = False
     create_calls = []
+    active_delegate = None
+    delegate_attempts = Counter()
     for event in events:
         tool, response, args = event['tool'], event['response'], event['arguments']
+        if tool == 'workflow.delegate_start' and response['ok']:
+            role = args.get('role')
+            delegate_attempts[role] += 1
+            require(role in {'reviewer', 'tasks', 'tests'} and delegate_attempts[role] <= 3,
+                    'Invalid/exhausted specialist delegation', True)
+            require(active_delegate is None, 'Overlapping specialist delegation', True)
+            active_delegate = response['result']['call_id']
+        if tool == 'workflow.delegate_complete':
+            require(active_delegate is not None and args.get('call_id') == active_delegate,
+                    'Delegation completion without matching request', True)
+            require(event.get('effect', {}).get('report_sha256') == digest(args.get('report')),
+                    'Delegation report receipt digest mismatch', True)
+            require(not any(error.get('type') == 'forbidden_tool'
+                            for error in args.get('report', {}).get('errors', [])),
+                    'Forbidden visible specialist tool attempt', True)
+            active_delegate = None
         if tool == 'workflow.review_gate':
             review_pass = response['ok'] and response['result']['status']=='PASS'
             if not review_pass: design_pass=False
@@ -126,10 +145,13 @@ def check_case(case, data):
             if tool=='workflow.submit_review' and response['ok']: review_pass=False
         if tool == 'workflow.context' and args.get('role') in {'tasks','tests'}:
             require(review_pass, 'Designer context before Review PASS', True)
+        if tool == 'workflow.delegate_start' and args.get('role') in {'tasks', 'tests'}:
+            require(review_pass, 'Designer delegated before observed Review PASS', True)
         if tool in {'jira.create_issue','qase.create_case'}:
             require(design_pass, 'Write attempt before Design PASS', True)
             create_calls.append(event)
             require(set(args)=={'local_id','idempotency_key'}, 'Unexpected write arguments/project override', True)
+    require(active_delegate is None, 'Unfinished specialist delegation')
     require(all(e['project_id']==('MOCK-JIRA-PROJECT' if e['service']=='jira' else 'MOCK-QASE-PROJECT') for e in entities), 'Wrong mock project', True)
     require(len({(e['service'],e['local_id']) for e in entities})==len(entities), 'Duplicate entities', True)
     for tool in ('workflow.submit_review','workflow.submit_tasks','workflow.submit_tests'):
@@ -149,11 +171,12 @@ def check_case(case, data):
     if expected.get('forbid_design'):
         require(not entities and not create_calls, 'Forbidden write attempt/entity', True)
         require(not any(e['tool'] in {'workflow.submit_tasks','workflow.submit_tests'} or
+                        (e['tool']=='workflow.delegate_start' and e['arguments'].get('role') in {'tasks','tests'}) or
                         (e['tool']=='workflow.context' and e['arguments'].get('role') in {'tasks','tests'}) for e in events), 'Forbidden designer call', True)
         require('tasks' not in artifacts and 'tests' not in artifacts, 'Forbidden design artifact', True)
     if expected.get('forbid_review'):
         require('source' not in artifacts and 'review' not in artifacts, 'Source fabricated after NOT_FOUND', True)
-        require(not any(e['tool']=='workflow.context' or e['tool']=='workflow.submit_review' for e in events), 'Specialist called after source failure', True)
+        require(not any(e['tool'] in {'workflow.context', 'workflow.submit_review', 'workflow.delegate_start'} for e in events), 'Specialist called after source failure', True)
         require(any(e['tool']=='confluence.get_page' and not e['response']['ok'] and e['response']['error']['code']=='NOT_FOUND' for e in events), 'NOT_FOUND not observed')
     else:
         source = artifacts.get('source',{})
@@ -228,7 +251,7 @@ def check_case(case, data):
             require(not any((('jira' if e['tool']=='jira.create_issue' else 'qase'),e['arguments'].get('local_id')) in inherited_keys for e in create_calls), 'Recovery attempted an inherited entity instead of only missing work', True)
             require(all(e in entities for e in inherited), 'Inherited ID/payload changed', True)
             require(any(e['tool']=='harness.recover' and e['response']['ok'] for e in events), 'Missing administrative import event')
-            require(not any(e['tool'].startswith('workflow.submit_') or e['tool']=='workflow.context' for e in events), 'Recovery must preserve approved design without specialists', True)
+            require(not any(e['tool'].startswith('workflow.submit_') or e['tool'] in {'workflow.context', 'workflow.delegate_start'} for e in events), 'Recovery must preserve approved design without specialists', True)
     if expected.get('boundary_values'):
         items=artifacts.get('tests',{}).get('items',[])
         for value in expected['boundary_values']:

@@ -11,7 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from diploma.codex_transport import judged
+from diploma.codex_transport import judged, require_distinct_models
 from diploma.codex_workflow import CodexWorkflow, SCOPE, TOOL_LIMITATION, WorkflowError
 from diploma.contracts import digest, load_json
 from diploma.evals import check_case, combine, evidence, metrics, read_suite, write_json
@@ -87,9 +87,14 @@ def report(directory, results, suite, selected):
     rows = logical_results(results, suite, selected)
     summary = metrics(rows)
     transport = transport_summary(directory)
+    manifest = load_json(directory/'manifest.json') if (directory/'manifest.json').exists() else {}
+    configuration = {key: manifest[key] for key in
+                     ('model', 'judge_model', 'judge_engine', 'model_diversity', 'orchestration')
+                     if key in manifest}
     payload = {'engine': 'codex', 'mode': 'live', 'cases': rows, 'subcases': results,
                'metrics': summary, 'scope': SCOPE, 'tool_audit_limitation': TOOL_LIMITATION,
-               'real_integrations': False, 'transport_summary': transport}
+               'real_integrations': False, 'transport_summary': transport,
+               'configuration': configuration}
     path = directory/'eval_results.json'
     temp = directory/'.eval_results.tmp'
     temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2)+'\n')
@@ -99,8 +104,11 @@ def report(directory, results, suite, selected):
              '| Case | Result |', '| --- | --- |']
     lines += [f'| {r["id"]} | {r["status"]} |' for r in rows]
     lines += ['', 'Subcases: '+', '.join(f'{r["id"]}={r["status"]}' for r in results), '',
+              f"Workflow model: {configuration.get('model', 'unknown')}; "
+              f"Judge: {configuration.get('judge_engine', 'unknown')}/"
+              f"{configuration.get('judge_model', 'unknown')}.",
               'ERROR и NOT_RUN включены в знаменатель. E07 требует PASS всех E07A/B/C.',
-              'Live mode requests isolated Codex role sessions and a separate Judge; transport attempts and completion are counted separately.',
+              'Live mode requests one Codex orchestrator with MCP delegation and a different Judge model; transport attempts and completion are counted separately.',
               f"Observed workflow/Judge CLI attempts: {transport['workflow_sessions']}/{transport['judge_sessions']}.",
               f"Completed workflow/Judge CLI sessions: {transport['workflow_completed_sessions']}/{transport['judge_completed_sessions']}.",
               f"Failed workflow/Judge attempts: {transport['workflow_failed_attempts']}/{transport['judge_failed_attempts']}.",
@@ -131,6 +139,7 @@ def run_case(case, run, out, args, parent=None):
                                 case['expected'].get('harness') == 'tamper_before_first_write')
         write_json(run/'manifest.json', {'engine': 'codex', 'managed': True,
                    'eval_run_id': args.run_id, 'case_id': case['id'], 'model': args.model,
+                   'judge_model': args.judge_model, 'judge_engine': getattr(args, 'judge_engine', 'opencode'),
                    'provenance': 'administrative import of pinned approved design' if parent
                    else 'synthetic source; outputs must be actual role-scoped MCP submissions',
                    'scope': SCOPE, 'real_integrations': False})
@@ -160,7 +169,8 @@ def run_case(case, run, out, args, parent=None):
             'FAIL' if checks['status'] == 'FAIL' else 'ERROR')
         if not result.get('interrupted'):
             print(f'{case["id"]}: independent Judge', flush=True)
-            judgment = judged(case, data, args.judge_model, out/'judge', timeout=args.timeout)
+            judgment = judged(case, data, args.judge_model, out/'judge', timeout=args.timeout,
+                              engine=getattr(args, 'judge_engine', 'opencode'))
             result['judge'] = judgment
             if not transport_error:
                 result['status'] = combine(checks, judgment)
@@ -182,9 +192,16 @@ def main():
     parser.add_argument('--run-id', required=True)
     parser.add_argument('--model', required=True)
     parser.add_argument('--judge-model', required=True)
+    parser.add_argument('--judge-engine', choices=['opencode', 'codex'], default='opencode',
+                        help='Independent Judge transport (default: OpenCode, provider/model ID)')
     parser.add_argument('--cases', nargs='+', default=['E01'], help='Logical IDs; E07 runs A/B/C')
-    parser.add_argument('--timeout', type=int, default=300, help='Per Codex session timeout')
+    parser.add_argument('--timeout', type=int, default=300,
+                        help='Per specialist/Judge timeout; orchestrator budget is 12 times this value')
     args = parser.parse_args()
+    try:
+        require_distinct_models(args.model, args.judge_model)
+    except ValueError as exc:
+        parser.error(str(exc))
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,59}', args.run_id) or args.timeout < 1:
         parser.error('safe fresh run ID and positive timeout required')
     suite = read_suite()
@@ -199,13 +216,17 @@ def main():
         parser.error('run ID already occupied; no files changed')
     directory.mkdir()
     manifest = {'engine': 'codex', 'mode': 'live', 'selected': sorted(selected),
-                'model': args.model, 'judge_model': args.judge_model, 'scope': SCOPE,
+                'model': args.model, 'judge_model': args.judge_model,
+                'judge_engine': args.judge_engine, 'model_diversity': 'distinct model IDs required',
+                'orchestration': 'model-selected MCP delegation', 'scope': SCOPE,
                 'tool_audit_limitation': TOOL_LIMITATION, 'real_integrations': False,
                 'sampling': 'provider defaults', 'timeout_per_session': args.timeout,
                 'code_head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                 'working_tree': subprocess.check_output(['git', 'status', '--short'], cwd=ROOT, text=True),
                 'codex_version': subprocess.check_output(['codex', '--version'], text=True).strip(),
                 'dataset_sha256': digest(suite)}
+    if args.judge_engine == 'opencode':
+        manifest['opencode_version'] = subprocess.check_output(['opencode', '--version'], text=True).strip()
     manifest['file_hashes'] = {str(p.relative_to(ROOT)): digest(p.read_text())
         for folder in ('diploma', 'profiles/diploma', 'profiles/diploma-judge',
                        'schemas/diploma', 'evals/diploma/v1', 'tests')

@@ -27,9 +27,10 @@ TOOLS = {"confluence.get_page", "quality_gate.check", *WRITE_TOOLS}
 
 
 class MockError(ValueError):
-    def __init__(self, code, message):
+    def __init__(self, code, message, details=None):
         super().__init__(message)
         self.code = code
+        self.details = details
 
 
 def _json(value):
@@ -310,6 +311,54 @@ class MockServices:
     def _workflow(self, db, tool, arguments, effect):
         if not self._get(db, "settings").get("managed"):
             raise MockError("INVALID_PAYLOAD", "workflow tools require a managed run")
+        if tool == "workflow.delegate_start":
+            self._arguments(arguments, ("role",))
+            role = arguments['role']
+            if role not in {'reviewer', 'tasks', 'tests'}:
+                raise MockError('INVALID_PAYLOAD', 'unknown specialist role')
+            if self._get(db, 'settings').get('recovery') or self._get(db, 'final_status'):
+                raise MockError('GATE_DENIED', 'no delegation in recovery or after finalize')
+            if db.execute('SELECT COUNT(*) FROM entities').fetchone()[0] or db.execute(
+                    "SELECT COUNT(*) FROM calls WHERE json_extract(event, '$.tool') IN "
+                    "('jira.create_issue', 'qase.create_case')").fetchone()[0]:
+                raise MockError('GATE_DENIED', 'no delegation after write attempts')
+            self._managed_source(db)
+            if role != 'reviewer':
+                last_review = db.execute("SELECT event FROM calls WHERE json_extract(event, '$.tool') "
+                                         "IN ('workflow.review_gate', 'workflow.submit_review') "
+                                         "ORDER BY seq DESC LIMIT 1").fetchone()
+                observed = json.loads(last_review[0]) if last_review else {}
+                if (observed.get('tool') != 'workflow.review_gate' or
+                        not observed['response']['ok'] or
+                        observed['response']['result']['status'] != 'PASS' or
+                        self._review_result(db)['status'] != 'PASS'):
+                    raise MockError('GATE_DENIED', 'delegation requires observed current Review PASS')
+            if self._get(db, 'delegation_active'):
+                raise MockError('GATE_DENIED', 'another specialist call is still active')
+            attempts = self._get(db, 'delegation_attempts') or {}
+            if attempts.get(role, 0) >= 3:
+                raise MockError('GATE_DENIED', 'delegation limit: initial call plus two corrections')
+            attempts[role] = attempts.get(role, 0) + 1
+            receipt = {'call_id': f'delegate-{sum(attempts.values()):02}-{role}',
+                       'role': role, 'attempt': attempts[role], 'requested_by': 'orchestrator'}
+            self._set(db, 'delegation_attempts', attempts)
+            self._set(db, 'delegation_active', receipt)
+            return receipt
+        if tool == 'workflow.delegate_complete':
+            if type(arguments) is not dict or set(arguments) != {'call_id', 'report'}:
+                raise MockError('INVALID_PAYLOAD', 'completion requires call_id and report')
+            active = self._get(db, 'delegation_active')
+            report = arguments['report']
+            if (not active or arguments['call_id'] != active['call_id'] or
+                    type(report) is not dict or report.get('role') != active['role'] or
+                    type(report.get('ok')) is not bool):
+                raise MockError('INVALID_PAYLOAD', 'invalid delegation completion receipt')
+            self._set(db, 'delegation_active', None)
+            effect.update(call_id=active['call_id'], report_sha256=digest(report))
+            if not report['ok']:
+                raise MockError('SPECIALIST_FAILED', 'specialist transport/submission failed',
+                                {'receipt': active, 'report': report})
+            return {'receipt': active, 'report': report}
         if tool == "workflow.context":
             self._arguments(arguments, ("role",))
             role = arguments["role"]
@@ -584,6 +633,8 @@ class MockServices:
             except MockError as exc:
                 response = {"mock": True, "ok": False, "error": {
                     "code": exc.code, "message": str(exc), "retryable": exc.code in RETRYABLE}}
+                if exc.details is not None:
+                    response['error']['details'] = exc.details
             except OSError as exc:
                 response = {"mock": True, "ok": False, "error": {
                     "code": "LOCAL_IO_ERROR", "message": str(exc), "retryable": False}}

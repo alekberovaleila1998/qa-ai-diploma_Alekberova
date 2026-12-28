@@ -14,8 +14,9 @@ diploma, tests и artifacts. Для архива это каталог lesson-07
 3. [Manifest live-версии](../../../artifacts/runs/diploma-codex-full-live-05/manifest.json).
 4. [Локальные 157 unit-тестов](../../../artifacts/runs/diploma-reporting-unit-01/qa_audit.md).
 
-В каталоге eval-case находятся case.json, baseline_evidence.json,
-deterministic.json, agent_reports.json, NN-final_context.json и Judge.
+В сохранённом full-live-05 eval-case находятся case.json, baseline_evidence.json,
+deterministic.json, agent_reports.json, NN-final_context.json и Judge. Новый
+runtime сохраняет delegations/ вместо отдельных финальных контекстов.
 В соседнем managed-run `<eval-id>-<case-id>` находятся SQLite, source/review/
 tasks/tests, tool_calls.jsonl, run_state.json и серверный final_report.md.
 
@@ -46,7 +47,7 @@ SQLite и fcntl. Протокол последнего выполнения со
 python3 -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-Последний фактический результат — 157/157 PASS. Тесты создают временные
+После рефакторинга оркестрации локально прошли 169/169 тестов. Это не живой eval. Тесты создают временные
 файлы/SQLite и запускают локальные Python subprocess для stdio/CLI.
 Фиксированные ответы применяются только как unit test doubles. Наличие
 синтетических FAIL/PASS-строк в stdout тестов runner не означает живой eval.
@@ -59,15 +60,21 @@ python3 -B -m unittest discover -s tests -p 'test_*.py'
 основании успешных unit-тестов. Предыдущий full-live-05 запускался после
 отдельного подтверждения пользователя вне песочницы.
 
+Задать WORKFLOW_MODEL и JUDGE_MODEL реальными доступными ID разных моделей.
+Для JUDGE_MODEL указать provider/model в настроенном OpenCode. Предпочтителен
+другой провайдер/семейство: разные названия и отдельные сессии сами по себе
+не доказывают независимость ошибок. Совпадающий ID отклоняется до записи файлов.
+Доступность моделей и провайдеров новым живым запуском ещё не проверена.
+
 Выбрать новый свободный run ID. Команда ниже использует пример нового ID,
 а не занятый full-live-05:
 
 ```bash
-python3 -B scripts/eval_diploma_codex.py --run-id NEW-DIPLOMA-EVAL-ID --cases E01 E02 E03 E04 E05 E06 E07 E08 --model gpt-6.3-astra --judge-model gpt-6.3-astra
+python3 -B scripts/eval_diploma_codex.py --run-id NEW-DIPLOMA-EVAL-ID --cases E01 E02 E03 E04 E05 E06 E07 E08 --model "$WORKFLOW_MODEL" --judge-engine opencode --judge-model "$JUDGE_MODEL"
 ```
 
-Проверить доступность выбранной модели в своём окружении. Тайм-аут одной
-сессии по умолчанию 300 секунд; полный набор содержит много сессий и расходует
+Проверить доступность выбранной модели в своём окружении. Тайм-аут специалиста и Judge
+по умолчанию 300 секунд; бюджет всей управляющей сессии — 12 таких интервалов; полный набор содержит много сессий и расходует
 доступную квоту. Успех не гарантируется отсутствием ошибок в unit-тестах.
 
 Runner создаст отдельный eval-каталог и managed-runs для подслучаев. Реальные

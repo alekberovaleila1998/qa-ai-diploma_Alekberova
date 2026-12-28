@@ -210,7 +210,7 @@ class OpenCodeRunnerEvidenceTests(unittest.TestCase):
                       patch.object(runner, 'judge') as judge_call,
                       patch.object(runner.subprocess, 'run', return_value=SimpleNamespace(stdout='unit')),
                       patch('sys.argv', ['eval_diploma.py', 'live', '--run-id', 'unit',
-                                         '--model', 'unit/fake', '--judge-model', 'unit/fake']),
+                                         '--model', 'unit/fake', '--judge-model', 'other/judge']),
                       patch('sys.stdout', new_callable=io.StringIO)):
                     self.assertEqual(runner.main(), 1)
                     judge_call.assert_not_called()

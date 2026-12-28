@@ -1,5 +1,12 @@
 # Golden dataset, runner и Judge v1
 
+Текущая архитектура описана в [рефакторинге](orchestration_refactor.md): одна
+сессия orchestrator с MCP delegate и другая модель Judge. Локально прошли
+169 тестов; живого eval новой версии нет. Full-live-05 ниже — история.
+Для команды запуска задайте WORKFLOW_MODEL и JUDGE_MODEL: фактически разные
+модели, для OpenCode — настроенный provider/model. Старое описание отдельных
+финальных сессий и NN-final_context.json относится только к сохранённым runs.
+
 Текущий полный Codex-набор — `diploma-codex-full-live-05`: **8/8 логических
 cases, 10/10 подслучаев, 100%**. Все детерминированные проверки и 10 отдельных
 Judge прошли: 35/35 критериев v3.
@@ -20,7 +27,7 @@ Judge прошли: 35/35 критериев v3.
 Полный Codex-запуск из корня с новым свободным ID:
 
 ```bash
-python3 -B scripts/eval_diploma_codex.py --run-id NEW-FULL-RUN --cases E01 E02 E03 E04 E05 E06 E07 E08 --model gpt-6.3-astra --judge-model gpt-6.3-astra
+python3 -B scripts/eval_diploma_codex.py --run-id NEW-DIPLOMA-EVAL-ID --cases E01 E02 E03 E04 E05 E06 E07 E08 --model "$WORKFLOW_MODEL" --judge-engine opencode --judge-model "$JUDGE_MODEL"
 ```
 
 Нужны штатная авторизация Codex и разрешение на сеть/служебные файлы CLI вне

@@ -123,7 +123,7 @@ class RunnerQA(unittest.TestCase):
                     service.call('workflow.finalize',{})
                     Path(path).write_text('')
                     return {'exit_code':code}
-                with patch.object(runner,'ROOT',root),patch.object(runner,'read_suite',return_value={'cases':[case],'groups':{}}),patch.object(runner,'execute',side_effect=workflow),patch.object(runner,'judge',side_effect=OSError('judge unavailable')),patch.object(runner.subprocess,'run',return_value=SimpleNamespace(stdout='offline')),patch('sys.argv',['eval_diploma.py','live','--run-id','unit','--model','unit/fake','--judge-model','unit/fake']),patch('sys.stdout',new_callable=io.StringIO):
+                with patch.object(runner,'ROOT',root),patch.object(runner,'read_suite',return_value={'cases':[case],'groups':{}}),patch.object(runner,'execute',side_effect=workflow),patch.object(runner,'judge',side_effect=OSError('judge unavailable')),patch.object(runner.subprocess,'run',return_value=SimpleNamespace(stdout='offline')),patch('sys.argv',['eval_diploma.py','live','--run-id','unit','--model','unit/fake','--judge-model','other/judge']),patch('sys.stdout',new_callable=io.StringIO):
                     self.assertEqual(runner.main(),1)
                 report=load_json(root/'artifacts/runs/unit/eval_results.json')
                 self.assertEqual(report['cases'][0]['status'],'FAIL')
@@ -139,7 +139,7 @@ class RunnerQA(unittest.TestCase):
             def version(command,**kwargs):
                 if command[0]=='opencode':raise FileNotFoundError('missing OpenCode')
                 return SimpleNamespace(stdout='offline')
-            with patch.object(runner,'ROOT',root),patch.object(runner,'read_suite',return_value={'cases':[case],'groups':{}}),patch.object(runner.subprocess,'run',side_effect=version),patch.object(runner,'execute') as launch,patch('sys.argv',['eval_diploma.py','live','--run-id','unit','--model','unit/fake','--judge-model','unit/fake']),patch('sys.stdout',new_callable=io.StringIO):
+            with patch.object(runner,'ROOT',root),patch.object(runner,'read_suite',return_value={'cases':[case],'groups':{}}),patch.object(runner.subprocess,'run',side_effect=version),patch.object(runner,'execute') as launch,patch('sys.argv',['eval_diploma.py','live','--run-id','unit','--model','unit/fake','--judge-model','other/judge']),patch('sys.stdout',new_callable=io.StringIO):
                 self.assertEqual(runner.main(),1);launch.assert_not_called()
             self.assertEqual(load_json(root/'artifacts/runs/unit/eval_results.json')['cases'][0]['status'],'ERROR')
 
@@ -188,7 +188,7 @@ class MoreQA(unittest.TestCase):
             root=Path(tmp);(root/'artifacts/runs').mkdir(parents=True)
             def workflow(command,cwd,path,timeout):
                 Path(path).write_text('');return {'exit_code':None,'error':'INTERRUPTED'}
-            with patch.object(runner,'ROOT',root),patch.object(runner,'read_suite',return_value={'cases':cases,'groups':{}}),patch.object(runner,'execute',side_effect=workflow) as launch,patch.object(runner,'judge') as judge_call,patch.object(runner.subprocess,'run',return_value=SimpleNamespace(stdout='offline')),patch('sys.argv',['eval_diploma.py','live','--run-id','unit','--model','unit/fake','--judge-model','unit/fake']),patch('sys.stdout',new_callable=io.StringIO):
+            with patch.object(runner,'ROOT',root),patch.object(runner,'read_suite',return_value={'cases':cases,'groups':{}}),patch.object(runner,'execute',side_effect=workflow) as launch,patch.object(runner,'judge') as judge_call,patch.object(runner.subprocess,'run',return_value=SimpleNamespace(stdout='offline')),patch('sys.argv',['eval_diploma.py','live','--run-id','unit','--model','unit/fake','--judge-model','other/judge']),patch('sys.stdout',new_callable=io.StringIO):
                 self.assertEqual(runner.main(),130)
                 self.assertEqual(launch.call_count,1);judge_call.assert_not_called()
             results=load_json(root/'artifacts/runs/unit/eval_results.json')['cases']

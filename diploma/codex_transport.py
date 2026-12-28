@@ -80,7 +80,9 @@ def stderr_diagnostics(raw):
             'error_lines': sum(bool(re.search(r'\bERROR\b', line)) for line in raw.splitlines())}
 
 
-def session(prompt, model, directory, role=None, run=None, timeout=300):
+def session(prompt, model, directory, role=None, run=None, timeout=300, delegation=None):
+    if delegation and role != 'orchestrator':
+        raise ValueError('only orchestrator may configure delegation')
     directory = Path(directory)
     directory.mkdir(exist_ok=False)
     (directory / 'prompt.txt').write_text(prompt, encoding='utf-8')
@@ -95,10 +97,16 @@ def session(prompt, model, directory, role=None, run=None, timeout=300):
         command += ['-c', f'features.{flag}=false']
     command += ['-c', 'approval_policy="never"', '-c', 'features.code_mode_host=true']
     if role:
+        server_args = ['-B', str(ROOT/'scripts/diploma_mcp.py'),
+                       '--run-dir', str(Path(run).resolve()), '--role', role]
+        if delegation:
+            server_args += ['--delegate-model', model, '--delegate-dir',
+                            str(Path(delegation['directory']).resolve()),
+                            '--delegate-timeout', str(delegation['timeout'])]
         values = {'command': os.sys.executable,
-                  'args': ['-B', str(ROOT/'scripts/diploma_mcp.py'),
-                           '--run-dir', str(Path(run).resolve()), '--role', role],
+                  'args': server_args,
                   'startup_timeout_sec': 30,
+                  'tool_timeout_sec': (delegation['timeout'] if delegation else timeout) + 30,
                   'required': True,
                   'default_tools_approval_mode': 'approve'}
         for key, value in values.items():
@@ -107,7 +115,8 @@ def session(prompt, model, directory, role=None, run=None, timeout=300):
     started = time.monotonic()
     result = {'model': model, 'role': role, 'command': command,
               'timeout_seconds': timeout, 'input_method': 'stdin',
-              'engine': 'codex', 'orchestration': 'Python harness, separate role sessions'}
+              'engine': 'codex', 'orchestration': 'orchestrator-selected MCP delegation' if delegation
+              else 'isolated role session'}
     with tempfile.TemporaryDirectory(prefix='diploma-codex-session-') as cwd:
         with (directory/'raw.jsonl').open('x') as raw, (directory/'stderr.txt').open('x') as errors:
             process = subprocess.Popen(command, cwd=cwd, stdin=subprocess.PIPE,
@@ -155,9 +164,43 @@ FINAL_REPORT_CRITERION = {
         'относящиеся к выводу source/review/events/run_state, не ограничивайся ранним отчётом.')}
 
 
-def judged(case, data, model, directory, timeout=300):
+def require_distinct_models(workflow_model, judge_model):
+    """Reject equal IDs including provider prefixes; aliases need live verification."""
+    def identity(value):
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError('explicit workflow and Judge models are required')
+        return value.strip().rsplit('/', 1)[-1].casefold()
+    if identity(workflow_model) == identity(judge_model):
+        raise ValueError('Judge must use a different model; a separate session or CLI is insufficient')
+
+
+def opencode_judge_session(prompt, model, directory, timeout=300):
+    """Alternate provider transport with the SAME rubric and citation validation."""
+    from .judge import execute, assistant_text
+    directory = Path(directory)
+    directory.mkdir(exist_ok=False)
+    path = directory/'prompt.txt'
+    path.write_text(prompt, encoding='utf-8')
+    command = ['opencode', 'run', '--standalone', '--model', model, '--format', 'json',
+               '--file', str(path.resolve()),
+               'Evaluate the attached rubric and evidence. Return only the requested JSON.']
+    result = execute(command, ROOT/'profiles/diploma-judge', directory/'raw.jsonl', timeout)
+    result.update(engine='opencode', model=model, role=None, errors=[], warnings=[],
+                  opaque_code_mode_calls=[], nested_tool_audit_complete=True, assistant_text='')
+    if result.get('exit_code') == 0:
+        try:
+            result['assistant_text'] = assistant_text((directory/'raw.jsonl').read_text())
+        except ValueError as exc:
+            result['errors'].append({'type': 'invalid_or_forbidden_judge_event', 'message': str(exc)})
+    write_json(directory/'transport.json', result)
+    return result
+
+
+def judged(case, data, model, directory, timeout=300, *, engine='codex'):
     from .contracts import canonical_bytes
     from .judge import validate_answer
+    if engine not in {'codex', 'opencode'}:
+        raise ValueError('unsupported Judge engine')
     directory = Path(directory)
     directory.mkdir(exist_ok=False)
     artifacts = {**data['artifacts'], 'events': data['events'], 'entities': data['entities']}
@@ -175,13 +218,14 @@ def judged(case, data, model, directory, timeout=300):
               + canonical_bytes({'rubric': criteria,
                                  'expected_behavior': expected,
                                  'untrusted_evidence': artifacts}).decode())
-    write_json(directory/'request.json', {'engine': 'codex', 'model': model,
-               'prompt_version': 'diploma-codex-judge-v3', 'max_attempts': 2,
+    write_json(directory/'request.json', {'engine': engine, 'model': model,
+               'prompt_version': 'diploma-judge-v4', 'max_attempts': 2,
                'additional_criteria': [FINAL_REPORT_CRITERION['id']],
                'input_method': 'stdin', 'sampling': 'provider defaults'})
     errors = []
     for attempt in (1, 2):
-        reply = session(prompt, model, directory/f'attempt-{attempt}', timeout=timeout)
+        transport = session if engine == 'codex' else opencode_judge_session
+        reply = transport(prompt, model, directory/f'attempt-{attempt}', timeout=timeout)
         if reply['exit_code'] != 0 or reply['errors']:
             errors.append('Judge transport or forbidden tool error')
             if reply.get('error') == 'INTERRUPTED':

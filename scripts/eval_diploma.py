@@ -15,6 +15,7 @@ from diploma.evals import DATASET, check_case, combine, evidence, metrics, read_
 from diploma.gates import evaluate_directory
 from diploma.judge import execute, judge, workflow_public_reports
 from diploma.mocks import MockServices
+from diploma.codex_transport import require_distinct_models
 
 
 def report(directory, results, mode):
@@ -46,6 +47,11 @@ def main():
     if args.timeout<1: parser.error('--timeout must be positive')
     if args.mode=='live' and (not args.model or not args.judge_model):
         parser.error('live requires --model and --judge-model')
+    if args.mode == 'live':
+        try:
+            require_distinct_models(args.model, args.judge_model)
+        except ValueError as exc:
+            parser.error(str(exc))
     logical={c['id'] for c in suite['cases'] if not c['id'].startswith('E07')}|set(suite['groups'])
     selected=set(args.cases or logical)
     if selected-logical: parser.error('Unknown logical case IDs')

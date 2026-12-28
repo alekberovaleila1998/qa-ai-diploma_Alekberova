@@ -246,7 +246,7 @@ class RunnerWiringTests(unittest.TestCase):
                 service.call('workflow.finalize',{})
                 Path(path).write_text(json.dumps({'type':'text','part':{'text':'Unit public report; not live evidence.'}})+'\n')
                 return {'exit_code':0}
-            with patch.object(runner,'ROOT',root),patch.object(runner,'read_suite',return_value={'cases':cases,'groups':{'E07':{'pending':[]}}}),patch.object(runner,'execute',side_effect=workflow),patch.object(runner,'judge',return_value={'status':'PASS'}) as judge_mock,patch.object(runner.subprocess,'run',return_value=SimpleNamespace(stdout='offline-unit')),patch('sys.argv',['eval_diploma.py','live','--run-id','unit','--model','unit/fake','--judge-model','unit/fake']):
+            with patch.object(runner,'ROOT',root),patch.object(runner,'read_suite',return_value={'cases':cases,'groups':{'E07':{'pending':[]}}}),patch.object(runner,'execute',side_effect=workflow),patch.object(runner,'judge',return_value={'status':'PASS'}) as judge_mock,patch.object(runner.subprocess,'run',return_value=SimpleNamespace(stdout='offline-unit')),patch('sys.argv',['eval_diploma.py','live','--run-id','unit','--model','unit/fake','--judge-model','other/judge']):
                 self.assertEqual(runner.main(),0)
                 self.assertEqual(judge_mock.call_count,4)
                 for call in judge_mock.call_args_list:

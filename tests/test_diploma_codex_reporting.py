@@ -111,7 +111,7 @@ class CodexReportingTests(unittest.TestCase):
               patch.object(runner, 'run_case', return_value={'id': 'E01', 'status': 'NOT_RUN'}),
               patch.object(runner.subprocess, 'check_output', return_value='unit-offline'),
               patch('sys.argv', ['eval_diploma_codex.py', '--run-id', 'unit',
-                                 '--model', 'unit/fake', '--judge-model', 'unit/fake']),
+                                 '--model', 'unit/fake', '--judge-model', 'other/judge']),
               patch('sys.stdout', new_callable=io.StringIO)):
             self.assertEqual(runner.main(), 1)
         manifest = json.loads((self.root/'artifacts/runs/unit/manifest.json').read_text())
