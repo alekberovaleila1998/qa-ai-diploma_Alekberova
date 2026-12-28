@@ -21,10 +21,23 @@ class CodexEventsTests(unittest.TestCase):
         self.assertFalse(result['nested_tool_audit_complete'])
 
     def test_judge_cannot_call_a_wrapper(self):
-        result = parse_events(trace({'type': 'item.completed', 'item': {
-            'id': 'call-1', 'type': 'tool_call', 'tool': 'exec'}},
-            {'type': 'turn.completed'}), None)
-        self.assertEqual(result['errors'][0]['type'], 'forbidden_tool')
+        for name in ('exec', 'wait'):
+            result = parse_events(trace({'type': 'item.completed', 'item': {
+                'id': 'call-1', 'type': 'tool_call', 'tool': name}},
+                {'type': 'turn.completed'}), None)
+            self.assertEqual(result['errors'][0]['type'], 'forbidden_tool')
+
+    def test_workflow_may_wait_for_long_running_code_mode_delegation(self):
+        result = parse_events(trace(
+            {'type': 'item.started', 'item': {'id': 'child', 'type': 'mcp_tool_call',
+                'server': 'diploma', 'tool': 'delegate', 'arguments': {'role': 'tests'}}},
+            {'type': 'item.completed', 'item': {'id': 'child', 'type': 'mcp_tool_call',
+                'server': 'diploma', 'tool': 'delegate', 'arguments': {'role': 'tests'}}},
+            {'type': 'item.completed', 'item': {'id': 'wrapper-wait', 'type': 'tool_call', 'tool': 'wait'}},
+            {'type': 'turn.completed'}), 'orchestrator')
+        self.assertEqual(result['errors'], [])
+        self.assertEqual(result['opaque_code_mode_calls'], ['wrapper-wait'])
+        self.assertFalse(result['nested_tool_audit_complete'])
 
     def test_command_or_file_change_fails_even_for_workflow(self):
         for kind in ('command_execution', 'file_change', 'web_search'):

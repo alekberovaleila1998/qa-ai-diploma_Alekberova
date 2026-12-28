@@ -1,0 +1,5 @@
+{
+  "purpose": "live Judge connectivity probe only; not an eval case",
+  "engine": "opencode",
+  "model": "openrouter/anthropic/claude-sonnet-4.6"
+}

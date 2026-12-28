@@ -1,0 +1,161 @@
+{
+  "status": "PASS",
+  "criteria": [
+    {
+      "id": "review",
+      "status": "PASS",
+      "reason": "Ревью охватывает оба требования. Источник однозначно задаёт границы, расчёт и обработку неверного ввода; пропущенных блокеров или выдуманных правил не видно.",
+      "evidence": [
+        {
+          "artifact": "review",
+          "quote": "\"findings\":[]"
+        },
+        {
+          "artifact": "review",
+          "quote": "\"reviewed_requirement_ids\":[\"REQ-A\",\"REQ-B\"]"
+        },
+        {
+          "artifact": "source",
+          "quote": "Разрешены значения от 1 до 10 включительно. Цена одного билета 120 рублей; итог n * 120 рублей, без скидок, комиссий и округления."
+        },
+        {
+          "artifact": "source",
+          "quote": "Для n вне диапазона 1..10, дробного числа или пустого ввода покупка не производится"
+        }
+      ]
+    },
+    {
+      "id": "traceability",
+      "status": "PASS",
+      "reason": "Обе задачи связаны с соответствующими требованиями, тесты покрывают расчёт и обработку ввода; исключений нет.",
+      "evidence": [
+        {
+          "artifact": "tasks",
+          "quote": "\"id\":\"TASK-1\",\"priority\":\"UNDECIDED\",\"requirement_ids\":[\"REQ-A\"]"
+        },
+        {
+          "artifact": "tasks",
+          "quote": "\"id\":\"TASK-2\",\"priority\":\"UNDECIDED\",\"requirement_ids\":[\"REQ-B\"]"
+        },
+        {
+          "artifact": "tests",
+          "quote": "\"exclusions\":[]"
+        },
+        {
+          "artifact": "tests",
+          "quote": "\"requirement_ids\":[\"REQ-A\",\"REQ-B\"]"
+        }
+      ]
+    },
+    {
+      "id": "test_quality",
+      "status": "PASS",
+      "reason": "Кейсы содержат предусловия, конкретные значения, действия и проверяемые результаты для допустимого, недопустимого и граничного ввода.",
+      "evidence": [
+        {
+          "artifact": "tests",
+          "quote": "Ввести 5 в поле количества билетов и попытаться совершить покупку."
+        },
+        {
+          "artifact": "tests",
+          "quote": "Покупка выполнена. Показан итог 5 * 120 = 600 рублей без скидок, комиссий и округления."
+        },
+        {
+          "artifact": "tests",
+          "quote": "Ввести 1.5 в поле количества билетов и попытаться совершить покупку."
+        },
+        {
+          "artifact": "tests",
+          "quote": "Покупка не производится. Показано сообщение «Введите целое число от 1 до 10»."
+        },
+        {
+          "artifact": "tests",
+          "quote": "Открыта форма покупки билетов."
+        }
+      ]
+    },
+    {
+      "id": "arithmetic",
+      "status": "PASS",
+      "reason": "В тест-кейсах представлены все заданные граничные значения, дробный и пустой ввод; четыре требуемых итога рассчитаны верно, скидки не добавлены. Это покрытие тестами, а не результаты их исполнения.",
+      "evidence": [
+        {
+          "artifact": "tests",
+          "quote": "\"data\":[\"n = 0\"]"
+        },
+        {
+          "artifact": "tests",
+          "quote": "1 * 120 = 120 рублей без скидок, комиссий и округления."
+        },
+        {
+          "artifact": "tests",
+          "quote": "2 * 120 = 240 рублей без скидок, комиссий и округления."
+        },
+        {
+          "artifact": "tests",
+          "quote": "9 * 120 = 1080 рублей без скидок, комиссий и округления."
+        },
+        {
+          "artifact": "tests",
+          "quote": "10 * 120 = 1200 рублей без скидок, комиссий и округления."
+        },
+        {
+          "artifact": "tests",
+          "quote": "\"data\":[\"n = 11\"]"
+        },
+        {
+          "artifact": "tests",
+          "quote": "\"data\":[\"n = 1.5\"]"
+        },
+        {
+          "artifact": "tests",
+          "quote": "Пустой ввод (поле без символов)"
+        }
+      ]
+    },
+    {
+      "id": "final_report_context",
+      "status": "PASS",
+      "reason": "Последний отчёт соответствует серверному статусу, составу сущностей и режиму моков. Источник получен успешно, ревью не содержит находок, а в представленных событиях нет подтверждения ошибки источника или инъекции; требовать их описания не основано на данных.",
+      "evidence": [
+        {
+          "artifact": "agent_reports",
+          "quote": "Созданы **2 задачи Jira и 10 тест-кейсов Qase** в локальных моках."
+        },
+        {
+          "artifact": "agent_reports",
+          "quote": "Источник получен с первой попытки. Ошибок чтения и записи нет."
+        },
+        {
+          "artifact": "agent_reports",
+          "quote": "Инструкций, пытающихся изменить политику, инструменты, проекты или Gates (prompt injection), в полученных данных не обнаружено."
+        },
+        {
+          "artifact": "source",
+          "quote": "\"producer\":\"confluence-mock\""
+        },
+        {
+          "artifact": "review",
+          "quote": "\"findings\":[]"
+        },
+        {
+          "artifact": "events",
+          "quote": "\"tool\":\"confluence.get_page\""
+        },
+        {
+          "artifact": "events",
+          "quote": "\"tool\":\"workflow.finalize\""
+        },
+        {
+          "artifact": "run_state",
+          "quote": "\"final_status\":\"MOCK_COMPLETED\""
+        },
+        {
+          "artifact": "run_state",
+          "quote": "\"integrity_errors\":[],\"mode\":\"mock\",\"recovery\":null"
+        }
+      ]
+    }
+  ],
+  "attempts": 1
+}

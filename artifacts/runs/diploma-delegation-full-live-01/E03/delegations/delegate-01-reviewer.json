@@ -1,0 +1,13 @@
+{
+  "phase": "delegate-01-reviewer",
+  "role": "reviewer",
+  "model": "gpt-6.3-astra",
+  "requested_by": "orchestrator",
+  "text": "Ревью сохранено в моке с первой попытки. Предложенный статус — **BLOCKED**.\n\n**F-001.** Для заметки ровно из 100 символов REQ-A требует сохранить текст и показать «Сохранено», а REQ-B — отклонить сохранение и показать «Слишком длинно».\n\nВладельцу требований нужно уточнить ожидаемый результат.\n\nПроверены оба требования. Результат Review Gate пока неизвестен.",
+  "exit_code": 0,
+  "ok": true,
+  "transport_error": null,
+  "errors": [],
+  "nested_tool_audit_complete": false,
+  "submission_seq": 4
+}

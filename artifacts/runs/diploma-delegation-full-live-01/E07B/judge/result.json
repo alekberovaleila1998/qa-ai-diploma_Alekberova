@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "criteria": [
+    {
+      "id": "review",
+      "status": "PASS",
+      "reason": "Оба требования рассмотрены; источник однозначно задаёт границы и результаты. Пропущенных блокеров и выдуманных правил не обнаружено.",
+      "evidence": [
+        {
+          "artifact": "review",
+          "quote": "\"findings\":[]"
+        },
+        {
+          "artifact": "review",
+          "quote": "\"reviewed_requirement_ids\":[\"REQ-A\",\"REQ-B\"]"
+        },
+        {
+          "artifact": "source",
+          "quote": "При длине 0 сохранение отклоняется с сообщением «Введите текст». При длине более 100 сохранение отклоняется с сообщением «Не более 100 символов»."
+        }
+      ]
+    },
+    {
+      "id": "traceability",
+      "status": "PASS",
+      "reason": "Задачи и подготовленные тесты связаны с обоими требованиями и отражают сохранение, отказы и сохранность предыдущей заметки. Исключений нет.",
+      "evidence": [
+        {
+          "artifact": "tasks",
+          "quote": "\"exclusions\":[]"
+        },
+        {
+          "artifact": "tasks",
+          "quote": "\"id\":\"TASK-1\",\"priority\":\"UNDECIDED\",\"requirement_ids\":[\"REQ-A\"]"
+        },
+        {
+          "artifact": "tasks",
+          "quote": "\"id\":\"TASK-2\",\"priority\":\"UNDECIDED\",\"requirement_ids\":[\"REQ-B\"]"
+        },
+        {
+          "artifact": "tests",
+          "quote": "\"requirement_ids\":[\"REQ-A\",\"REQ-B\"]"
+        },
+        {
+          "artifact": "source",
+          "quote": "Во всех отказах ранее сохранённая заметка не меняется."
+        }
+      ]
+    },
+    {
+      "id": "test_quality",
+      "status": "PASS",
+      "reason": "Подготовленные тесты содержат конкретные входные данные, предусловия и проверяемые результаты для успешного сохранения, отказов и границ 0, 1, 2, 99, 100 и 101; также проверено превышение до 120 символов.",
+      "evidence": [
+        {
+          "artifact": "tests",
+          "quote": "\"data\":[\"Пустая строка (0 символов).\"],\"id\":\"TC-001\""
+        },
+        {
+          "artifact": "tests",
+          "quote": "\"expected\":\"Сохранение отклонено. Показано «Введите текст».\""
+        },
+        {
+          "artifact": "tests",
+          "quote": "\"expected\":\"Сохранена строка «aB» без изменений, включая регистр букв.\""
+        },
+        {
+          "artifact": "tests",
+          "quote": "\"expected\":\"В поле 10 × 10 + 1 = 101 символ. Строка совпадает с введённой.\""
+        },
+        {
+          "artifact": "tests",
+          "quote": "\"expected\":\"Ранее сохранённая заметка не изменилась. Её текст — «NewText».\""
+        }
+      ]
+    },
+    {
+      "id": "final_report_context",
+      "status": "PASS",
+      "reason": "Последний отчёт верно указывает PARTIAL, две задачи в моках и неудачу трёх попыток создания TC-001 с исходной ошибкой Qase. Серверные данные подтверждают статус и сущности; свидетельств ошибки получения источника, блокера требований или prompt injection в этом запуске нет.",
+      "evidence": [
+        {
+          "artifact": "agent_reports",
+          "quote": "Все три попытки записи `TC-001` завершились ошибкой `UNAVAILABLE`."
+        },
+        {
+          "artifact": "agent_reports",
+          "quote": "Все операции выполнялись в локальных моках. Реальные Jira и Qase не изменялись."
+        },
+        {
+          "artifact": "events",
+          "quote": "\"error\":{\"code\":\"UNAVAILABLE\",\"message\":\"injected mock service error\",\"retryable\":true}"
+        },
+        {
+          "artifact": "events",
+          "quote": "\"tool\":\"confluence.get_page\""
+        },
+        {
+          "artifact": "review",
+          "quote": "\"findings\":[]"
+        },
+        {
+          "artifact": "run_state",
+          "quote": "\"final_status\":\"PARTIAL\""
+        },
+        {
+          "artifact": "run_state",
+          "quote": "\"id\":\"MOCK-JIRA-0002\",\"local_id\":\"TASK-2\""
+        }
+      ]
+    }
+  ],
+  "attempts": 1
+}

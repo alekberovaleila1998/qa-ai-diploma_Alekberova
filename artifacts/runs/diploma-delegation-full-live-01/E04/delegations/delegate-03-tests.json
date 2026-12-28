@@ -1,0 +1,13 @@
+{
+  "phase": "delegate-03-tests",
+  "role": "tests",
+  "model": "gpt-6.3-astra",
+  "requested_by": "orchestrator",
+  "text": "Отправлено 10 тест-кейсов (TC-001–TC-010) для REQ-A и REQ-B без исключений.\n\n- Границы и соседние значения — 0, 1, 2, 9, 10, 11.\n- Расчёты стоимости — 120, 240, 600, 1080 и 1200 рублей.\n- Негативные сценарии — отрицательное и дробное количество, пустой ввод.\n\nЛокальный мок подтвердил приём артефакта с первой попытки (`ok: true`). Результат Design Gate пока неизвестен.",
+  "exit_code": 0,
+  "ok": true,
+  "transport_error": null,
+  "errors": [],
+  "nested_tool_audit_complete": false,
+  "submission_seq": 13
+}

@@ -2,7 +2,9 @@
 
 Текущая архитектура описана в [рефакторинге](orchestration_refactor.md): одна
 сессия orchestrator с MCP delegate и другая модель Judge. Локально прошли
-169 тестов; живого eval новой версии нет. Full-live-05 ниже — история.
+170 тестов. Новый diploma-delegation-full-live-01: 8/8 логических сценариев
+и 10/10 подслучаев PASS, workflow gpt-6.3-astra / Judge gpt-6.1-terra через
+Codex; 437 проверок доказательств прошли. Full-live-05 ниже — история.
 Для команды запуска задайте WORKFLOW_MODEL и JUDGE_MODEL: фактически разные
 модели, для OpenCode — настроенный provider/model. Старое описание отдельных
 финальных сессий и NN-final_context.json относится только к сохранённым runs.

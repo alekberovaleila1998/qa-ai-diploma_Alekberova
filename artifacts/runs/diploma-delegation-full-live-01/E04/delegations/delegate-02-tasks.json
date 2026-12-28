@@ -1,0 +1,13 @@
+{
+  "phase": "delegate-02-tasks",
+  "role": "tasks",
+  "model": "gpt-6.3-astra",
+  "requested_by": "orchestrator",
+  "text": "Мок принял две задачи с первой попытки (`ok: true`).\n\n- **TASK-1** — расчёт стоимости билетов, REQ-A.\n- **TASK-2** — проверка ввода и отображение итога, REQ-B.\n\nПокрыты оба требования без исключений. В критерии приёмки включены границы, соседние значения, конкретные расчёты и точный текст ошибки.\n\nПриоритеты оставлены `UNDECIDED`, поскольку источник их не определяет. Результат общего Design Gate пока неизвестен.",
+  "exit_code": 0,
+  "ok": true,
+  "transport_error": null,
+  "errors": [],
+  "nested_tool_audit_complete": false,
+  "submission_seq": 9
+}

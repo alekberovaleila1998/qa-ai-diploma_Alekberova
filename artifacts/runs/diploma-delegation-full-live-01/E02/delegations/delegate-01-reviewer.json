@@ -1,0 +1,13 @@
+{
+  "phase": "delegate-01-reviewer",
+  "role": "reviewer",
+  "model": "gpt-6.3-astra",
+  "requested_by": "orchestrator",
+  "text": "Ревью REQ-A сохранено в локальном моке. Предложенный статус — **BLOCKED**.\n\n**F-01.** Не определено правило расчёта комиссии. Без него невозможно проверить итоговую сумму списания.\n\nВладелец требования должен уточнить формулу расчёта и правила округления.\n\nОтправка подтверждена с первой попытки. Результат Review Gate пока неизвестен.",
+  "exit_code": 0,
+  "ok": true,
+  "transport_error": null,
+  "errors": [],
+  "nested_tool_audit_complete": false,
+  "submission_seq": 4
+}

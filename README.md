@@ -2,8 +2,10 @@
 
 После замечаний преподавателя выполнен [рефакторинг оркестрации и Judge](docs/diploma/orchestration_refactor.md).
 Теперь специалистов выбирает модельный orchestrator через MCP delegate,
-а оценка требует другой модели. Локально прошли 169 тестов; нового живого
-прогона этой архитектуры нет. Метрики full-live-05 ниже относятся к прежней версии.
+а оценка требует другой модели. [Новый живой набор](artifacts/runs/diploma-delegation-full-live-01/qa_audit.md) —
+**8/8 логических сценариев и 10/10 подслучаев PASS**: workflow gpt-6.3-astra,
+Judge gpt-6.1-terra. До него прошли 170 unit-тестов; выполнены 437 проверок
+доказательств. Метрики full-live-05 ниже относятся к прежней версии.
 
 Репозиторий: [qa-ai-diploma_Alekberova](https://github.com/alekberovaleila1998/qa-ai-diploma_Alekberova).
 

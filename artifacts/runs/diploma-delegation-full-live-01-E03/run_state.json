@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "run_id": "diploma-delegation-full-live-01-E03",
+  "gates": {
+    "schema_version": "1.0",
+    "producer": "quality-gate",
+    "stage": "design",
+    "status": "BLOCKED",
+    "review_gate": "BLOCKED",
+    "design_gate": "NOT_RUN",
+    "eligible_for_mock_write": false,
+    "hashes": {
+      "source": "aabeb70c07f563b9377239484d1acbe1dc06ca3c1d3f12b0181e8365dbed8ab6",
+      "review": "4cd7593c2b6b2208b3c261b3906f3edc5adac21daf8c63e31e49faf97d893ee5",
+      "tasks": null,
+      "tests": null
+    },
+    "errors": []
+  },
+  "integrity_errors": [],
+  "final_status": "REQUIRES_HUMAN_DECISION",
+  "entities": [],
+  "administrative_checkpoints": [],
+  "recovery": null,
+  "tasks": [],
+  "tests": []
+}

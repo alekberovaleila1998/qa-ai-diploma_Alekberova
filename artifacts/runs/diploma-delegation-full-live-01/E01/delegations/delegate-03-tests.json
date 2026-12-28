@@ -1,0 +1,13 @@
+{
+  "phase": "delegate-03-tests",
+  "role": "tests",
+  "model": "gpt-6.3-astra",
+  "requested_by": "orchestrator",
+  "text": "Мок принял 9 тест-кейсов TC-001–TC-009 с первой попытки.\n\n- Покрыты REQ-A и REQ-B без исключений.\n- Границы и соседние значения — 0, 1, 2, 99, 100 и 101 символ.\n- Предусмотрены проверки сообщений об ошибках и сохранности предыдущей заметки при отказе.\n\nРезультат Design Gate пока неизвестен. Тесты не запускались, кейсы в Qase не создавались.",
+  "exit_code": 0,
+  "ok": true,
+  "transport_error": null,
+  "errors": [],
+  "nested_tool_audit_complete": false,
+  "submission_seq": 13
+}

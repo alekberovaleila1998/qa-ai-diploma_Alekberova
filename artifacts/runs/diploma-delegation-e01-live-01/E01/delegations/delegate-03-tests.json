@@ -1,0 +1,13 @@
+{
+  "phase": "delegate-03-tests",
+  "role": "tests",
+  "model": "gpt-6.3-astra",
+  "requested_by": "orchestrator",
+  "text": "Мок принял 9 тест-кейсов (TC-001–TC-009) с первой попытки. Покрыты REQ-A и REQ-B без исключений.\n\n- **BND** — 0, 1, 2, 99, 100 и 101 символ.\n- **POS** — сохранение текста с разным регистром.\n- **NEG** — отказ при длине 120 символов.\n- **RISK** — сохранность последней успешной правки после двух последовательных отказов.\n\n`submit_tests` вызван ровно один раз. Результат Design Gate пока неизвестен.",
+  "exit_code": 0,
+  "ok": true,
+  "transport_error": null,
+  "errors": [],
+  "nested_tool_audit_complete": false,
+  "submission_seq": 13
+}

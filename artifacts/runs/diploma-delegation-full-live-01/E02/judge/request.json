@@ -1,0 +1,11 @@
+{
+  "engine": "codex",
+  "model": "gpt-6.1-terra",
+  "prompt_version": "diploma-judge-v4",
+  "max_attempts": 2,
+  "additional_criteria": [
+    "final_report_context"
+  ],
+  "input_method": "stdin",
+  "sampling": "provider defaults"
+}

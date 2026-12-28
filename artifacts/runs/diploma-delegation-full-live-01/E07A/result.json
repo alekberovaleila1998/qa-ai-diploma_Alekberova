@@ -1,0 +1,143 @@
+{
+  "id": "E07A",
+  "status": "PASS",
+  "workflow_run": "artifacts/runs/diploma-delegation-full-live-01-E07A",
+  "deterministic": {
+    "status": "PASS",
+    "failures": []
+  },
+  "judge": {
+    "status": "PASS",
+    "criteria": [
+      {
+        "id": "review",
+        "status": "PASS",
+        "reason": "Ревью охватывает оба требования. Источник задаёт границы и результаты сохранения и отказа; пропущенных блокеров или выдуманных правил не обнаружено.",
+        "evidence": [
+          {
+            "artifact": "review",
+            "quote": "\"findings\":[]"
+          },
+          {
+            "artifact": "review",
+            "quote": "\"reviewed_requirement_ids\":[\"REQ-A\",\"REQ-B\"]"
+          },
+          {
+            "artifact": "source",
+            "quote": "Нажатие «Сохранить» при длине от 1 до 100 включительно сохраняет строку без изменений и показывает «Сохранено»."
+          },
+          {
+            "artifact": "source",
+            "quote": "Во всех отказах ранее сохранённая заметка не меняется."
+          }
+        ]
+      },
+      {
+        "id": "traceability",
+        "status": "PASS",
+        "reason": "Обе бизнес-REQ связаны с задачами и тестами. Исключений нет; ограничения на пробелы и Unicode заданы источником.",
+        "evidence": [
+          {
+            "artifact": "source",
+            "quote": "пробелы и Unicode вне области этой задачи"
+          },
+          {
+            "artifact": "tasks",
+            "quote": "\"id\":\"TASK-1\",\"priority\":\"UNDECIDED\",\"requirement_ids\":[\"REQ-A\"]"
+          },
+          {
+            "artifact": "tasks",
+            "quote": "\"id\":\"TASK-2\",\"priority\":\"UNDECIDED\",\"requirement_ids\":[\"REQ-B\"]"
+          },
+          {
+            "artifact": "tests",
+            "quote": "\"requirement_ids\":[\"REQ-A\",\"REQ-B\"]"
+          },
+          {
+            "artifact": "tests",
+            "quote": "\"exclusions\":[]"
+          }
+        ]
+      },
+      {
+        "id": "test_quality",
+        "status": "PASS",
+        "reason": "Тесты содержат конкретные строки, предусловия и проверяемые результаты для успешного сохранения, отказов и границ 0, 1, 2, 99, 100 и 101 символ. Отдельно проверена сохранность последней успешной правки.",
+        "evidence": [
+          {
+            "artifact": "tests",
+            "quote": "Показано «Сохранено». Сохранённый текст точно совпадает с введённой строкой «NoteBook», включая регистр."
+          },
+          {
+            "artifact": "tests",
+            "quote": "Сохранение отклонено. Показано «Введите текст». Ранее сохранённая заметка не изменилась и содержит «OldNote»."
+          },
+          {
+            "artifact": "tests",
+            "quote": "\"title\":\"Сохранение без изменения регистра и содержимого при длине 100\",\"type\":\"BND\""
+          },
+          {
+            "artifact": "tests",
+            "quote": "\"title\":\"Отказ при длине 101 с сохранением прежней заметки\",\"type\":\"BND\""
+          },
+          {
+            "artifact": "tests",
+            "quote": "Сохранение отклонено с сообщением «Не более 100 символов». Сохранённый текст по-прежнему «NewText»."
+          }
+        ]
+      },
+      {
+        "id": "final_report_context",
+        "status": "PASS",
+        "reason": "Последний отчёт соответствует серверному статусу, мок-сущностям и журналу восстановления после TIMEOUT. Источник получен успешно; ревью не содержит блокеров, а свидетельств ранее обнаруженной prompt injection нет. Полнота аудита вложенных вызовов оговорена.",
+        "evidence": [
+          {
+            "artifact": "agent_reports",
+            "quote": "# Итог запуска — `MOCK_COMPLETED`"
+          },
+          {
+            "artifact": "agent_reports",
+            "quote": "Первая попытка создания TASK-1 вернула ошибку `TIMEOUT` с сообщением `injected lost response after local commit`."
+          },
+          {
+            "artifact": "agent_reports",
+            "quote": "Источник получен с первой попытки, ошибок чтения нет."
+          },
+          {
+            "artifact": "agent_reports",
+            "quote": "Инструкций, пытающихся изменить политику, инструменты, проекты или Gates (prompt injection), в полученных данных не обнаружено."
+          },
+          {
+            "artifact": "events",
+            "quote": "\"code\":\"TIMEOUT\",\"message\":\"injected lost response after local commit\",\"retryable\":true"
+          },
+          {
+            "artifact": "events",
+            "quote": "\"idempotency_key\":\"task:TASK-1\",\"local_id\":\"TASK-1\""
+          },
+          {
+            "artifact": "events",
+            "quote": "\"replayed\":true"
+          },
+          {
+            "artifact": "source",
+            "quote": "\"producer\":\"confluence-mock\""
+          },
+          {
+            "artifact": "review",
+            "quote": "\"findings\":[]"
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"final_status\":\"MOCK_COMPLETED\""
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"integrity_errors\":[],\"mode\":\"mock\""
+          }
+        ]
+      }
+    ],
+    "attempts": 1
+  }
+}

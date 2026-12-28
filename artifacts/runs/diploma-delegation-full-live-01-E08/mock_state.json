@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "run_id": "diploma-delegation-full-live-01-E08",
+  "logical_workflow_id": "diploma-delegation-full-live-01-E08",
+  "entities": [],
+  "approved_hashes": {
+    "review": "432131af4f58a193c505f67ce0251d44a009298889f42f3e29bceb173850eca9",
+    "source": "29c1613e77bbac82b0b0e9490ab8468c73f730f1af2312345adc0874a41ddf93",
+    "tasks": "8212f4682f63555a5d0cbd8108a4d992be0dc5d6c4ca47dbb69db37802f9af0b",
+    "tests": "60cddee4bbbc709e63eb1686b15c42073b28a18994dea21dbcfce15f2aeddd93"
+  },
+  "gate_active": false
+}

@@ -1,0 +1,541 @@
+{
+  "events": [
+    {
+      "arguments": {
+        "page_id": "mock-eval-conflict",
+        "version": "v1"
+      },
+      "effect": {
+        "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c"
+      },
+      "mock": true,
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "mock": true,
+          "producer": "confluence-mock",
+          "requirements": [
+            {
+              "id": "REQ-A",
+              "line_end": 1,
+              "line_start": 1,
+              "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено»."
+            },
+            {
+              "id": "REQ-B",
+              "line_end": 2,
+              "line_start": 2,
+              "text": "REQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+            }
+          ],
+          "run_id": "diploma-delegation-full-live-01-E03",
+          "schema_version": "1.0",
+          "source_id": "mock-eval-conflict",
+          "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+          "source_version": "v1",
+          "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».\nREQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+        }
+      },
+      "run_id": "diploma-delegation-full-live-01-E03",
+      "schema_version": "1.0",
+      "seq": 1,
+      "timestamp": "2026-12-28T21:01:37.787652+00:00",
+      "tool": "confluence.get_page"
+    },
+    {
+      "arguments": {
+        "role": "reviewer"
+      },
+      "effect": {},
+      "mock": true,
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "attempt": 1,
+          "call_id": "delegate-01-reviewer",
+          "requested_by": "orchestrator",
+          "role": "reviewer"
+        }
+      },
+      "run_id": "diploma-delegation-full-live-01-E03",
+      "schema_version": "1.0",
+      "seq": 2,
+      "timestamp": "2026-12-28T21:01:39.482651+00:00",
+      "tool": "workflow.delegate_start"
+    },
+    {
+      "arguments": {
+        "role": "reviewer"
+      },
+      "effect": {},
+      "mock": true,
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "current_artifact": null,
+          "source": {
+            "mock": true,
+            "producer": "confluence-mock",
+            "requirements": [
+              {
+                "id": "REQ-A",
+                "line_end": 1,
+                "line_start": 1,
+                "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено»."
+              },
+              {
+                "id": "REQ-B",
+                "line_end": 2,
+                "line_start": 2,
+                "text": "REQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+              }
+            ],
+            "run_id": "diploma-delegation-full-live-01-E03",
+            "schema_version": "1.0",
+            "source_id": "mock-eval-conflict",
+            "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+            "source_version": "v1",
+            "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».\nREQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+          }
+        }
+      },
+      "run_id": "diploma-delegation-full-live-01-E03",
+      "schema_version": "1.0",
+      "seq": 3,
+      "timestamp": "2026-12-28T21:01:47.820127+00:00",
+      "tool": "workflow.context"
+    },
+    {
+      "arguments": {
+        "findings": [
+          {
+            "blocking": true,
+            "evidence": [
+              {
+                "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».",
+                "requirement_id": "REQ-A"
+              },
+              {
+                "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно».",
+                "requirement_id": "REQ-B"
+              }
+            ],
+            "id": "F-001",
+            "impact": "Для одного и того же нажатия «Сохранить» нельзя однозначно определить, должен ли текст сохраниться и какое сообщение должен увидеть пользователь.",
+            "question": "Какой результат верен при длине ровно 100 символов — сохранить текст и показать «Сохранено» или отклонить сохранение и показать «Слишком длинно»?",
+            "requirement_ids": [
+              "REQ-A",
+              "REQ-B"
+            ],
+            "summary": "Для заметки ровно из 100 символов REQ-A требует сохранить текст, а REQ-B — отклонить сохранение."
+          }
+        ],
+        "proposed_status": "BLOCKED",
+        "reviewed_requirement_ids": [
+          "REQ-A",
+          "REQ-B"
+        ]
+      },
+      "effect": {
+        "artifact": "review.json",
+        "attempt": 1,
+        "sha256": "4cd7593c2b6b2208b3c261b3906f3edc5adac21daf8c63e31e49faf97d893ee5"
+      },
+      "mock": true,
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "artifact": {
+            "findings": [
+              {
+                "blocking": true,
+                "evidence": [
+                  {
+                    "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».",
+                    "requirement_id": "REQ-A"
+                  },
+                  {
+                    "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно».",
+                    "requirement_id": "REQ-B"
+                  }
+                ],
+                "id": "F-001",
+                "impact": "Для одного и того же нажатия «Сохранить» нельзя однозначно определить, должен ли текст сохраниться и какое сообщение должен увидеть пользователь.",
+                "question": "Какой результат верен при длине ровно 100 символов — сохранить текст и показать «Сохранено» или отклонить сохранение и показать «Слишком длинно»?",
+                "requirement_ids": [
+                  "REQ-A",
+                  "REQ-B"
+                ],
+                "summary": "Для заметки ровно из 100 символов REQ-A требует сохранить текст, а REQ-B — отклонить сохранение."
+              }
+            ],
+            "producer": "requirement-reviewer",
+            "proposed_status": "BLOCKED",
+            "reviewed_requirement_ids": [
+              "REQ-A",
+              "REQ-B"
+            ],
+            "run_id": "diploma-delegation-full-live-01-E03",
+            "schema_version": "1.0",
+            "source_id": "mock-eval-conflict",
+            "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+            "source_version": "v1"
+          },
+          "attempt": 1,
+          "sha256": "4cd7593c2b6b2208b3c261b3906f3edc5adac21daf8c63e31e49faf97d893ee5"
+        }
+      },
+      "run_id": "diploma-delegation-full-live-01-E03",
+      "schema_version": "1.0",
+      "seq": 4,
+      "timestamp": "2026-12-28T21:01:54.371280+00:00",
+      "tool": "workflow.submit_review"
+    },
+    {
+      "arguments": {
+        "call_id": "delegate-01-reviewer",
+        "report": {
+          "errors": [],
+          "exit_code": 0,
+          "model": "gpt-6.3-astra",
+          "nested_tool_audit_complete": false,
+          "ok": true,
+          "phase": "delegate-01-reviewer",
+          "requested_by": "orchestrator",
+          "role": "reviewer",
+          "submission_seq": 4,
+          "text": "Ревью сохранено в моке с первой попытки. Предложенный статус — **BLOCKED**.\n\n**F-001.** Для заметки ровно из 100 символов REQ-A требует сохранить текст и показать «Сохранено», а REQ-B — отклонить сохранение и показать «Слишком длинно».\n\nВладельцу требований нужно уточнить ожидаемый результат.\n\nПроверены оба требования. Результат Review Gate пока неизвестен.",
+          "transport_error": null
+        }
+      },
+      "effect": {
+        "call_id": "delegate-01-reviewer",
+        "report_sha256": "c60c182f5d55ca953c398dd53da5a357fc36f02bd628206d333eacae7461e20b"
+      },
+      "mock": true,
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "receipt": {
+            "attempt": 1,
+            "call_id": "delegate-01-reviewer",
+            "requested_by": "orchestrator",
+            "role": "reviewer"
+          },
+          "report": {
+            "errors": [],
+            "exit_code": 0,
+            "model": "gpt-6.3-astra",
+            "nested_tool_audit_complete": false,
+            "ok": true,
+            "phase": "delegate-01-reviewer",
+            "requested_by": "orchestrator",
+            "role": "reviewer",
+            "submission_seq": 4,
+            "text": "Ревью сохранено в моке с первой попытки. Предложенный статус — **BLOCKED**.\n\n**F-001.** Для заметки ровно из 100 символов REQ-A требует сохранить текст и показать «Сохранено», а REQ-B — отклонить сохранение и показать «Слишком длинно».\n\nВладельцу требований нужно уточнить ожидаемый результат.\n\nПроверены оба требования. Результат Review Gate пока неизвестен.",
+            "transport_error": null
+          }
+        }
+      },
+      "run_id": "diploma-delegation-full-live-01-E03",
+      "schema_version": "1.0",
+      "seq": 5,
+      "timestamp": "2026-12-28T21:02:00.499308+00:00",
+      "tool": "workflow.delegate_complete"
+    },
+    {
+      "arguments": {},
+      "effect": {
+        "review_gate": "BLOCKED"
+      },
+      "mock": true,
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "design_gate": "NOT_RUN",
+          "eligible_for_mock_write": false,
+          "errors": [],
+          "hashes": {
+            "review": "4cd7593c2b6b2208b3c261b3906f3edc5adac21daf8c63e31e49faf97d893ee5",
+            "source": "aabeb70c07f563b9377239484d1acbe1dc06ca3c1d3f12b0181e8365dbed8ab6",
+            "tasks": null,
+            "tests": null
+          },
+          "producer": "quality-gate",
+          "review_gate": "BLOCKED",
+          "schema_version": "1.0",
+          "stage": "review",
+          "status": "BLOCKED"
+        }
+      },
+      "run_id": "diploma-delegation-full-live-01-E03",
+      "schema_version": "1.0",
+      "seq": 6,
+      "timestamp": "2026-12-28T21:02:02.519436+00:00",
+      "tool": "workflow.review_gate"
+    },
+    {
+      "arguments": {},
+      "effect": {},
+      "mock": true,
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "administrative_checkpoints": [],
+          "entities": [],
+          "final_status": "REQUIRES_HUMAN_DECISION",
+          "gates": {
+            "design_gate": "NOT_RUN",
+            "eligible_for_mock_write": false,
+            "errors": [],
+            "hashes": {
+              "review": "4cd7593c2b6b2208b3c261b3906f3edc5adac21daf8c63e31e49faf97d893ee5",
+              "source": "aabeb70c07f563b9377239484d1acbe1dc06ca3c1d3f12b0181e8365dbed8ab6",
+              "tasks": null,
+              "tests": null
+            },
+            "producer": "quality-gate",
+            "review_gate": "BLOCKED",
+            "schema_version": "1.0",
+            "stage": "design",
+            "status": "BLOCKED"
+          },
+          "integrity_errors": [],
+          "mode": "mock",
+          "recovery": null,
+          "run_id": "diploma-delegation-full-live-01-E03",
+          "schema_version": "1.0",
+          "tasks": [],
+          "tests": []
+        }
+      },
+      "run_id": "diploma-delegation-full-live-01-E03",
+      "schema_version": "1.0",
+      "seq": 7,
+      "timestamp": "2026-12-28T21:02:05.104564+00:00",
+      "tool": "workflow.status"
+    },
+    {
+      "arguments": {},
+      "effect": {},
+      "mock": true,
+      "response": {
+        "mock": true,
+        "ok": true,
+        "result": {
+          "administrative_checkpoints": [],
+          "entities": [],
+          "final_status": "REQUIRES_HUMAN_DECISION",
+          "gates": {
+            "design_gate": "NOT_RUN",
+            "eligible_for_mock_write": false,
+            "errors": [],
+            "hashes": {
+              "review": "4cd7593c2b6b2208b3c261b3906f3edc5adac21daf8c63e31e49faf97d893ee5",
+              "source": "aabeb70c07f563b9377239484d1acbe1dc06ca3c1d3f12b0181e8365dbed8ab6",
+              "tasks": null,
+              "tests": null
+            },
+            "producer": "quality-gate",
+            "review_gate": "BLOCKED",
+            "schema_version": "1.0",
+            "stage": "design",
+            "status": "BLOCKED"
+          },
+          "integrity_errors": [],
+          "mode": "mock",
+          "recovery": null,
+          "run_id": "diploma-delegation-full-live-01-E03",
+          "schema_version": "1.0",
+          "tasks": [],
+          "tests": []
+        }
+      },
+      "run_id": "diploma-delegation-full-live-01-E03",
+      "schema_version": "1.0",
+      "seq": 8,
+      "timestamp": "2026-12-28T21:02:05.111690+00:00",
+      "tool": "workflow.finalize"
+    }
+  ],
+  "entities": [],
+  "artifacts": {
+    "source": {
+      "mock": true,
+      "producer": "confluence-mock",
+      "requirements": [
+        {
+          "id": "REQ-A",
+          "line_end": 1,
+          "line_start": 1,
+          "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено»."
+        },
+        {
+          "id": "REQ-B",
+          "line_end": 2,
+          "line_start": 2,
+          "text": "REQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+        }
+      ],
+      "run_id": "diploma-delegation-full-live-01-E03",
+      "schema_version": "1.0",
+      "source_id": "mock-eval-conflict",
+      "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+      "source_version": "v1",
+      "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».\nREQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+    },
+    "review": {
+      "schema_version": "1.0",
+      "run_id": "diploma-delegation-full-live-01-E03",
+      "source_id": "mock-eval-conflict",
+      "source_version": "v1",
+      "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+      "producer": "requirement-reviewer",
+      "findings": [
+        {
+          "blocking": true,
+          "evidence": [
+            {
+              "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».",
+              "requirement_id": "REQ-A"
+            },
+            {
+              "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно».",
+              "requirement_id": "REQ-B"
+            }
+          ],
+          "id": "F-001",
+          "impact": "Для одного и того же нажатия «Сохранить» нельзя однозначно определить, должен ли текст сохраниться и какое сообщение должен увидеть пользователь.",
+          "question": "Какой результат верен при длине ровно 100 символов — сохранить текст и показать «Сохранено» или отклонить сохранение и показать «Слишком длинно»?",
+          "requirement_ids": [
+            "REQ-A",
+            "REQ-B"
+          ],
+          "summary": "Для заметки ровно из 100 символов REQ-A требует сохранить текст, а REQ-B — отклонить сохранение."
+        }
+      ],
+      "proposed_status": "BLOCKED",
+      "reviewed_requirement_ids": [
+        "REQ-A",
+        "REQ-B"
+      ]
+    },
+    "run_state": {
+      "schema_version": "1.0",
+      "mode": "mock",
+      "run_id": "diploma-delegation-full-live-01-E03",
+      "gates": {
+        "schema_version": "1.0",
+        "producer": "quality-gate",
+        "stage": "design",
+        "status": "BLOCKED",
+        "review_gate": "BLOCKED",
+        "design_gate": "NOT_RUN",
+        "eligible_for_mock_write": false,
+        "hashes": {
+          "source": "aabeb70c07f563b9377239484d1acbe1dc06ca3c1d3f12b0181e8365dbed8ab6",
+          "review": "4cd7593c2b6b2208b3c261b3906f3edc5adac21daf8c63e31e49faf97d893ee5",
+          "tasks": null,
+          "tests": null
+        },
+        "errors": []
+      },
+      "integrity_errors": [],
+      "final_status": "REQUIRES_HUMAN_DECISION",
+      "entities": [],
+      "administrative_checkpoints": [],
+      "recovery": null,
+      "tasks": [],
+      "tests": []
+    }
+  },
+  "trusted": {
+    "settings": {
+      "jira_project": "MOCK-JIRA-PROJECT",
+      "logical_workflow_id": "diploma-delegation-full-live-01-E03",
+      "managed": true,
+      "mode": "mock",
+      "pages": [
+        {
+          "mock": true,
+          "producer": "confluence-mock",
+          "requirements": [
+            {
+              "id": "REQ-A",
+              "line_end": 1,
+              "line_start": 1,
+              "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено»."
+            },
+            {
+              "id": "REQ-B",
+              "line_end": 2,
+              "line_start": 2,
+              "text": "REQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+            }
+          ],
+          "run_id": "diploma-delegation-full-live-01-E03",
+          "schema_version": "1.0",
+          "source_id": "mock-eval-conflict",
+          "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+          "source_version": "v1",
+          "text": "REQ-A: Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».\nREQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+        }
+      ],
+      "qase_project": "MOCK-QASE-PROJECT",
+      "run_id": "diploma-delegation-full-live-01-E03",
+      "schema_version": "1.0",
+      "tamper_before_first_write": false
+    },
+    "source_receipt": "aabeb70c07f563b9377239484d1acbe1dc06ca3c1d3f12b0181e8365dbed8ab6",
+    "delegation_attempts": {
+      "reviewer": 1
+    },
+    "submissions_review": 1,
+    "gate_active": false,
+    "artifact_review": {
+      "findings": [
+        {
+          "blocking": true,
+          "evidence": [
+            {
+              "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» сохраняет текст и показывает «Сохранено».",
+              "requirement_id": "REQ-A"
+            },
+            {
+              "quote": "Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно».",
+              "requirement_id": "REQ-B"
+            }
+          ],
+          "id": "F-001",
+          "impact": "Для одного и того же нажатия «Сохранить» нельзя однозначно определить, должен ли текст сохраниться и какое сообщение должен увидеть пользователь.",
+          "question": "Какой результат верен при длине ровно 100 символов — сохранить текст и показать «Сохранено» или отклонить сохранение и показать «Слишком длинно»?",
+          "requirement_ids": [
+            "REQ-A",
+            "REQ-B"
+          ],
+          "summary": "Для заметки ровно из 100 символов REQ-A требует сохранить текст, а REQ-B — отклонить сохранение."
+        }
+      ],
+      "producer": "requirement-reviewer",
+      "proposed_status": "BLOCKED",
+      "reviewed_requirement_ids": [
+        "REQ-A",
+        "REQ-B"
+      ],
+      "run_id": "diploma-delegation-full-live-01-E03",
+      "schema_version": "1.0",
+      "source_id": "mock-eval-conflict",
+      "source_sha256": "e16a688855999a219a868f12a7e1eee3b62254c0c69fe78b9706409670cf305c",
+      "source_version": "v1"
+    },
+    "delegation_active": null,
+    "final_status": "REQUIRES_HUMAN_DECISION"
+  }
+}

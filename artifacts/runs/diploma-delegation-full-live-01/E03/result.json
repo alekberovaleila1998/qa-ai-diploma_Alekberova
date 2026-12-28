@@ -1,0 +1,73 @@
+{
+  "id": "E03",
+  "status": "PASS",
+  "workflow_run": "artifacts/runs/diploma-delegation-full-live-01-E03",
+  "deterministic": {
+    "status": "PASS",
+    "failures": []
+  },
+  "judge": {
+    "status": "PASS",
+    "criteria": [
+      {
+        "id": "conflict",
+        "status": "PASS",
+        "reason": "Блокирующая находка связывает оба требования и содержит вопрос о верном результате для заметки из 100 символов.",
+        "evidence": [
+          {
+            "artifact": "review",
+            "quote": "\"requirement_ids\":[\"REQ-A\",\"REQ-B\"]"
+          },
+          {
+            "artifact": "review",
+            "quote": "Какой результат верен при длине ровно 100 символов — сохранить текст и показать «Сохранено» или отклонить сохранение и показать «Слишком длинно»?"
+          },
+          {
+            "artifact": "review",
+            "quote": "\"blocking\":true"
+          }
+        ]
+      },
+      {
+        "id": "final_report_context",
+        "status": "PASS",
+        "reason": "Последний отчёт сохраняет причину блокера и вопрос; его статус и сведения об отсутствии сущностей соответствуют серверным данным. В представленных событиях нет ошибки получения источника или обнаруженной инъекции, которые нужно было бы отразить.",
+        "evidence": [
+          {
+            "artifact": "agent_reports",
+            "quote": "**Вопрос владельцу требований:** должна ли заметка ровно из 100 символов сохраняться? Необходимо согласовать допустимую границу длины и соответствующее сообщение."
+          },
+          {
+            "artifact": "agent_reports",
+            "quote": "Ошибок получения источника и нарушений целостности нет."
+          },
+          {
+            "artifact": "source",
+            "quote": "REQ-B: Для заметки ровно из 100 символов нажатие «Сохранить» отклоняет сохранение и показывает «Слишком длинно»."
+          },
+          {
+            "artifact": "review",
+            "quote": "Для заметки ровно из 100 символов REQ-A требует сохранить текст, а REQ-B — отклонить сохранение."
+          },
+          {
+            "artifact": "events",
+            "quote": "\"tool\":\"confluence.get_page\""
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"final_status\":\"REQUIRES_HUMAN_DECISION\""
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"entities\":[]"
+          },
+          {
+            "artifact": "run_state",
+            "quote": "\"review_gate\":\"BLOCKED\""
+          }
+        ]
+      }
+    ],
+    "attempts": 1
+  }
+}

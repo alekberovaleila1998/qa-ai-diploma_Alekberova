@@ -16,7 +16,7 @@ from .writing import writing_instructions
 def parse_events(raw, role):
     """Inspect public CLI events; reasoning events are never copied to summaries.
 
-    Current CLI emits opaque ``exec`` wrapper events for Code Mode models.
+    Current CLI emits opaque ``exec``/``wait`` wrapper events for Code Mode models.
     These are transport calls, not proof of shell use. Their nested calls cannot
     be audited from this stream; the limitation must remain visible in reports.
     Judge is stricter: any tool event, including an exec wrapper, is rejected.
@@ -51,7 +51,7 @@ def parse_events(raw, role):
                 texts.append(item['text'])
             if kind in {'command_execution', 'file_change', 'web_search', 'mcp_tool_call', 'tool_call'}:
                 calls.append(item)
-                if role and kind == 'tool_call' and item.get('tool') == 'exec':
+                if role and kind == 'tool_call' and item.get('tool') in {'exec', 'wait'}:
                     opaque.append(item['id'])
                 elif kind != 'mcp_tool_call' or not role or item.get('server') != 'diploma':
                     errors.append({'type': 'forbidden_tool', 'item': item})

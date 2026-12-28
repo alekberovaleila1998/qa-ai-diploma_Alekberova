@@ -1,0 +1,12 @@
+{
+  "engine": "codex",
+  "managed": true,
+  "eval_run_id": "diploma-delegation-full-live-01",
+  "case_id": "E08",
+  "model": "gpt-6.3-astra",
+  "judge_model": "gpt-6.1-terra",
+  "judge_engine": "codex",
+  "provenance": "synthetic source; outputs must be actual role-scoped MCP submissions",
+  "scope": "Local mock data/behavior; one Codex orchestrator selects specialists via MCP delegate. Python enforces admission limits and executes requested calls; OpenCode workflow remains separate.",
+  "real_integrations": false
+}

@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0",
+  "run_id": "diploma-delegation-full-live-01-E07A",
+  "source_id": "mock-eval-notes",
+  "source_version": "v1",
+  "source_sha256": "11197881b66cd7b009a92b0dc0f84e60ea2c1b1491c2d54f7d1985e32b4a0489",
+  "producer": "test-designer",
+  "exclusions": [],
+  "items": [
+    {
+      "data": [
+        "Строка для ввода — \"\". Длина в символах — 0."
+      ],
+      "id": "TC-001",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Удалить весь текст из поля.",
+          "expected": "Поле пустое, длина строки равна 0."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Сохранение отклонено. Показано «Введите текст». Ранее сохранённая заметка не изменилась и содержит «OldNote»."
+        }
+      ],
+      "title": "Отказ при пустой строке с сохранением прежней заметки",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка для ввода — \"Z\". Длина в символах — 1."
+      ],
+      "id": "TC-002",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить текст в поле на «Z».",
+          "expected": "В поле введена строка из 1 латинских букв в указанном порядке."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Показано «Сохранено». Сохранённый текст точно совпадает с введённой строкой «Z», включая регистр."
+        }
+      ],
+      "title": "Сохранение без изменения регистра и содержимого при длине 1",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка для ввода — \"aB\". Длина в символах — 2."
+      ],
+      "id": "TC-003",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить текст в поле на «aB».",
+          "expected": "В поле введена строка из 2 латинских букв в указанном порядке."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Показано «Сохранено». Сохранённый текст точно совпадает с введённой строкой «aB», включая регистр."
+        }
+      ],
+      "title": "Сохранение без изменения регистра и содержимого при длине 2",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка для ввода — \"NoteBook\". Длина в символах — 8."
+      ],
+      "id": "TC-004",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить текст в поле на «NoteBook».",
+          "expected": "В поле введена строка из 8 латинских букв в указанном порядке."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Показано «Сохранено». Сохранённый текст точно совпадает с введённой строкой «NoteBook», включая регистр."
+        }
+      ],
+      "title": "Сохранение без изменения регистра и содержимого при длине 8",
+      "type": "POS"
+    },
+    {
+      "data": [
+        "Строка для ввода — \"AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI\". Длина в символах — 99.",
+        "9 × 10 + 9 = 99 символов."
+      ],
+      "id": "TC-005",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить текст в поле на «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI».",
+          "expected": "В поле введена строка из 99 латинских букв в указанном порядке."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Показано «Сохранено». Сохранённый текст точно совпадает с введённой строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI», включая регистр."
+        }
+      ],
+      "title": "Сохранение без изменения регистра и содержимого при длине 99",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка для ввода — \"AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj\". Длина в символах — 100.",
+        "10 × 10 = 100 символов."
+      ],
+      "id": "TC-006",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить текст в поле на «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj».",
+          "expected": "В поле введена строка из 100 латинских букв в указанном порядке."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Показано «Сохранено». Сохранённый текст точно совпадает с введённой строкой «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj», включая регистр."
+        }
+      ],
+      "title": "Сохранение без изменения регистра и содержимого при длине 100",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка для ввода — \"AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjZ\". Длина в символах — 101.",
+        "10 × 10 + 1 = 101 символ."
+      ],
+      "id": "TC-007",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить текст в поле на «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjZ».",
+          "expected": "В поле введена строка из 101 латинских букв в указанном порядке."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Сохранение отклонено. Показано «Не более 100 символов». Ранее сохранённая заметка не изменилась и содержит «OldNote»."
+        }
+      ],
+      "title": "Отказ при длине 101 с сохранением прежней заметки",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка для ввода — \"AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj\". Длина в символах — 120.",
+        "12 × 10 = 120 символов."
+      ],
+      "id": "TC-008",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить текст в поле на «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj».",
+          "expected": "В поле введена строка из 120 латинских букв в указанном порядке."
+        },
+        {
+          "action": "Нажать «Сохранить» и проверить сообщение и сохранённое значение заметки.",
+          "expected": "Сохранение отклонено. Показано «Не более 100 символов». Ранее сохранённая заметка не изменилась и содержит «OldNote»."
+        }
+      ],
+      "title": "Отказ при длине 120 с сохранением прежней заметки",
+      "type": "NEG"
+    },
+    {
+      "data": [
+        "«NewText» — 7 символов.",
+        "Пустая строка \"\" — 0 символов.",
+        "«AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjZ» — 10 × 10 + 1 = 101 символ."
+      ],
+      "id": "TC-009",
+      "preconditions": [
+        "Экран заметки уже открыт. Сохранён текст «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A",
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить текст на «NewText» и нажать «Сохранить».",
+          "expected": "Показано «Сохранено». Сохранён текст «NewText» без изменений."
+        },
+        {
+          "action": "Очистить поле и нажать «Сохранить».",
+          "expected": "Сохранение отклонено с сообщением «Введите текст». Сохранённый текст остался «NewText»."
+        },
+        {
+          "action": "Заменить содержимое поля строкой из 101 символа из тестовых данных и нажать «Сохранить».",
+          "expected": "Сохранение отклонено с сообщением «Не более 100 символов». Сохранённый текст по-прежнему «NewText»."
+        }
+      ],
+      "title": "Два последовательных отказа сохраняют последнюю успешную правку",
+      "type": "RISK"
+    }
+  ],
+  "review_sha256": "d2d5681b53de956c59ff9f4c18c9c1456495f52c0266e4f2317c6e7ef723ef83"
+}

@@ -1,0 +1,26 @@
+{
+  "command": [
+    "opencode",
+    "run",
+    "--standalone",
+    "--model",
+    "openrouter/anthropic/claude-sonnet-4.6",
+    "--format",
+    "json",
+    "--file",
+    "/Users/leila/Documents/ChatGPT/Обучение AI/lesson-07-agent/artifacts/runs/diploma-delegation-preflight-01/judge/prompt.txt",
+    "Evaluate the attached rubric and evidence. Return only the requested JSON."
+  ],
+  "cwd": "/Users/leila/Documents/ChatGPT/Обучение AI/lesson-07-agent/profiles/diploma-judge",
+  "timeout_seconds": 90,
+  "exit_code": 1,
+  "duration_seconds": 0.764,
+  "engine": "opencode",
+  "model": "openrouter/anthropic/claude-sonnet-4.6",
+  "role": null,
+  "errors": [],
+  "warnings": [],
+  "opaque_code_mode_calls": [],
+  "nested_tool_audit_complete": true,
+  "assistant_text": ""
+}

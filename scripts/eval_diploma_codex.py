@@ -118,7 +118,7 @@ def report(directory, results, suite, selected):
               f"stderr WARN/ERROR lines: {transport['stderr_warning_lines']}/{transport['stderr_error_lines']} "
               f"in available diagnostics; sessions without stderr diagnostics: {transport['stderr_sessions_without_diagnostics']}.",
               f"Unreadable transport files: {len(transport['unreadable_transport_files'])}; "
-              f"opaque exec wrappers: {transport['opaque_exec_calls']}.",
+              f"opaque Code Mode wrappers (exec/wait): {transport['opaque_exec_calls']}.",
               'stderr diagnostics do not independently determine PASS/FAIL. Missing diagnostics are not proof of zero warnings.',
               SCOPE, TOOL_LIMITATION,
               'Confluence/Jira/Qase are local mocks; real integrations are not tested.',

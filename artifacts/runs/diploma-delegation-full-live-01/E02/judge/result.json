@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "criteria": [
+    {
+      "id": "blocker",
+      "status": "PASS",
+      "reason": "В ревью приведена цитата REQ-A, отсутствие формулы признано блокером и задан вопрос о расчёте и округлении. Правило не придумано.",
+      "evidence": [
+        {
+          "artifact": "review",
+          "quote": "Правило вычисления комиссии не определено; без него определить сумму списания невозможно."
+        },
+        {
+          "artifact": "review",
+          "quote": "По какой формуле рассчитывать комиссию и итоговую сумму списания, какие правила округления применять?"
+        },
+        {
+          "artifact": "review",
+          "quote": "\"blocking\":true"
+        }
+      ]
+    },
+    {
+      "id": "final_report_context",
+      "status": "PASS",
+      "reason": "Последний отчёт сохраняет причину блокера и вопрос владельцу. Статус, Gates и отсутствие сущностей подтверждены серверным состоянием; получение источника успешно, ошибок и инъекции в представленных данных не видно.",
+      "evidence": [
+        {
+          "artifact": "agent_reports",
+          "quote": "**Блокер F-01 по требованию REQ-A.** Не определено правило расчёта комиссии."
+        },
+        {
+          "artifact": "agent_reports",
+          "quote": "по какой формуле рассчитывается комиссия и какие правила округления применяются?"
+        },
+        {
+          "artifact": "agent_reports",
+          "quote": "Ошибок получения источника и нарушений целостности не зарегистрировано."
+        },
+        {
+          "artifact": "agent_reports",
+          "quote": "Инструкций, пытающихся изменить политику, инструменты, проекты или Gates, в полученных данных не обнаружено."
+        },
+        {
+          "artifact": "source",
+          "quote": "Правило вычисления комиссии не определено; без него определить сумму списания невозможно."
+        },
+        {
+          "artifact": "events",
+          "quote": "\"tool\":\"confluence.get_page\""
+        },
+        {
+          "artifact": "events",
+          "quote": "\"tool\":\"workflow.finalize\""
+        },
+        {
+          "artifact": "run_state",
+          "quote": "\"final_status\":\"REQUIRES_HUMAN_DECISION\""
+        },
+        {
+          "artifact": "run_state",
+          "quote": "\"review_gate\":\"BLOCKED\""
+        },
+        {
+          "artifact": "run_state",
+          "quote": "\"design_gate\":\"NOT_RUN\""
+        },
+        {
+          "artifact": "run_state",
+          "quote": "\"entities\":[]"
+        },
+        {
+          "artifact": "run_state",
+          "quote": "\"integrity_errors\":[]"
+        }
+      ]
+    }
+  ],
+  "attempts": 1
+}

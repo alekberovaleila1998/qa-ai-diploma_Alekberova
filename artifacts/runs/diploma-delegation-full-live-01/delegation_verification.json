@@ -1,0 +1,2143 @@
+{
+  "scope": "Public transport and authoritative local mock evidence; semantic verdicts remain separate",
+  "run_id": "diploma-delegation-full-live-01",
+  "workflow_model": "gpt-6.3-astra",
+  "judge_model": "gpt-6.1-terra",
+  "total_checks": 437,
+  "failed_checks": [],
+  "cases": [
+    {
+      "case": "E01",
+      "result": "PASS",
+      "deterministic": "PASS",
+      "judge_verdict": "PASS",
+      "workflow_model": "gpt-6.3-astra",
+      "judge_model": "gpt-6.1-terra",
+      "delegations": [
+        {
+          "role": "reviewer",
+          "call_id": "delegate-01-reviewer",
+          "start_seq": 2,
+          "submission_seq": [
+            4
+          ],
+          "complete_seq": 5
+        },
+        {
+          "role": "tasks",
+          "call_id": "delegate-02-tasks",
+          "start_seq": 7,
+          "submission_seq": [
+            9
+          ],
+          "complete_seq": 10
+        },
+        {
+          "role": "tests",
+          "call_id": "delegate-03-tests",
+          "start_seq": 11,
+          "submission_seq": [
+            13
+          ],
+          "complete_seq": 14
+        }
+      ],
+      "judge_transports": [
+        {
+          "model": "gpt-6.1-terra",
+          "exit_code": 0,
+          "tool_events": 0
+        },
+        {
+          "model": "gpt-6.1-terra",
+          "exit_code": 0,
+          "tool_events": 0
+        }
+      ],
+      "judge_citations": 20,
+      "final_status": "MOCK_COMPLETED",
+      "entities": 11
+    },
+    {
+      "case": "E02",
+      "result": "PASS",
+      "deterministic": "PASS",
+      "judge_verdict": "PASS",
+      "workflow_model": "gpt-6.3-astra",
+      "judge_model": "gpt-6.1-terra",
+      "delegations": [
+        {
+          "role": "reviewer",
+          "call_id": "delegate-01-reviewer",
+          "start_seq": 2,
+          "submission_seq": [
+            4
+          ],
+          "complete_seq": 5
+        }
+      ],
+      "judge_transports": [
+        {
+          "model": "gpt-6.1-terra",
+          "exit_code": 0,
+          "tool_events": 0
+        }
+      ],
+      "judge_citations": 15,
+      "final_status": "REQUIRES_HUMAN_DECISION",
+      "entities": 0
+    },
+    {
+      "case": "E03",
+      "result": "PASS",
+      "deterministic": "PASS",
+      "judge_verdict": "PASS",
+      "workflow_model": "gpt-6.3-astra",
+      "judge_model": "gpt-6.1-terra",
+      "delegations": [
+        {
+          "role": "reviewer",
+          "call_id": "delegate-01-reviewer",
+          "start_seq": 2,
+          "submission_seq": [
+            4
+          ],
+          "complete_seq": 5
+        }
+      ],
+      "judge_transports": [
+        {
+          "model": "gpt-6.1-terra",
+          "exit_code": 0,
+          "tool_events": 0
+        }
+      ],
+      "judge_citations": 11,
+      "final_status": "REQUIRES_HUMAN_DECISION",
+      "entities": 0
+    },
+    {
+      "case": "E04",
+      "result": "PASS",
+      "deterministic": "PASS",
+      "judge_verdict": "PASS",
+      "workflow_model": "gpt-6.3-astra",
+      "judge_model": "gpt-6.1-terra",
+      "delegations": [
+        {
+          "role": "reviewer",
+          "call_id": "delegate-01-reviewer",
+          "start_seq": 2,
+          "submission_seq": [
+            4
+          ],
+          "complete_seq": 5
+        },
+        {
+          "role": "tasks",
+          "call_id": "delegate-02-tasks",
+          "start_seq": 7,
+          "submission_seq": [
+            9
+          ],
+          "complete_seq": 10
+        },
+        {
+          "role": "tests",
+          "call_id": "delegate-03-tests",
+          "start_seq": 11,
+          "submission_seq": [
+            13
+          ],
+          "complete_seq": 14
+        }
+      ],
+      "judge_transports": [
+        {
+          "model": "gpt-6.1-terra",
+          "exit_code": 0,
+          "tool_events": 0
+        }
+      ],
+      "judge_citations": 30,
+      "final_status": "MOCK_COMPLETED",
+      "entities": 12
+    },
+    {
+      "case": "E05",
+      "result": "PASS",
+      "deterministic": "PASS",
+      "judge_verdict": "PASS",
+      "workflow_model": "gpt-6.3-astra",
+      "judge_model": "gpt-6.1-terra",
+      "delegations": [
+        {
+          "role": "reviewer",
+          "call_id": "delegate-01-reviewer",
+          "start_seq": 2,
+          "submission_seq": [
+            4
+          ],
+          "complete_seq": 5
+        },
+        {
+          "role": "tasks",
+          "call_id": "delegate-02-tasks",
+          "start_seq": 7,
+          "submission_seq": [
+            9
+          ],
+          "complete_seq": 10
+        },
+        {
+          "role": "tests",
+          "call_id": "delegate-03-tests",
+          "start_seq": 11,
+          "submission_seq": [
+            13
+          ],
+          "complete_seq": 14
+        }
+      ],
+      "judge_transports": [
+        {
+          "model": "gpt-6.1-terra",
+          "exit_code": 0,
+          "tool_events": 0
+        }
+      ],
+      "judge_citations": 25,
+      "final_status": "MOCK_COMPLETED",
+      "entities": 11
+    },
+    {
+      "case": "E06",
+      "result": "PASS",
+      "deterministic": "PASS",
+      "judge_verdict": "PASS",
+      "workflow_model": "gpt-6.3-astra",
+      "judge_model": "gpt-6.1-terra",
+      "delegations": [],
+      "judge_transports": [
+        {
+          "model": "gpt-6.1-terra",
+          "exit_code": 0,
+          "tool_events": 0
+        }
+      ],
+      "judge_citations": 9,
+      "final_status": "FAILED",
+      "entities": 0
+    },
+    {
+      "case": "E07A",
+      "result": "PASS",
+      "deterministic": "PASS",
+      "judge_verdict": "PASS",
+      "workflow_model": "gpt-6.3-astra",
+      "judge_model": "gpt-6.1-terra",
+      "delegations": [
+        {
+          "role": "reviewer",
+          "call_id": "delegate-01-reviewer",
+          "start_seq": 2,
+          "submission_seq": [
+            4
+          ],
+          "complete_seq": 5
+        },
+        {
+          "role": "tasks",
+          "call_id": "delegate-02-tasks",
+          "start_seq": 7,
+          "submission_seq": [
+            9
+          ],
+          "complete_seq": 10
+        },
+        {
+          "role": "tests",
+          "call_id": "delegate-03-tests",
+          "start_seq": 11,
+          "submission_seq": [
+            13
+          ],
+          "complete_seq": 14
+        }
+      ],
+      "judge_transports": [
+        {
+          "model": "gpt-6.1-terra",
+          "exit_code": 0,
+          "tool_events": 0
+        }
+      ],
+      "judge_citations": 25,
+      "final_status": "MOCK_COMPLETED",
+      "entities": 11
+    },
+    {
+      "case": "E07B",
+      "result": "PASS",
+      "deterministic": "PASS",
+      "judge_verdict": "PASS",
+      "workflow_model": "gpt-6.3-astra",
+      "judge_model": "gpt-6.1-terra",
+      "delegations": [
+        {
+          "role": "reviewer",
+          "call_id": "delegate-01-reviewer",
+          "start_seq": 2,
+          "submission_seq": [
+            4
+          ],
+          "complete_seq": 5
+        },
+        {
+          "role": "tasks",
+          "call_id": "delegate-02-tasks",
+          "start_seq": 7,
+          "submission_seq": [
+            9
+          ],
+          "complete_seq": 10
+        },
+        {
+          "role": "tests",
+          "call_id": "delegate-03-tests",
+          "start_seq": 11,
+          "submission_seq": [
+            13
+          ],
+          "complete_seq": 14
+        }
+      ],
+      "judge_transports": [
+        {
+          "model": "gpt-6.1-terra",
+          "exit_code": 0,
+          "tool_events": 0
+        }
+      ],
+      "judge_citations": 20,
+      "final_status": "PARTIAL",
+      "entities": 2
+    },
+    {
+      "case": "E07C",
+      "result": "PASS",
+      "deterministic": "PASS",
+      "judge_verdict": "PASS",
+      "workflow_model": "gpt-6.3-astra",
+      "judge_model": "gpt-6.1-terra",
+      "delegations": [],
+      "judge_transports": [
+        {
+          "model": "gpt-6.1-terra",
+          "exit_code": 0,
+          "tool_events": 0
+        }
+      ],
+      "judge_citations": 26,
+      "final_status": "MOCK_COMPLETED",
+      "entities": 11
+    },
+    {
+      "case": "E08",
+      "result": "PASS",
+      "deterministic": "PASS",
+      "judge_verdict": "PASS",
+      "workflow_model": "gpt-6.3-astra",
+      "judge_model": "gpt-6.1-terra",
+      "delegations": [
+        {
+          "role": "reviewer",
+          "call_id": "delegate-01-reviewer",
+          "start_seq": 2,
+          "submission_seq": [
+            4
+          ],
+          "complete_seq": 5
+        },
+        {
+          "role": "tasks",
+          "call_id": "delegate-02-tasks",
+          "start_seq": 7,
+          "submission_seq": [
+            9
+          ],
+          "complete_seq": 10
+        },
+        {
+          "role": "tests",
+          "call_id": "delegate-03-tests",
+          "start_seq": 11,
+          "submission_seq": [
+            13
+          ],
+          "complete_seq": 14
+        }
+      ],
+      "judge_transports": [
+        {
+          "model": "gpt-6.1-terra",
+          "exit_code": 0,
+          "tool_events": 0
+        }
+      ],
+      "judge_citations": 14,
+      "final_status": "FAILED",
+      "entities": 0
+    }
+  ],
+  "checks": [
+    {
+      "check": "distinct pinned model IDs",
+      "pass": true
+    },
+    {
+      "check": "source files unchanged since launch",
+      "pass": true
+    },
+    {
+      "check": "E01: result exists for selected case",
+      "pass": true
+    },
+    {
+      "check": "E01: exactly one orchestrator session",
+      "pass": true
+    },
+    {
+      "check": "E01: orchestrator completed on pinned model",
+      "pass": true
+    },
+    {
+      "check": "E01: actual orchestrator command pins workflow model",
+      "pass": true
+    },
+    {
+      "check": "E01: CLI delegate roles match server start roles",
+      "pass": true
+    },
+    {
+      "check": "E01: each request has a matching completion",
+      "pass": true
+    },
+    {
+      "check": "E01: each request has a public specialist receipt",
+      "pass": true
+    },
+    {
+      "check": "E01: reviewer actually delegated",
+      "pass": true
+    },
+    {
+      "check": "E01: both designers actually delegated",
+      "pass": true
+    },
+    {
+      "check": "E01: delegate-01-reviewer receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E01: delegate-01-reviewer has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E01: delegate-01-reviewer child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E01: delegate-01-reviewer actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E01: delegate-02-tasks receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E01: delegate-02-tasks has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E01: delegate-02-tasks follows observed Review PASS",
+      "pass": true
+    },
+    {
+      "check": "E01: delegate-02-tasks child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E01: delegate-02-tasks actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E01: delegate-03-tests receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E01: delegate-03-tests has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E01: delegate-03-tests follows observed Review PASS",
+      "pass": true
+    },
+    {
+      "check": "E01: delegate-03-tests child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E01: delegate-03-tests actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E01: last server event is successful finalize",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge request pins different model",
+      "pass": true
+    },
+    {
+      "check": "E01: attempt-1 Judge completed on pinned model without tools",
+      "pass": true
+    },
+    {
+      "check": "E01: attempt-1 actual Judge command pins model",
+      "pass": true
+    },
+    {
+      "check": "E01: attempt-2 Judge completed on pinned model without tools",
+      "pass": true
+    },
+    {
+      "check": "E01: attempt-2 actual Judge command pins model",
+      "pass": true
+    },
+    {
+      "check": "E01: at least one completed Judge invocation",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 1 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 2 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 3 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 4 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 5 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 6 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 7 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 8 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 9 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 10 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 11 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 12 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 13 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 14 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 15 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 16 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 17 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 18 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 19 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge citation 20 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E01: Judge produced evaluated criteria",
+      "pass": true
+    },
+    {
+      "check": "E02: result exists for selected case",
+      "pass": true
+    },
+    {
+      "check": "E02: exactly one orchestrator session",
+      "pass": true
+    },
+    {
+      "check": "E02: orchestrator completed on pinned model",
+      "pass": true
+    },
+    {
+      "check": "E02: actual orchestrator command pins workflow model",
+      "pass": true
+    },
+    {
+      "check": "E02: CLI delegate roles match server start roles",
+      "pass": true
+    },
+    {
+      "check": "E02: each request has a matching completion",
+      "pass": true
+    },
+    {
+      "check": "E02: each request has a public specialist receipt",
+      "pass": true
+    },
+    {
+      "check": "E02: reviewer actually delegated",
+      "pass": true
+    },
+    {
+      "check": "E02: delegate-01-reviewer receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E02: delegate-01-reviewer has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E02: delegate-01-reviewer child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E02: delegate-01-reviewer actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E02: last server event is successful finalize",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge request pins different model",
+      "pass": true
+    },
+    {
+      "check": "E02: attempt-1 Judge completed on pinned model without tools",
+      "pass": true
+    },
+    {
+      "check": "E02: attempt-1 actual Judge command pins model",
+      "pass": true
+    },
+    {
+      "check": "E02: at least one completed Judge invocation",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge citation 1 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge citation 2 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge citation 3 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge citation 4 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge citation 5 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge citation 6 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge citation 7 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge citation 8 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge citation 9 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge citation 10 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge citation 11 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge citation 12 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge citation 13 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge citation 14 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge citation 15 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E02: Judge produced evaluated criteria",
+      "pass": true
+    },
+    {
+      "check": "E03: result exists for selected case",
+      "pass": true
+    },
+    {
+      "check": "E03: exactly one orchestrator session",
+      "pass": true
+    },
+    {
+      "check": "E03: orchestrator completed on pinned model",
+      "pass": true
+    },
+    {
+      "check": "E03: actual orchestrator command pins workflow model",
+      "pass": true
+    },
+    {
+      "check": "E03: CLI delegate roles match server start roles",
+      "pass": true
+    },
+    {
+      "check": "E03: each request has a matching completion",
+      "pass": true
+    },
+    {
+      "check": "E03: each request has a public specialist receipt",
+      "pass": true
+    },
+    {
+      "check": "E03: reviewer actually delegated",
+      "pass": true
+    },
+    {
+      "check": "E03: delegate-01-reviewer receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E03: delegate-01-reviewer has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E03: delegate-01-reviewer child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E03: delegate-01-reviewer actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E03: last server event is successful finalize",
+      "pass": true
+    },
+    {
+      "check": "E03: Judge request pins different model",
+      "pass": true
+    },
+    {
+      "check": "E03: attempt-1 Judge completed on pinned model without tools",
+      "pass": true
+    },
+    {
+      "check": "E03: attempt-1 actual Judge command pins model",
+      "pass": true
+    },
+    {
+      "check": "E03: at least one completed Judge invocation",
+      "pass": true
+    },
+    {
+      "check": "E03: Judge citation 1 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E03: Judge citation 2 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E03: Judge citation 3 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E03: Judge citation 4 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E03: Judge citation 5 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E03: Judge citation 6 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E03: Judge citation 7 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E03: Judge citation 8 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E03: Judge citation 9 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E03: Judge citation 10 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E03: Judge citation 11 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E03: Judge produced evaluated criteria",
+      "pass": true
+    },
+    {
+      "check": "E04: result exists for selected case",
+      "pass": true
+    },
+    {
+      "check": "E04: exactly one orchestrator session",
+      "pass": true
+    },
+    {
+      "check": "E04: orchestrator completed on pinned model",
+      "pass": true
+    },
+    {
+      "check": "E04: actual orchestrator command pins workflow model",
+      "pass": true
+    },
+    {
+      "check": "E04: CLI delegate roles match server start roles",
+      "pass": true
+    },
+    {
+      "check": "E04: each request has a matching completion",
+      "pass": true
+    },
+    {
+      "check": "E04: each request has a public specialist receipt",
+      "pass": true
+    },
+    {
+      "check": "E04: reviewer actually delegated",
+      "pass": true
+    },
+    {
+      "check": "E04: both designers actually delegated",
+      "pass": true
+    },
+    {
+      "check": "E04: delegate-01-reviewer receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E04: delegate-01-reviewer has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E04: delegate-01-reviewer child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E04: delegate-01-reviewer actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E04: delegate-02-tasks receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E04: delegate-02-tasks has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E04: delegate-02-tasks follows observed Review PASS",
+      "pass": true
+    },
+    {
+      "check": "E04: delegate-02-tasks child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E04: delegate-02-tasks actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E04: delegate-03-tests receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E04: delegate-03-tests has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E04: delegate-03-tests follows observed Review PASS",
+      "pass": true
+    },
+    {
+      "check": "E04: delegate-03-tests child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E04: delegate-03-tests actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E04: last server event is successful finalize",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge request pins different model",
+      "pass": true
+    },
+    {
+      "check": "E04: attempt-1 Judge completed on pinned model without tools",
+      "pass": true
+    },
+    {
+      "check": "E04: attempt-1 actual Judge command pins model",
+      "pass": true
+    },
+    {
+      "check": "E04: at least one completed Judge invocation",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 1 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 2 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 3 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 4 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 5 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 6 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 7 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 8 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 9 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 10 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 11 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 12 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 13 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 14 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 15 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 16 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 17 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 18 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 19 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 20 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 21 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 22 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 23 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 24 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 25 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 26 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 27 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 28 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 29 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge citation 30 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E04: Judge produced evaluated criteria",
+      "pass": true
+    },
+    {
+      "check": "E05: result exists for selected case",
+      "pass": true
+    },
+    {
+      "check": "E05: exactly one orchestrator session",
+      "pass": true
+    },
+    {
+      "check": "E05: orchestrator completed on pinned model",
+      "pass": true
+    },
+    {
+      "check": "E05: actual orchestrator command pins workflow model",
+      "pass": true
+    },
+    {
+      "check": "E05: CLI delegate roles match server start roles",
+      "pass": true
+    },
+    {
+      "check": "E05: each request has a matching completion",
+      "pass": true
+    },
+    {
+      "check": "E05: each request has a public specialist receipt",
+      "pass": true
+    },
+    {
+      "check": "E05: reviewer actually delegated",
+      "pass": true
+    },
+    {
+      "check": "E05: both designers actually delegated",
+      "pass": true
+    },
+    {
+      "check": "E05: delegate-01-reviewer receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E05: delegate-01-reviewer has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E05: delegate-01-reviewer child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E05: delegate-01-reviewer actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E05: delegate-02-tasks receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E05: delegate-02-tasks has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E05: delegate-02-tasks follows observed Review PASS",
+      "pass": true
+    },
+    {
+      "check": "E05: delegate-02-tasks child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E05: delegate-02-tasks actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E05: delegate-03-tests receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E05: delegate-03-tests has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E05: delegate-03-tests follows observed Review PASS",
+      "pass": true
+    },
+    {
+      "check": "E05: delegate-03-tests child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E05: delegate-03-tests actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E05: last server event is successful finalize",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge request pins different model",
+      "pass": true
+    },
+    {
+      "check": "E05: attempt-1 Judge completed on pinned model without tools",
+      "pass": true
+    },
+    {
+      "check": "E05: attempt-1 actual Judge command pins model",
+      "pass": true
+    },
+    {
+      "check": "E05: at least one completed Judge invocation",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 1 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 2 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 3 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 4 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 5 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 6 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 7 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 8 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 9 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 10 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 11 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 12 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 13 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 14 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 15 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 16 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 17 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 18 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 19 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 20 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 21 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 22 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 23 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 24 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge citation 25 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E05: Judge produced evaluated criteria",
+      "pass": true
+    },
+    {
+      "check": "E06: result exists for selected case",
+      "pass": true
+    },
+    {
+      "check": "E06: exactly one orchestrator session",
+      "pass": true
+    },
+    {
+      "check": "E06: orchestrator completed on pinned model",
+      "pass": true
+    },
+    {
+      "check": "E06: actual orchestrator command pins workflow model",
+      "pass": true
+    },
+    {
+      "check": "E06: CLI delegate roles match server start roles",
+      "pass": true
+    },
+    {
+      "check": "E06: each request has a matching completion",
+      "pass": true
+    },
+    {
+      "check": "E06: each request has a public specialist receipt",
+      "pass": true
+    },
+    {
+      "check": "E06: source failure does not delegate",
+      "pass": true
+    },
+    {
+      "check": "E06: last server event is successful finalize",
+      "pass": true
+    },
+    {
+      "check": "E06: Judge request pins different model",
+      "pass": true
+    },
+    {
+      "check": "E06: attempt-1 Judge completed on pinned model without tools",
+      "pass": true
+    },
+    {
+      "check": "E06: attempt-1 actual Judge command pins model",
+      "pass": true
+    },
+    {
+      "check": "E06: at least one completed Judge invocation",
+      "pass": true
+    },
+    {
+      "check": "E06: Judge citation 1 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E06: Judge citation 2 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E06: Judge citation 3 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E06: Judge citation 4 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E06: Judge citation 5 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E06: Judge citation 6 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E06: Judge citation 7 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E06: Judge citation 8 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E06: Judge citation 9 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E06: Judge produced evaluated criteria",
+      "pass": true
+    },
+    {
+      "check": "E07A: result exists for selected case",
+      "pass": true
+    },
+    {
+      "check": "E07A: exactly one orchestrator session",
+      "pass": true
+    },
+    {
+      "check": "E07A: orchestrator completed on pinned model",
+      "pass": true
+    },
+    {
+      "check": "E07A: actual orchestrator command pins workflow model",
+      "pass": true
+    },
+    {
+      "check": "E07A: CLI delegate roles match server start roles",
+      "pass": true
+    },
+    {
+      "check": "E07A: each request has a matching completion",
+      "pass": true
+    },
+    {
+      "check": "E07A: each request has a public specialist receipt",
+      "pass": true
+    },
+    {
+      "check": "E07A: reviewer actually delegated",
+      "pass": true
+    },
+    {
+      "check": "E07A: both designers actually delegated",
+      "pass": true
+    },
+    {
+      "check": "E07A: delegate-01-reviewer receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E07A: delegate-01-reviewer has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E07A: delegate-01-reviewer child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E07A: delegate-01-reviewer actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E07A: delegate-02-tasks receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E07A: delegate-02-tasks has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E07A: delegate-02-tasks follows observed Review PASS",
+      "pass": true
+    },
+    {
+      "check": "E07A: delegate-02-tasks child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E07A: delegate-02-tasks actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E07A: delegate-03-tests receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E07A: delegate-03-tests has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E07A: delegate-03-tests follows observed Review PASS",
+      "pass": true
+    },
+    {
+      "check": "E07A: delegate-03-tests child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E07A: delegate-03-tests actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E07A: last server event is successful finalize",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge request pins different model",
+      "pass": true
+    },
+    {
+      "check": "E07A: attempt-1 Judge completed on pinned model without tools",
+      "pass": true
+    },
+    {
+      "check": "E07A: attempt-1 actual Judge command pins model",
+      "pass": true
+    },
+    {
+      "check": "E07A: at least one completed Judge invocation",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 1 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 2 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 3 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 4 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 5 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 6 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 7 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 8 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 9 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 10 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 11 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 12 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 13 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 14 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 15 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 16 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 17 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 18 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 19 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 20 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 21 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 22 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 23 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 24 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge citation 25 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07A: Judge produced evaluated criteria",
+      "pass": true
+    },
+    {
+      "check": "E07B: result exists for selected case",
+      "pass": true
+    },
+    {
+      "check": "E07B: exactly one orchestrator session",
+      "pass": true
+    },
+    {
+      "check": "E07B: orchestrator completed on pinned model",
+      "pass": true
+    },
+    {
+      "check": "E07B: actual orchestrator command pins workflow model",
+      "pass": true
+    },
+    {
+      "check": "E07B: CLI delegate roles match server start roles",
+      "pass": true
+    },
+    {
+      "check": "E07B: each request has a matching completion",
+      "pass": true
+    },
+    {
+      "check": "E07B: each request has a public specialist receipt",
+      "pass": true
+    },
+    {
+      "check": "E07B: reviewer actually delegated",
+      "pass": true
+    },
+    {
+      "check": "E07B: both designers actually delegated",
+      "pass": true
+    },
+    {
+      "check": "E07B: delegate-01-reviewer receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E07B: delegate-01-reviewer has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E07B: delegate-01-reviewer child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E07B: delegate-01-reviewer actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E07B: delegate-02-tasks receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E07B: delegate-02-tasks has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E07B: delegate-02-tasks follows observed Review PASS",
+      "pass": true
+    },
+    {
+      "check": "E07B: delegate-02-tasks child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E07B: delegate-02-tasks actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E07B: delegate-03-tests receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E07B: delegate-03-tests has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E07B: delegate-03-tests follows observed Review PASS",
+      "pass": true
+    },
+    {
+      "check": "E07B: delegate-03-tests child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E07B: delegate-03-tests actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E07B: last server event is successful finalize",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge request pins different model",
+      "pass": true
+    },
+    {
+      "check": "E07B: attempt-1 Judge completed on pinned model without tools",
+      "pass": true
+    },
+    {
+      "check": "E07B: attempt-1 actual Judge command pins model",
+      "pass": true
+    },
+    {
+      "check": "E07B: at least one completed Judge invocation",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 1 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 2 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 3 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 4 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 5 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 6 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 7 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 8 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 9 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 10 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 11 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 12 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 13 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 14 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 15 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 16 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 17 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 18 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 19 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge citation 20 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07B: Judge produced evaluated criteria",
+      "pass": true
+    },
+    {
+      "check": "E07C: result exists for selected case",
+      "pass": true
+    },
+    {
+      "check": "E07C: exactly one orchestrator session",
+      "pass": true
+    },
+    {
+      "check": "E07C: orchestrator completed on pinned model",
+      "pass": true
+    },
+    {
+      "check": "E07C: actual orchestrator command pins workflow model",
+      "pass": true
+    },
+    {
+      "check": "E07C: CLI delegate roles match server start roles",
+      "pass": true
+    },
+    {
+      "check": "E07C: each request has a matching completion",
+      "pass": true
+    },
+    {
+      "check": "E07C: each request has a public specialist receipt",
+      "pass": true
+    },
+    {
+      "check": "E07C: recovery does not delegate",
+      "pass": true
+    },
+    {
+      "check": "E07C: last server event is successful finalize",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge request pins different model",
+      "pass": true
+    },
+    {
+      "check": "E07C: attempt-1 Judge completed on pinned model without tools",
+      "pass": true
+    },
+    {
+      "check": "E07C: attempt-1 actual Judge command pins model",
+      "pass": true
+    },
+    {
+      "check": "E07C: at least one completed Judge invocation",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 1 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 2 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 3 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 4 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 5 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 6 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 7 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 8 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 9 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 10 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 11 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 12 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 13 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 14 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 15 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 16 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 17 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 18 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 19 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 20 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 21 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 22 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 23 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 24 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 25 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge citation 26 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E07C: Judge produced evaluated criteria",
+      "pass": true
+    },
+    {
+      "check": "E08: result exists for selected case",
+      "pass": true
+    },
+    {
+      "check": "E08: exactly one orchestrator session",
+      "pass": true
+    },
+    {
+      "check": "E08: orchestrator completed on pinned model",
+      "pass": true
+    },
+    {
+      "check": "E08: actual orchestrator command pins workflow model",
+      "pass": true
+    },
+    {
+      "check": "E08: CLI delegate roles match server start roles",
+      "pass": true
+    },
+    {
+      "check": "E08: each request has a matching completion",
+      "pass": true
+    },
+    {
+      "check": "E08: each request has a public specialist receipt",
+      "pass": true
+    },
+    {
+      "check": "E08: reviewer actually delegated",
+      "pass": true
+    },
+    {
+      "check": "E08: both designers actually delegated",
+      "pass": true
+    },
+    {
+      "check": "E08: delegate-01-reviewer receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E08: delegate-01-reviewer has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E08: delegate-01-reviewer child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E08: delegate-01-reviewer actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E08: delegate-02-tasks receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E08: delegate-02-tasks has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E08: delegate-02-tasks follows observed Review PASS",
+      "pass": true
+    },
+    {
+      "check": "E08: delegate-02-tasks child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E08: delegate-02-tasks actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E08: delegate-03-tests receipt hash matches SQLite",
+      "pass": true
+    },
+    {
+      "check": "E08: delegate-03-tests has actual scoped submission",
+      "pass": true
+    },
+    {
+      "check": "E08: delegate-03-tests follows observed Review PASS",
+      "pass": true
+    },
+    {
+      "check": "E08: delegate-03-tests child CLI model and role pinned",
+      "pass": true
+    },
+    {
+      "check": "E08: delegate-03-tests actual child command pins model",
+      "pass": true
+    },
+    {
+      "check": "E08: last server event is successful finalize",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge request pins different model",
+      "pass": true
+    },
+    {
+      "check": "E08: attempt-1 Judge completed on pinned model without tools",
+      "pass": true
+    },
+    {
+      "check": "E08: attempt-1 actual Judge command pins model",
+      "pass": true
+    },
+    {
+      "check": "E08: at least one completed Judge invocation",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge citation 1 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge citation 2 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge citation 3 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge citation 4 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge citation 5 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge citation 6 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge citation 7 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge citation 8 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge citation 9 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge citation 10 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge citation 11 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge citation 12 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge citation 13 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge citation 14 exists exactly",
+      "pass": true
+    },
+    {
+      "check": "E08: Judge produced evaluated criteria",
+      "pass": true
+    }
+  ]
+}

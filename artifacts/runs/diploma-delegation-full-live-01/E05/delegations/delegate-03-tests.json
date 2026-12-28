@@ -1,0 +1,13 @@
+{
+  "phase": "delegate-03-tests",
+  "role": "tests",
+  "model": "gpt-6.3-astra",
+  "requested_by": "orchestrator",
+  "text": "Отправлены 9 тест-кейсов (TC-001–TC-009). Мок подтвердил приём с первой попытки.\n\n- Покрыты REQ-A и REQ-B без исключений.\n- Проверяемые длины — 0, 1, 2, 8, 99, 100, 101, 102 и 150 символов.\n- Включены проверки сообщений и сохранности предыдущей заметки при отказе.\n\nРезультат Design Gate пока неизвестен.",
+  "exit_code": 0,
+  "ok": true,
+  "transport_error": null,
+  "errors": [],
+  "nested_tool_audit_complete": false,
+  "submission_seq": 13
+}

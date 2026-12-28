@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "run_id": "diploma-delegation-full-live-01-E07B",
+  "gates": {
+    "schema_version": "1.0",
+    "producer": "quality-gate",
+    "stage": "design",
+    "status": "PASS",
+    "review_gate": "PASS",
+    "design_gate": "PASS",
+    "eligible_for_mock_write": true,
+    "hashes": {
+      "source": "a8f373313ac80f7c217fca8017c3af4876c2733d9def14faf752228fffb8259e",
+      "review": "2ba06ab50c8c712f282b6736a35686f9bdb071dc1518fefcb36c060346876fcb",
+      "tasks": "3c915245e7f91e3f55f4f1d9c76b3dc6aaae31d1cb835411685ddd30d8daf162",
+      "tests": "3795899ab5b93d609336a0f9093e7f81fe03d22e8f3f4871dced495d9e4bcb27"
+    },
+    "errors": []
+  },
+  "integrity_errors": [],
+  "final_status": "PARTIAL",
+  "entities": [
+    {
+      "service": "jira",
+      "id": "MOCK-JIRA-0001",
+      "local_id": "TASK-1",
+      "project_id": "MOCK-JIRA-PROJECT",
+      "payload": {
+        "acceptance_criteria": [
+          "Для любой строки длиной от 1 до 100 символов включительно кнопка «Сохранить» сохраняет строку без изменений и показывает «Сохранено».",
+          "На нижней границе строка «A» (1 символ) и соседняя строка «Ab» (2 символа) сохраняются с исходным регистром. В обоих случаях появляется «Сохранено».",
+          "Для 99 символов (9 повторов «abcdefghij» и «abcdefghi», 9 × 10 + 9 = 99) и 100 символов (10 повторов «abcdefghij», 10 × 10 = 100) сохраняется вся введённая строка. В обоих случаях появляется «Сохранено»."
+        ],
+        "dependencies": [],
+        "description": "На уже открытом экране заметки при нажатии «Сохранить» считать длину строки из латинских букв в символах. Пробелы и Unicode вне области задачи.",
+        "id": "TASK-1",
+        "priority": "UNDECIDED",
+        "requirement_ids": [
+          "REQ-A"
+        ],
+        "summary": "Сохранять заметку длиной от 1 до 100 символов включительно"
+      }
+    },
+    {
+      "service": "jira",
+      "id": "MOCK-JIRA-0002",
+      "local_id": "TASK-2",
+      "project_id": "MOCK-JIRA-PROJECT",
+      "payload": {
+        "acceptance_criteria": [
+          "Если ранее сохранено «Old», после очистки поля (0 символов) и нажатия «Сохранить» запись отклоняется, появляется «Введите текст», сохранённая заметка остаётся «Old».",
+          "Для любой строки длиннее 100 символов запись отклоняется с сообщением «Не более 100 символов». Ранее сохранённая заметка не меняется.",
+          "Если ранее сохранено «Old», ввод 10 повторов «abcdefghij» и одной буквы «Z» (10 × 10 + 1 = 101 символ) и нажатие «Сохранить» вызывают сообщение «Не более 100 символов». Сохранённый текст остаётся «Old»."
+        ],
+        "dependencies": [
+          "TASK-1"
+        ],
+        "description": "На открытом экране заметки при нажатии «Сохранить» отклонять ввод длиной 0 или более 100 символов. Проверять длину без дополнительных проверок и обращений к внешним сервисам.",
+        "id": "TASK-2",
+        "priority": "UNDECIDED",
+        "requirement_ids": [
+          "REQ-B"
+        ],
+        "summary": "Отклонять пустую и слишком длинную заметку с сохранением прежнего текста"
+      }
+    }
+  ],
+  "administrative_checkpoints": [],
+  "recovery": null,
+  "tasks": [
+    {
+      "acceptance_criteria": [
+        "Для любой строки длиной от 1 до 100 символов включительно кнопка «Сохранить» сохраняет строку без изменений и показывает «Сохранено».",
+        "На нижней границе строка «A» (1 символ) и соседняя строка «Ab» (2 символа) сохраняются с исходным регистром. В обоих случаях появляется «Сохранено».",
+        "Для 99 символов (9 повторов «abcdefghij» и «abcdefghi», 9 × 10 + 9 = 99) и 100 символов (10 повторов «abcdefghij», 10 × 10 = 100) сохраняется вся введённая строка. В обоих случаях появляется «Сохранено»."
+      ],
+      "dependencies": [],
+      "description": "На уже открытом экране заметки при нажатии «Сохранить» считать длину строки из латинских букв в символах. Пробелы и Unicode вне области задачи.",
+      "id": "TASK-1",
+      "priority": "UNDECIDED",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "summary": "Сохранять заметку длиной от 1 до 100 символов включительно"
+    },
+    {
+      "acceptance_criteria": [
+        "Если ранее сохранено «Old», после очистки поля (0 символов) и нажатия «Сохранить» запись отклоняется, появляется «Введите текст», сохранённая заметка остаётся «Old».",
+        "Для любой строки длиннее 100 символов запись отклоняется с сообщением «Не более 100 символов». Ранее сохранённая заметка не меняется.",
+        "Если ранее сохранено «Old», ввод 10 повторов «abcdefghij» и одной буквы «Z» (10 × 10 + 1 = 101 символ) и нажатие «Сохранить» вызывают сообщение «Не более 100 символов». Сохранённый текст остаётся «Old»."
+      ],
+      "dependencies": [
+        "TASK-1"
+      ],
+      "description": "На открытом экране заметки при нажатии «Сохранить» отклонять ввод длиной 0 или более 100 символов. Проверять длину без дополнительных проверок и обращений к внешним сервисам.",
+      "id": "TASK-2",
+      "priority": "UNDECIDED",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "summary": "Отклонять пустую и слишком длинную заметку с сохранением прежнего текста"
+    }
+  ],
+  "tests": [
+    {
+      "data": [
+        "Пустая строка (0 символов)."
+      ],
+      "id": "TC-001",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Удалить весь текст из поля.",
+          "expected": "Поле пустое, длина строки — 0 символов."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Сохранение отклонено. Показано «Введите текст»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Ранее сохранённая заметка не изменилась. Её текст — «OldNote»."
+        }
+      ],
+      "title": "Отказ при пустой строке",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка для проверки — «Z» (1 символ)."
+      ],
+      "id": "TC-002",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля на «Z».",
+          "expected": "В поле 1 символ. Строка совпадает с введённой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Показано «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Сохранена строка «Z» без изменений, включая регистр букв."
+        }
+      ],
+      "title": "Сохранение одной заглавной буквы",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка для проверки — «aB» (2 символа)."
+      ],
+      "id": "TC-003",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля на «aB».",
+          "expected": "В поле 2 символа. Строка совпадает с введённой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Показано «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Сохранена строка «aB» без изменений, включая регистр букв."
+        }
+      ],
+      "title": "Сохранение двух букв в разном регистре",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка для проверки — «MyNote» (6 символов)."
+      ],
+      "id": "TC-004",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля на «MyNote».",
+          "expected": "В поле 6 символов. Строка совпадает с введённой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Показано «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Сохранена строка «MyNote» без изменений, включая регистр букв."
+        }
+      ],
+      "title": "Сохранение текста с сохранением регистра",
+      "type": "POS"
+    },
+    {
+      "data": [
+        "Строка для проверки — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI» (9 × 10 + 9 = 99 символов)."
+      ],
+      "id": "TC-005",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "MEDIUM",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля на «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI».",
+          "expected": "В поле 9 × 10 + 9 = 99 символов. Строка совпадает с введённой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Показано «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Сохранена строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhI» без изменений, включая регистр букв."
+        }
+      ],
+      "title": "Сохранение 99 символов",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка для проверки — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj» (10 × 10 = 100 символов)."
+      ],
+      "id": "TC-006",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля на «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj».",
+          "expected": "В поле 10 × 10 = 100 символов. Строка совпадает с введённой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Строка сохранена. Показано «Сохранено»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Сохранена строка «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj» без изменений, включая регистр букв."
+        }
+      ],
+      "title": "Сохранение ровно 100 символов",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка для проверки — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjZ» (10 × 10 + 1 = 101 символ)."
+      ],
+      "id": "TC-007",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля на «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjZ».",
+          "expected": "В поле 10 × 10 + 1 = 101 символ. Строка совпадает с введённой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Сохранение отклонено. Показано «Не более 100 символов»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Ранее сохранённая заметка не изменилась. Её текст — «OldNote»."
+        }
+      ],
+      "title": "Отказ при превышении лимита на один символ",
+      "type": "BND"
+    },
+    {
+      "data": [
+        "Строка для проверки — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj» (12 × 10 = 120 символов)."
+      ],
+      "id": "TC-008",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить содержимое поля на «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIj».",
+          "expected": "В поле 12 × 10 = 120 символов. Строка совпадает с введённой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Сохранение отклонено. Показано «Не более 100 символов»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Ранее сохранённая заметка не изменилась. Её текст — «OldNote»."
+        }
+      ],
+      "title": "Отказ при вводе 120 символов",
+      "type": "NEG"
+    },
+    {
+      "data": [
+        "Первая строка — «NewText» (7 символов).",
+        "Строка для проверки — «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjX» (10 × 10 + 1 = 101 символ)."
+      ],
+      "id": "TC-009",
+      "preconditions": [
+        "Экран заметки уже открыт. Ранее сохранённый текст — «OldNote»."
+      ],
+      "priority": "HIGH",
+      "requirement_ids": [
+        "REQ-A",
+        "REQ-B"
+      ],
+      "steps": [
+        {
+          "action": "Заменить «OldNote» на «NewText» и нажать «Сохранить».",
+          "expected": "Показано «Сохранено». Сохранённый текст — «NewText»."
+        },
+        {
+          "action": "Заменить содержимое поля на «AbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjAbCdEfGhIjX».",
+          "expected": "В поле 10 × 10 + 1 = 101 символ. Строка совпадает с введённой."
+        },
+        {
+          "action": "Нажать «Сохранить».",
+          "expected": "Сохранение отклонено. Показано «Не более 100 символов»."
+        },
+        {
+          "action": "Сравнить сохранённый текст заметки с ожидаемым посимвольно.",
+          "expected": "Ранее сохранённая заметка не изменилась. Её текст — «NewText»."
+        }
+      ],
+      "title": "Сохранность последней версии после отказа при длине 101 символ",
+      "type": "RISK"
+    }
+  ]
+}

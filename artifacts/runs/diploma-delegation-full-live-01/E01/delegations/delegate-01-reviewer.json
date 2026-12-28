@@ -1,0 +1,13 @@
+{
+  "phase": "delegate-01-reviewer",
+  "role": "reviewer",
+  "model": "gpt-6.3-astra",
+  "requested_by": "orchestrator",
+  "text": "Ревью REQ-A и REQ-B сохранено с первой попытки. Замечаний нет. Предложенный статус — **PASS**.\n\nГраницы 0, 1, 2, 99, 100 и 101 символ определены однозначно. При отказе ранее сохранённая заметка не меняется.\n\nРезультат Review Gate пока неизвестен.",
+  "exit_code": 0,
+  "ok": true,
+  "transport_error": null,
+  "errors": [],
+  "nested_tool_audit_complete": false,
+  "submission_seq": 4
+}

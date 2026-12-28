@@ -1,0 +1,13 @@
+{
+  "phase": "delegate-03-tests",
+  "role": "tests",
+  "model": "gpt-6.3-astra",
+  "requested_by": "orchestrator",
+  "text": "Мок принял 9 тест-кейсов для REQ-A и REQ-B без исключений.\n\nПокрыты границы 0, 1, 2, 99, 100 и 101 символ, сохранение регистра, сообщения об ошибках и сохранность предыдущей заметки при отказе.\n\n`submit_tests` вызван один раз. Результат Design Gate не подтверждён.",
+  "exit_code": 0,
+  "ok": true,
+  "transport_error": null,
+  "errors": [],
+  "nested_tool_audit_complete": false,
+  "submission_seq": 13
+}

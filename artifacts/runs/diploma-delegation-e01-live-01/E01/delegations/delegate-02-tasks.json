@@ -1,0 +1,13 @@
+{
+  "phase": "delegate-02-tasks",
+  "role": "tasks",
+  "model": "gpt-6.3-astra",
+  "requested_by": "orchestrator",
+  "text": "Локальный мок принял две задачи с первой попытки.\n\n- **TASK-1 (REQ-A)** — сохранение заметки длиной 1–100 символов.\n- **TASK-2 (REQ-B)** — отказ при недопустимой длине с сохранением предыдущего текста.\n\nПокрыты оба требования без исключений. В критериях указаны значения 0, 1, 2, 99, 100 и 101. Приоритеты оставлены `UNDECIDED`, поскольку источник их не определяет.\n\nРезультат общего Design Gate пока неизвестен.",
+  "exit_code": 0,
+  "ok": true,
+  "transport_error": null,
+  "errors": [],
+  "nested_tool_audit_complete": false,
+  "submission_seq": 9
+}
