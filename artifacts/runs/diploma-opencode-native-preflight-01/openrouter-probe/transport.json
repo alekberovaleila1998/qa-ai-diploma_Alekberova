@@ -1,0 +1,26 @@
+{
+  "command": [
+    "opencode",
+    "run",
+    "--standalone",
+    "--model",
+    "openrouter/openai/gpt-6.3-astra",
+    "--format",
+    "json",
+    "--file",
+    "/Users/leila/Documents/ChatGPT/Обучение AI/lesson-07-agent/artifacts/runs/diploma-opencode-native-preflight-01/openrouter-probe/prompt.txt",
+    "Evaluate the attached rubric and evidence. Return only the requested JSON."
+  ],
+  "cwd": "/Users/leila/Documents/ChatGPT/Обучение AI/lesson-07-agent/profiles/diploma-judge",
+  "timeout_seconds": 60,
+  "exit_code": 1,
+  "duration_seconds": 1.148,
+  "engine": "opencode",
+  "model": "openrouter/openai/gpt-6.3-astra",
+  "role": null,
+  "errors": [],
+  "warnings": [],
+  "opaque_code_mode_calls": [],
+  "nested_tool_audit_complete": true,
+  "assistant_text": ""
+}

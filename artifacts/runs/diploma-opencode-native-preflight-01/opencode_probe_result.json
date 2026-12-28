@@ -1,0 +1,15 @@
+{
+  "engine": "opencode",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "exit_code": 1,
+  "error": null,
+  "transport_errors": [],
+  "provider_errors": [
+    {
+      "type": "provider.free-limit",
+      "message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+      "status": 429
+    }
+  ],
+  "public_answer": ""
+}

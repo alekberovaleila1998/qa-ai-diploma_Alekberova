@@ -1,0 +1,2 @@
+{"type":"step_start","timestamp":1798493793186,"sessionID":"ses_d416a974affe3f5iPl0ycB6SDb","part":{"id":"prt_2be956ba2001urapilDINxXnZX","sessionID":"ses_d416a974affe3f5iPl0ycB6SDb","messageID":"msg_2be956a2d001mF3Fc10regejyu","type":"step-start","snapshot":"7c966facb8381236605857739ee0c5ad36eb3307"}}
+{"type":"error","timestamp":1798493793203,"sessionID":"ses_d416a974affe3f5iPl0ycB6SDb","error":{"type":"provider.auth","message":"Access denied by security policy.","status":403,"response":{"body":"{ \"success\": false, \"error\": \"Access denied by security policy.\" }"}}}

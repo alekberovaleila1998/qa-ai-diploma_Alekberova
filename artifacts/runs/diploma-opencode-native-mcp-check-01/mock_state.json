@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "run_id": "diploma-opencode-native-mcp-check-01",
+  "logical_workflow_id": "diploma-opencode-native-mcp-check-01",
+  "entities": [],
+  "approved_hashes": null,
+  "gate_active": false
+}

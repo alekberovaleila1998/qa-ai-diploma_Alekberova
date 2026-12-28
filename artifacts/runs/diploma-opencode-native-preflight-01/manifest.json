@@ -1,0 +1,5 @@
+{
+  "purpose": "live OpenCode model connectivity only; not a workflow eval",
+  "model": "openrouter/openai/gpt-6.3-astra",
+  "engine": "opencode"
+}

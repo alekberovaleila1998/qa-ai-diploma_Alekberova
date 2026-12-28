@@ -6,7 +6,7 @@
 
 | Пункт | Статус | Реализация и доказательства |
 | --- | --- | --- |
-| Использование OpenCode | Не подтверждено живым дипломным workflow | [Профиль](../../../profiles/diploma/.opencode/opencode.jsonc), [launcher и диагностика](../opencode_mcp.md) есть; успешный полный eval выполнен через Codex |
+| Использование OpenCode | Открыто: запуск модели заблокирован | [Последняя попытка](../../../artifacts/runs/diploma-opencode-native-preflight-01/qa_audit.md): OpenRouter 403, встроенный провайдер 429 (квота). Диагностика подтверждает четыре MCP и права нативных сабагентов; живой workflow/Judge не выполнились. Успешный полный eval выполнен через Codex |
 | 1. Confluence / Jira / TMS через MCP/API | Выполнено в согласованном моковом режиме | [Три SQLite-мока](../../../diploma/mocks.py), [role-scoped MCP](../../../diploma/mcp_server.py), [контракты](../contracts.md); полный проход и ошибки сохранены в full-live-05 |
 | 2. Три специалиста | Выполнено | [Reviewer](../../../profiles/diploma/agents/reviewer.md), [task designer](../../../profiles/diploma/agents/task-designer.md), [test designer](../../../profiles/diploma/agents/test-designer.md); отдельные реальные модельные сессии |
 | 3. Skills для специалистов | Выполнено | [Requirement review](../../../profiles/diploma/.opencode/skills/diploma-requirement-review/SKILL.md), [task design](../../../profiles/diploma/.opencode/skills/diploma-task-design/SKILL.md), [test design](../../../profiles/diploma/.opencode/skills/diploma-test-design/SKILL.md) задают задачи, алгоритм, ограничения и поля submit |

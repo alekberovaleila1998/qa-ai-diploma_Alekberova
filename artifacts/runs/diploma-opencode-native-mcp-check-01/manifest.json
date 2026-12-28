@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "managed": true,
+  "run_id": "diploma-opencode-native-mcp-check-01",
+  "profile": "profiles/diploma",
+  "fixtures": [
+    "evals/diploma/v1/inputs/notes.json"
+  ],
+  "agent_execution": "not_yet_verified",
+  "judge_execution": false,
+  "real_integrations": false
+}

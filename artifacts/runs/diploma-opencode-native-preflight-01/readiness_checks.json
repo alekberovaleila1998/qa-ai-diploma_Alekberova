@@ -1,0 +1,66 @@
+{
+  "engine": "opencode",
+  "version": "2.4.5",
+  "git_head": "287ca3b1551836bd6acdc4ce15afb698dd816c40",
+  "mcp_connected": 4,
+  "file_tool_denials": 28,
+  "native_delegation_permissions": [
+    {
+      "agent": "diploma-orchestrator",
+      "action": "subagent",
+      "resource": "diploma-requirement-reviewer",
+      "decision": "allow",
+      "pass": true
+    },
+    {
+      "agent": "diploma-orchestrator",
+      "action": "subagent",
+      "resource": "diploma-task-designer",
+      "decision": "allow",
+      "pass": true
+    },
+    {
+      "agent": "diploma-orchestrator",
+      "action": "subagent",
+      "resource": "diploma-test-designer",
+      "decision": "allow",
+      "pass": true
+    }
+  ],
+  "observed_mcp_operations": 0,
+  "entities": 0,
+  "model_workflow_executed": false,
+  "judge_executed": false,
+  "blockers": [
+    {
+      "engine": "opencode",
+      "model": "openrouter/openai/gpt-6.3-astra",
+      "exit_code": 1,
+      "error": null,
+      "transport_errors": [],
+      "provider_errors": [
+        {
+          "type": "provider.auth",
+          "message": "Access denied by security policy.",
+          "status": 403
+        }
+      ],
+      "public_answer": ""
+    },
+    {
+      "engine": "opencode",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "exit_code": 1,
+      "error": null,
+      "transport_errors": [],
+      "provider_errors": [
+        {
+          "type": "provider.free-limit",
+          "message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+          "status": 429
+        }
+      ],
+      "public_answer": ""
+    }
+  ]
+}

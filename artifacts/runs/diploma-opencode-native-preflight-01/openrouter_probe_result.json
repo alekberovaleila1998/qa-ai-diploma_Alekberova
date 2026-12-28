@@ -1,0 +1,15 @@
+{
+  "engine": "opencode",
+  "model": "openrouter/openai/gpt-6.3-astra",
+  "exit_code": 1,
+  "error": null,
+  "transport_errors": [],
+  "provider_errors": [
+    {
+      "type": "provider.auth",
+      "message": "Access denied by security policy.",
+      "status": 403
+    }
+  ],
+  "public_answer": ""
+}

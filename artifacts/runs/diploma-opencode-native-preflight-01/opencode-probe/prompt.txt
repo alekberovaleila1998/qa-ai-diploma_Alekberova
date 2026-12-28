@@ -1,0 +1,1 @@
+Return exactly {"probe":"OK"}. Use no tools.
